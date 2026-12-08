@@ -1,6 +1,7 @@
 import React from 'react';
 import { PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
+import { preparePageMarkup } from '@/lib/v2Markup';
 
 export default function HomePage() {
   const page = PAGES.index;
@@ -9,10 +10,11 @@ export default function HomePage() {
     <>
       <main
         id="main-content"
+        data-page="index"
         tabIndex={-1}
-        dangerouslySetInnerHTML={{ __html: page.body }}
+        dangerouslySetInnerHTML={{ __html: preparePageMarkup(page.body) }}
       />
-      <PageEnhancer page="index" group={page.group} />
+      <PageEnhancer page="index" />
     </>
   );
 }

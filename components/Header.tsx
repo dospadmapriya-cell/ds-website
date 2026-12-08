@@ -4,15 +4,32 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PAGES } from '@/data/pages';
+import { mountPressFeedback } from '@/lib/v2Press';
 
 interface SearchResult {
   slug: string;
   title: string;
-  group: string;
+  snippet: string;
+}
+
+let searchIndex: Array<{ slug: string; title: string; content: string; searchable: string }> | undefined;
+
+function getSearchIndex() {
+  return searchIndex ??= Object.entries(PAGES).map(([slug, page]) => {
+    const source = new DOMParser().parseFromString(page.body, 'text/html');
+    const content = (source.body.textContent ?? '').replace(/\s+/g, ' ').trim();
+    return { slug, title: page.title, content, searchable: `${page.title} ${content}`.toLowerCase() };
+  });
 }
 
 export default function Header() {
   const pathname = usePathname();
+  useEffect(mountPressFeedback, []);
+  const slug = pathname.split('/').filter(Boolean).at(-1) ?? 'index';
+  return <SiteHeader key={pathname} group={Object.hasOwn(PAGES, slug) ? PAGES[slug].group : undefined} />;
+}
+
+function SiteHeader({ group }: { group?: string }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -20,32 +37,49 @@ export default function Header() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
-  // Close menus on route change
   useEffect(() => {
-    setOpenMenu(null);
-    setMobileOpen(false);
-    setSearchOpen(false);
-  }, [pathname]);
+    const header = headerRef.current;
+    if (!header) return;
+    const update = () => document.documentElement.style.setProperty('--ds-hh', `${header.getBoundingClientRect().height}px`);
+    const resize = new ResizeObserver(update);
+    resize.observe(header);
+    update();
+    return () => resize.disconnect();
+  }, []);
 
   // Close menus on outside click or Escape
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenMenu(null);
-        setMobileOpen(false);
-        setSearchOpen(false);
-      }
+    const header = headerRef.current;
+    const closeMenus = () => {
+      setOpenMenu(null);
+      setMobileOpen(false);
+      setSearchOpen(false);
     };
-    const handleClickOutside = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenMenu(null);
-      }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      const trigger = header?.querySelector<HTMLElement>('.header-search-toggle[aria-expanded="true"], .nav-trigger[aria-expanded="true"], .menu-toggle[aria-expanded="true"]');
+      closeMenus();
+      trigger?.focus({ preventScroll: true });
+    };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!header?.contains(event.target as Node)) closeMenus();
+    };
+    const handleFocusOutside = (event: FocusEvent) => {
+      if (!header?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const desktop = matchMedia('(min-width:1200px)');
+    const closeMobile = () => {
+      if (desktop.matches) setMobileOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('click', handleClickOutside);
+    document.addEventListener('focusin', handleFocusOutside);
+    desktop.addEventListener('change', closeMobile);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('focusin', handleFocusOutside);
+      desktop.removeEventListener('change', closeMobile);
     };
   }, []);
 
@@ -56,31 +90,44 @@ export default function Header() {
   }, [searchOpen]);
 
   const toggleMenu = (id: string) => {
+    setSearchOpen(false);
     setOpenMenu((prev) => (prev === id ? null : id));
   };
 
   const results: SearchResult[] = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return Object.entries(PAGES)
-      .filter(([slug, page]) => {
-        const hay = `${slug} ${page.title} ${page.group} ${page.body.replace(/<[^>]+>/g, ' ')}`.toLowerCase();
-        return hay.includes(q);
-      })
-      .slice(0, 8)
-      .map(([slug, page]) => ({
-        slug,
-        title: page.title,
-        group: page.group,
-      }));
+    const search = query.trim().toLowerCase();
+    if (search.length < 2) return [];
+    const words = search.split(/\s+/);
+    return getSearchIndex()
+      .filter(({ searchable }) => words.every(word => searchable.includes(word)))
+      .sort((a, b) => Number(b.title.toLowerCase().includes(search)) - Number(a.title.toLowerCase().includes(search)))
+      .slice(0, 10)
+      .map(({ slug, title, content }) => {
+        const start = Math.max(0, content.toLowerCase().indexOf(search) - 35);
+        return { slug, title, snippet: `${start ? '…' : ''}${content.slice(start, start + 150)}…` };
+      });
   }, [query]);
 
+  const matchingPages = results.length;
+  const showMatches = query.trim().length >= 2;
+  const closeSearch = () => {
+    setSearchOpen(false);
+    headerRef.current?.querySelector<HTMLElement>('.header-search-toggle')?.focus({ preventScroll: true });
+  };
+  const closeNavigation = (event: React.MouseEvent<HTMLElement>) => {
+    if ((event.target as Element).closest('a')) {
+      setOpenMenu(null);
+      setMobileOpen(false);
+      setSearchOpen(false);
+    }
+  };
+
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className={`site-header${mobileOpen ? ' menu-open' : ''}`} ref={headerRef}>
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Docking Station home">
           <img
-            src="/images/media-ecca5827a4c30d.webp"
+            src="/ds-website/images/media-ecca5827a4c30d.webp"
             alt="Docking Station Technologies"
             width={1180}
             height={866}
@@ -88,7 +135,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className={`nav${mobileOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation">
+        <nav className={`nav${mobileOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation" onClick={closeNavigation}>
           <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`}>
             <button
               className="nav-trigger"
@@ -110,7 +157,7 @@ export default function Header() {
                   <Link href="/services">All services</Link>
                   <Link href="/service-digital-presence">Digital presence and growth</Link>
                   <Link href="/service-websites-portals">Websites and portals</Link>
-                  <Link href="/service-booking-commerce">Booking, ordering and e-commerce</Link>
+                  <Link href="/service-booking-commerce">Booking, ordering and <span className="ds-nw">e-commerce</span></Link>
                   <Link href="/service-customer-engagement">Customer engagement and retention</Link>
                   <Link href="/service-business-software">Business software and automation</Link>
                 </div>
@@ -173,13 +220,13 @@ export default function Header() {
             </div>
           </div>
 
-          <Link className="nav-link" href="/work" data-nav="work">
+          <Link className="nav-link" href="/work" data-nav="work" aria-current={group === 'work' ? 'page' : undefined}>
             Work
           </Link>
-          <Link className="nav-link" href="/about" data-nav="about">
+          <Link className="nav-link" href="/about" data-nav="about" aria-current={group === 'about' ? 'page' : undefined}>
             About
           </Link>
-          <Link className="nav-link" href="/gallery" data-nav="gallery">
+          <Link className="nav-link" href="/gallery" data-nav="gallery" aria-current={group === 'gallery' ? 'page' : undefined}>
             Gallery
           </Link>
         </nav>
@@ -191,15 +238,20 @@ export default function Header() {
             aria-label="Search website"
             aria-controls="site-search"
             aria-expanded={searchOpen}
-            onClick={() => setSearchOpen((prev) => !prev)}
+            onClick={() => {
+              setOpenMenu(null);
+              setMobileOpen(false);
+              if (searchOpen) closeSearch();
+              else setSearchOpen(true);
+            }}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6.5" />
               <path d="m16 16 4.5 4.5" />
             </svg>
           </button>
-          <Link className="btn btn-primary header-cta ds-gloss unified-button" href="/audit">
-            <span className="inner">Free Digital Audit</span>
+          <Link className="btn btn-primary header-cta ds-gloss unified-button ds-lux" href="/audit" onClick={closeNavigation}>
+            <span className="inner ds-lux-in">Free Digital Audit</span>
           </Link>
         </div>
 
@@ -209,7 +261,11 @@ export default function Header() {
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           aria-controls="main-nav"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => {
+            setSearchOpen(false);
+            setOpenMenu(null);
+            setMobileOpen((prev) => !prev);
+          }}
         >
           <span></span>
           <span></span>
@@ -223,6 +279,7 @@ export default function Header() {
             role="search"
             onSubmit={(e) => {
               e.preventDefault();
+              headerRef.current?.querySelector<HTMLAnchorElement>('.site-search-result')?.click();
             }}
           >
             <svg className="inline-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -246,10 +303,7 @@ export default function Header() {
               className="inline-search-close"
               type="button"
               aria-label="Close search"
-              onClick={() => {
-                setSearchOpen(false);
-                setQuery('');
-              }}
+              onClick={closeSearch}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" />
@@ -257,20 +311,20 @@ export default function Header() {
             </button>
           </form>
 
-          <div className="inline-search-matches" hidden={!query.trim()}>
+          <div className="inline-search-matches" hidden={!showMatches}>
             <p className="search-status" aria-live="polite">
-              {query.trim() ? `${results.length} result${results.length === 1 ? '' : 's'} for "${query.trim()}"` : ''}
+              {showMatches && (matchingPages ? `${matchingPages} matching page${matchingPages === 1 ? '' : 's'}` : 'No matching pages. Try a service or product name.')}
             </p>
             <div id="site-search-results" className="site-search-results">
               {results.map((r) => (
                 <Link
                   key={r.slug}
                   href={r.slug === 'index' ? '/' : `/${r.slug}`}
-                  className="search-result-item"
+                  className="site-search-result"
                   onClick={() => setSearchOpen(false)}
                 >
                   <strong>{r.title}</strong>
-                  {r.group && <span>{r.group}</span>}
+                  <small>{r.snippet}</small>
                 </Link>
               ))}
             </div>

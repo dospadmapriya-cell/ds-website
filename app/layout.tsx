@@ -15,8 +15,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body data-page="index" data-group="home">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
         <a className="skip" href="#main-content">
           Skip to content
         </a>

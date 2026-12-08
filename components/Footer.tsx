@@ -1,23 +1,33 @@
 import React from 'react';
 import Link from 'next/link';
+import { talkCurve, talkRings, waves } from '@/lib/v2Artwork';
 
 export default function Footer() {
   return (
     <>
-      <section className="closing">
+      <section className="closing" style={{ '--ds-talk-img': 'url("/ds-website/images/office-entrance-detail.webp")' } as React.CSSProperties}>
+        <div className="ds-amb flip" aria-hidden="true">
+          <div className="ds-blob b1" />
+          <div className="ds-blob b2" />
+          <div className="ds-dots" />
+        </div>
         <div className="container">
           <div className="closing-banner">
             <div>
-              <h2>Let’s talk.</h2>
+              <h2 dangerouslySetInnerHTML={{ __html: `Let’s talk.${talkCurve}` }} />
               <p>Call, write, or start with the free Digital Audit.</p>
             </div>
             <div className="actions">
-              <Link className="btn btn-green ds-gloss unified-button" href="/audit">
-                <span className="inner">Get your free audit</span>
+              <Link className="btn btn-green ds-gloss unified-button ds-lux" href="/audit">
+                <span className="inner ds-lux-in">Get your free audit</span>
               </Link>
               <a className="btn btn-light ds-gloss unified-button" href="tel:+919496468961">
                 <span className="inner">Call +91 94964 68961</span>
               </a>
+            </div>
+            <div className="ds-talk-art" aria-hidden="true">
+              <span dangerouslySetInnerHTML={{ __html: talkRings }} />
+              <div className="ds-talk-tile"><img src="/ds-website/images/media-ecca5827a4c30d.webp" alt="" /></div>
             </div>
           </div>
           <div className="contact-row">
@@ -80,12 +90,13 @@ export default function Footer() {
       </section>
 
       <footer className="site-footer">
-        <div className="container">
+        <div className="ds-amb dark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: waves.replaceAll('dswg', 'footer-wg').replaceAll('dswf', 'footer-wf') }} />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className="footer-grid">
             <div className="footer-brand">
               <Link href="/" aria-label="Docking Station home">
                 <img
-                  src="/images/media-ecca5827a4c30d.webp"
+                  src="/ds-website/images/media-ecca5827a4c30d.webp"
                   alt="Docking Station Technologies"
                   loading="lazy"
                   width={1180}
@@ -105,7 +116,7 @@ export default function Footer() {
                   <Link href="/service-websites-portals">Websites and portals</Link>
                 </li>
                 <li>
-                  <Link href="/service-booking-commerce">Booking, ordering and e-commerce</Link>
+                  <Link href="/service-booking-commerce">Booking, ordering and <span className="ds-nw">e-commerce</span></Link>
                 </li>
                 <li>
                   <Link href="/service-customer-engagement">Customer engagement and retention</Link>

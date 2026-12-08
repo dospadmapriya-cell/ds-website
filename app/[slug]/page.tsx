@@ -3,10 +3,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
+import { preparePageMarkup } from '@/lib/v2Markup';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(PAGES)
@@ -16,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const page = PAGES[slug];
+  const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
   if (!page) {
     return { title: 'Not Found | Docking Station' };
   }
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SubPage({ params }: PageProps) {
   const { slug } = await params;
-  const page = PAGES[slug];
+  const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
 
   if (!page) {
     notFound();
@@ -37,10 +40,11 @@ export default async function SubPage({ params }: PageProps) {
     <>
       <main
         id="main-content"
+        data-page={slug}
         tabIndex={-1}
-        dangerouslySetInnerHTML={{ __html: page.body }}
+        dangerouslySetInnerHTML={{ __html: preparePageMarkup(page.body) }}
       />
-      <PageEnhancer page={slug} group={page.group} />
+      <PageEnhancer page={slug} />
     </>
   );
 }

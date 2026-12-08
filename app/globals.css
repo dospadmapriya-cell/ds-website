@@ -1294,7 +1294,7 @@ main .inner-hero.full-image-hero{margin:0 16px 16px;border-radius:24px}main .ful
 
 
 /* Reference composition: editorial copy, three compact tiles, a bright tall photo and an orbit badge. */
-body[data-page="index"] .site-header{background:#f5f6f6;box-shadow:none;border-bottom:0}
+body:has(main[data-page="index"]) .site-header{background:#f5f6f6;box-shadow:none;border-bottom:0}
 main .hero.hero-reference{background:#f5f6f6!important;background-image:none!important;border:0;margin:0;border-radius:0;min-height:0;padding:45px 0 48px;overflow:clip;color:#273446}
 .hero-reference .container{max-width:1320px;padding-inline:24px}
 .hero-reference .hero-grid{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.16fr)!important;gap:clamp(38px,5vw,76px)!important;align-items:stretch}
@@ -1755,7 +1755,7 @@ html body #services .service-grid .service-card .card-text-link{position:absolut
 html body #services .service-grid .service-card .card-text-link::before{width:36px!important;height:36px!important;flex-basis:36px!important;margin:0!important;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142E40' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center/15px no-repeat!important;box-shadow:0 6px 14px -8px rgba(16,47,76,.45)}
 html body #services .service-card:hover .card-text-link::before{background:#8CC63E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center/15px no-repeat!important;transform:rotate(45deg)}
 html body #services .service-card:hover{transform:translateY(-6px)!important;box-shadow:0 28px 50px -26px rgba(11,159,208,.55)!important}
-@media (max-width:600px){html body #services .service-grid>.service-card{aspect-ratio:4/4.4}}
+@media (max-width:600px){html body #services .service-grid>:is(.service-card,.service-card:last-child){aspect-ratio:4/4.4}}
 html body #services .service-grid{counter-reset:dsvc}
 html body #services .service-grid>.service-card{counter-increment:dsvc}
 html body #services .service-grid .service-card .service-number{font-size:0!important}

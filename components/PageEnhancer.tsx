@@ -1,29 +1,25 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { mountV2Page } from '@/lib/v2Page';
+import { BASE_PATH } from '@/lib/htmlPaths';
 
 interface PageEnhancerProps {
   page: string;
-  group: string;
 }
 
-export default function PageEnhancer({ page, group }: PageEnhancerProps) {
+export default function PageEnhancer({ page }: PageEnhancerProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [showBackTop, setShowBackTop] = useState(false);
   const emailDialogRef = useRef<HTMLDialogElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
+  const lightboxOpener = useRef<HTMLElement>(null);
   const [emailText, setEmailText] = useState('');
   const [emailHref, setEmailHref] = useState('mailto:info@dockingstation.co.in');
   const [lightboxSrc, setLightboxSrc] = useState('');
   const [lightboxAlt, setLightboxAlt] = useState('');
-
-  // Sync body dataset attributes
-  useEffect(() => {
-    document.body.dataset.page = page;
-    document.body.dataset.group = group;
-  }, [page, group]);
 
   // Support legacy #/slug hash routes
   useEffect(() => {
@@ -43,7 +39,8 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
   // Back to top scroll listener
   useEffect(() => {
     const onScroll = () => {
-      setShowBackTop(window.scrollY > 420);
+      setShowBackTop(window.scrollY > 650);
+      document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 12);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -55,10 +52,14 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
     const main = document.getElementById('main-content');
     if (!main) return;
 
+    const disposePage = mountV2Page(main);
+    const controller = new AbortController();
+    const { signal } = controller;
+
     // 1. Intercept internal links inside dangerouslySetInnerHTML content for Next.js SPA navigation
     const handleLinkClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a');
-      if (!target) return;
+      if (!target || e.defaultPrevented || e.button !== 0) return;
       const href = target.getAttribute('href');
       if (!href) return;
       if (
@@ -71,21 +72,24 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
         !e.altKey
       ) {
         e.preventDefault();
-        router.push(href);
+        const nextHref = href.startsWith(BASE_PATH)
+          ? href.slice(BASE_PATH.length) || '/'
+          : href;
+        router.push(nextHref);
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       }
     };
     main.addEventListener('click', handleLinkClick);
 
     // 2. Scroll reveal observer
-    const revealEls = main.querySelectorAll<HTMLElement>('[data-reveal], .reveal');
+    const revealEls = main.querySelectorAll<HTMLElement>('.section-head, .stat-bricks, .service-grid, .client-grid, .product-grid, .process-grid');
     let observer: IntersectionObserver | null = null;
-    if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+    if (revealEls.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible', 'revealed');
+              entry.target.classList.add('reveal');
               observer?.unobserve(entry.target);
             }
           });
@@ -93,27 +97,80 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
         { threshold: 0.08 }
       );
       revealEls.forEach((el) => observer?.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible', 'revealed'));
     }
 
-    // 3. Hero card accordion
-    const heroAccordionItems = main.querySelectorAll<HTMLElement>('.hero-card-item, [data-accordion-trigger]');
-    const accordionHandlers: Array<{ el: HTMLElement; fn: () => void }> = [];
-    heroAccordionItems.forEach((item) => {
-      const fn = () => {
-        const isOpen = item.classList.contains('is-open') || item.getAttribute('aria-expanded') === 'true';
-        heroAccordionItems.forEach((other) => {
-          other.classList.remove('is-open');
-          if (other.hasAttribute('aria-expanded')) other.setAttribute('aria-expanded', 'false');
+    const selectTab = (tab: HTMLElement, tabs: HTMLElement[]) => {
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panelId = item.getAttribute('aria-controls');
+        const panel = panelId && document.getElementById(panelId);
+        if (panel) panel.hidden = !selected;
+        main.querySelectorAll<HTMLElement>('[data-industry-panel]').forEach(link => {
+          if (link.dataset.industryPanel === panelId) link.hidden = !selected;
         });
-        if (!isOpen) {
-          item.classList.add('is-open');
-          if (item.hasAttribute('aria-expanded')) item.setAttribute('aria-expanded', 'true');
+      });
+    };
+    main.querySelectorAll('.tabs').forEach(group => {
+      const tabs = [...group.querySelectorAll<HTMLElement>('[role="tab"]')];
+      const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+      if (selected) selectTab(selected, tabs);
+      tabs.forEach((tab, index) => {
+        let hoverTimer: ReturnType<typeof setTimeout>;
+        tab.addEventListener('click', () => selectTab(tab, tabs), { signal });
+        tab.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => selectTab(tab, tabs), 90);
+        }, { signal });
+        tab.addEventListener('pointerleave', () => clearTimeout(hoverTimer), { signal });
+        signal.addEventListener('abort', () => clearTimeout(hoverTimer), { once: true });
+        tab.addEventListener('keydown', event => {
+          const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          const offset = keys.indexOf(event.key) < 2 ? 1 : -1;
+          const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1)! : tabs[(index + offset + tabs.length) % tabs.length];
+          selectTab(next, tabs);
+          next.focus();
+        }, { signal });
+      });
+    });
+
+    main.querySelectorAll<HTMLElement>('.hero-card').forEach(rail => {
+      const cards = [...rail.querySelectorAll<HTMLElement>('[data-hero-card]')];
+      cards.forEach(card => {
+        function activate() {
+          const open = card.getAttribute('aria-expanded') !== 'true';
+          cards.forEach(item => {
+            const selected = item === card && open;
+            item.classList.toggle('is-open', selected);
+            item.setAttribute('aria-expanded', String(selected));
+            item.querySelectorAll('p, strong').forEach(detail => detail.setAttribute('aria-hidden', String(!selected)));
+          });
         }
-      };
-      item.addEventListener('click', fn);
-      accordionHandlers.push({ el: item, fn });
+        card.addEventListener('click', activate, { signal });
+        card.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          activate();
+        }, { signal });
+      });
+    });
+
+    main.querySelectorAll('.checks').forEach(checklist => {
+      checklist.addEventListener('change', () => {
+        const count = checklist.querySelectorAll('input:checked').length;
+        const status = checklist.querySelector('.check-status');
+        if (status) status.textContent = count === 3
+          ? 'All three checked. The full audit can help identify the next steps.'
+          : count ? `${count} of 3 checked.` : '';
+      }, { signal });
+    });
+
+    main.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => filterWork(main, button.dataset.filter ?? 'all'), { signal });
     });
 
     // 4. Form submission -> Email review dialog
@@ -123,14 +180,39 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
       if (form.classList.contains('inline-search-bar')) return;
       const fn = (e: SubmitEvent) => {
         e.preventDefault();
-        const fd = new FormData(form);
-        const lines: string[] = [];
-        fd.forEach((val, key) => {
-          if (String(val).trim()) lines.push(`${key}: ${val}`);
-        });
+        const status = form.querySelector('.form-status');
+        const business = form.querySelector<HTMLInputElement>('[name="business"]');
+        const reach = form.querySelector<HTMLInputElement>('[name="reach"]');
+        const data = new FormData(form);
+        const contact = reach?.value.trim() ?? '';
+        const digits = contact.replace(/\D/g, '');
+        if (business && !business.value.trim()) {
+          if (status) status.textContent = 'Enter your business name.';
+          business.focus();
+          return;
+        }
+        if (reach && !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || (/^[+()\d\s.-]+$/.test(contact) && digits.length >= 7 && digits.length <= 15))) {
+          if (status) status.textContent = 'Enter a valid email address or phone number.';
+          reach.setAttribute('aria-invalid', 'true');
+          reach.focus();
+          return;
+        }
+        reach?.removeAttribute('aria-invalid');
+        if (status) status.textContent = '';
+        const audit = form.dataset.kind === 'audit';
+        const company = business?.value.trim();
+        const lines = company ? [
+          `Business: ${company}`,
+          `Website or listing: ${String(data.get('site') ?? '').trim() || 'Not provided'}`,
+          `Contact: ${contact}`,
+        ] : [...data].filter(([, value]) => String(value).trim()).map(([name, value]) => `${name}: ${value}`);
+        if (company && !audit) {
+          lines.push(`Interest: ${form.querySelector('select')?.selectedOptions[0]?.textContent || 'General enquiry'}`);
+          lines.push(`Project: ${String(data.get('message') ?? '').trim() || 'To discuss'}`);
+        }
         const body = lines.join('\n');
-        setEmailText(body || 'Request submitted from Docking Station website.');
-        const subject = encodeURIComponent(`Docking Station Inquiry (${page})`);
+        const subject = encodeURIComponent(company ? `${audit ? 'Free Digital Audit' : 'Website enquiry'}: ${company}` : `Docking Station Inquiry (${page})`);
+        setEmailText(body);
         setEmailHref(`mailto:info@dockingstation.co.in?subject=${subject}&body=${encodeURIComponent(body)}`);
         emailDialogRef.current?.showModal();
       };
@@ -138,37 +220,42 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
       formHandlers.push({ el: form, fn });
     });
 
-    // 5. Gallery lightbox triggers
-    const galleryImgs = main.querySelectorAll<HTMLImageElement>('.gallery-item img, [data-lightbox] img');
-    const imgHandlers: Array<{ el: HTMLImageElement; fn: () => void }> = [];
-    galleryImgs.forEach((img) => {
-      img.style.cursor = 'zoom-in';
-      const fn = () => {
-        setLightboxSrc(img.src);
+    const emailDialog = emailDialogRef.current;
+    const lightbox = lightboxRef.current;
+    main.querySelectorAll<HTMLElement>('.gallery-open, .gallery-item img, [data-lightbox] img').forEach(trigger => {
+      if (trigger.matches('img') && trigger.closest('.gallery-open')) return;
+      trigger.addEventListener('click', () => {
+        const img = trigger instanceof HTMLImageElement ? trigger : trigger.querySelector('img');
+        if (!img) return;
+        lightboxOpener.current = trigger;
+        setLightboxSrc(img.currentSrc || img.src);
         setLightboxAlt(img.alt || 'Gallery image');
         lightboxRef.current?.showModal();
-      };
-      img.addEventListener('click', fn);
-      imgHandlers.push({ el: img, fn });
+      }, { signal });
     });
 
     return () => {
       main.removeEventListener('click', handleLinkClick);
       observer?.disconnect();
-      accordionHandlers.forEach(({ el, fn }) => el.removeEventListener('click', fn));
+      controller.abort();
       formHandlers.forEach(({ el, fn }) => el.removeEventListener('submit', fn));
-      imgHandlers.forEach(({ el, fn }) => el.removeEventListener('click', fn));
+      emailDialog?.close();
+      lightbox?.close();
+      disposePage();
     };
   }, [pathname, page, router]);
 
   return (
     <>
+      <Suspense fallback={null}>
+        <PageQueryControls page={page} />
+      </Suspense>
       <dialog
         ref={emailDialogRef}
         id="email-review"
         aria-labelledby="email-title"
         onClick={(e) => {
-          if (e.target === emailDialogRef.current) emailDialogRef.current.close();
+          closeFromBackdrop(e);
         }}
       >
         <button
@@ -184,8 +271,8 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
         <pre id="email-content">{emailText}</pre>
         <p>Nothing has been sent. Open the draft in your email app, then send it to complete your request.</p>
         <div className="actions">
-          <a className="btn btn-primary ds-gloss unified-button" id="email-draft" href={emailHref}>
-            <span className="inner">Open email draft</span>
+          <a className="btn btn-primary ds-gloss unified-button ds-lux" id="email-draft" href={emailHref}>
+            <span className="inner ds-lux-in">Open email draft</span>
           </a>
         </div>
       </dialog>
@@ -194,27 +281,34 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
         ref={lightboxRef}
         className="gallery-lightbox"
         id="gallery-lightbox"
-        aria-label="Image preview"
+        aria-labelledby="gallery-lightbox-title"
+        onClose={() => lightboxOpener.current?.focus({ preventScroll: true })}
         onClick={(e) => {
-          if (e.target === lightboxRef.current) lightboxRef.current.close();
+          closeFromBackdrop(e);
         }}
       >
-        <button
-          className="dialog-close"
-          type="button"
-          aria-label="Close image preview"
-          onClick={() => lightboxRef.current?.close()}
-        >
-          ×
-        </button>
-        {lightboxSrc && <img src={lightboxSrc} alt={lightboxAlt} style={{ maxWidth: '100%', height: 'auto', borderRadius: '12px' }} />}
+        <div className="gallery-lightbox-head">
+          <h2 id="gallery-lightbox-title">{lightboxAlt || 'Gallery'}</h2>
+          <button
+            className="gallery-lightbox-close"
+            type="button"
+            aria-label="Close photo"
+            onClick={() => lightboxRef.current?.close()}
+          >
+            ×
+          </button>
+        </div>
+        {lightboxSrc && <img src={lightboxSrc} alt={lightboxAlt} />}
       </dialog>
 
       <button
         className={`back-top${showBackTop ? ' visible' : ''}`}
         type="button"
         aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => {
+          window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+          document.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true });
+        }}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m6 14 6-6 6 6" />
@@ -222,4 +316,43 @@ export default function PageEnhancer({ page, group }: PageEnhancerProps) {
       </button>
     </>
   );
+}
+
+function closeFromBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const { left, right, top, bottom } = dialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+}
+
+function filterWork(main: HTMLElement, sector: string) {
+  main.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === sector));
+  });
+  main.querySelectorAll<HTMLElement>('.work-cards > [data-sector]').forEach(card => {
+    card.hidden = sector !== 'all' && card.dataset.sector !== sector;
+  });
+}
+
+function PageQueryControls({ page }: { page: string }) {
+  const params = useSearchParams();
+  const sector = params.get('sector');
+  const interest = params.get('interest');
+
+  useEffect(() => {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    if (page === 'work') {
+      const known = [...main.querySelectorAll<HTMLButtonElement>('.filter-btn')].some(button => button.dataset.filter === sector);
+      filterWork(main, known && sector ? sector : 'all');
+    }
+    if (page === 'contact') {
+      const select = main.querySelector<HTMLSelectElement>('select[name="interest"]');
+      if (select) select.value = [...select.options].some(option => option.value === interest)
+        ? interest!
+        : (select.options[0]?.value ?? '');
+    }
+  }, [page, interest, sector]);
+
+  return null;
 }
