@@ -69,7 +69,7 @@ function SiteHeader({ group }: { group?: string }) {
       if (!header?.contains(event.target as Node)) closeMenus();
     };
     function handleFocusOutside(event: FocusEvent): void {
-      if (!header?.contains(event.target as Node)) setOpenMenu(null);
+      if (!header?.contains(event.target as Node)) closeMenus();
     }
     const desktop = matchMedia('(min-width:1200px)');
     const closeMobile = () => {
@@ -92,6 +92,12 @@ function SiteHeader({ group }: { group?: string }) {
       searchInputRef.current.focus();
     }
   }, [searchOpen]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      headerRef.current?.querySelector<HTMLElement>('.nav-trigger')?.focus({ preventScroll: true });
+    }
+  }, [mobileOpen]);
 
   const toggleMenu = (id: string) => {
     setSearchOpen(false);
@@ -148,7 +154,7 @@ function SiteHeader({ group }: { group?: string }) {
               aria-controls="menu-services"
               onClick={() => toggleMenu('menu-services')}
             >
-              SERVICES<span className="chevron" aria-hidden="true"></span>
+              Services<span className="chevron" aria-hidden="true"></span>
             </button>
             <div className="mega" id="menu-services">
               <div className="container mega-grid">
@@ -177,7 +183,7 @@ function SiteHeader({ group }: { group?: string }) {
               aria-controls="menu-industries"
               onClick={() => toggleMenu('menu-industries')}
             >
-              INDUSTRIES<span className="chevron" aria-hidden="true"></span>
+              Industries<span className="chevron" aria-hidden="true"></span>
             </button>
             <div className="mega" id="menu-industries">
               <div className="container mega-grid">
@@ -206,7 +212,7 @@ function SiteHeader({ group }: { group?: string }) {
               aria-controls="menu-products"
               onClick={() => toggleMenu('menu-products')}
             >
-              PRODUCTS<span className="chevron" aria-hidden="true"></span>
+              Products<span className="chevron" aria-hidden="true"></span>
             </button>
             <div className="mega" id="menu-products">
               <div className="container mega-grid">

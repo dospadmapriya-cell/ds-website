@@ -81,17 +81,18 @@ function addServiceFlips(main: HTMLElement, signal: AbortSignal) {
   document.addEventListener('click', event => {
     if (!pointer.matches && !grid.contains(event.target as Node)) flip();
   }, { signal });
-  addServiceScrollDots(grid, signal);
+  addServiceScrollDots(grid, cards, signal);
   return grid;
 }
 
-function addServiceScrollDots(grid: HTMLElement, signal: AbortSignal) {
+function addServiceScrollDots(grid: HTMLElement, cards: HTMLElement[], signal: AbortSignal) {
+  if (cards.length < 2) return;
   grid.id ||= 'home-service-cards';
   const controls = document.createElement('div');
   controls.className = 'service-scroll-dots';
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Service cards scroll controls');
-  const buttons = ['Scroll to first services', 'Scroll to last services'].map(label => {
+  const buttons = ['Previous service', 'Next service'].map(label => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', label);
@@ -101,19 +102,34 @@ function addServiceScrollDots(grid: HTMLElement, signal: AbortSignal) {
   });
   grid.after(controls);
 
-  function update() {
+  function getPosition() {
+    const start = grid.getBoundingClientRect().left + grid.clientLeft;
+    const padding = parseFloat(getComputedStyle(grid).scrollPaddingInlineStart) || 0;
     const end = grid.scrollWidth - grid.clientWidth;
-    const showEnd = end > 0 && grid.scrollLeft >= end / 2;
-    buttons[0].setAttribute('aria-pressed', String(!showEnd));
-    buttons[1].setAttribute('aria-pressed', String(showEnd));
+    const positions = cards.map(card => {
+      const offset = card.getBoundingClientRect().left - start + grid.scrollLeft - padding;
+      return Math.min(end, Math.max(0, offset));
+    });
+    const index = positions.reduce((closest, position, candidate) =>
+      Math.abs(position - grid.scrollLeft) < Math.abs(positions[closest] - grid.scrollLeft)
+        ? candidate : closest, 0);
+    return { positions, index, end };
+  }
+
+  function update() {
+    const { index, end } = getPosition();
+    buttons[0].setAttribute('aria-disabled', String(index === 0));
+    buttons[1].setAttribute('aria-disabled', String(end <= 1 || index === cards.length - 1));
   }
 
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => {
-      grid.scrollTo({
-        left: index === 0 ? 0 : grid.scrollWidth - grid.clientWidth,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const position = getPosition();
+      const next = position.index + (index === 0 ? -1 : 1);
+      if (next < 0 || next >= cards.length) return;
+      grid.scrollTo({ left: position.positions[next], behavior: 'instant' });
+      update();
     }, { signal });
   });
   grid.addEventListener('scroll', update, { passive: true, signal });

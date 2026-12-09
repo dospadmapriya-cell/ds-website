@@ -99,30 +99,78 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       revealEls.forEach((el) => observer?.observe(el));
     }
 
-    const selectTab = (tab: HTMLElement, tabs: HTMLElement[]) => {
-      tabs.forEach(item => {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', String(selected));
-        item.tabIndex = selected ? 0 : -1;
-        const panelId = item.getAttribute('aria-controls');
-        const panel = panelId && document.getElementById(panelId);
-        if (panel) panel.hidden = !selected;
-        main.querySelectorAll<HTMLElement>('[data-industry-panel]').forEach(link => {
-          if (link.dataset.industryPanel === panelId) link.hidden = !selected;
-        });
-      });
-    };
     main.querySelectorAll('.tabs').forEach(group => {
       const tabs = [...group.querySelectorAll<HTMLElement>('[role="tab"]')];
-      const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
-      if (selected) selectTab(selected, tabs);
+      if (!tabs.length) return;
+      const panelGroup = group.parentElement?.querySelector<HTMLElement>('.industry-panels');
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+      const industryLinks = main.querySelectorAll<HTMLElement>('[data-industry-panel]');
+      const mobile = matchMedia('(max-width: 760px)');
+      let selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
+
+      function selectTab(tab: HTMLElement, inline = !!panelGroup && mobile.matches) {
+        selected = tab;
+        tabs.forEach((item, index) => {
+          const active = item === selected;
+          item.tabIndex = inline || active ? 0 : -1;
+          if (inline) item.setAttribute('aria-expanded', String(active));
+          else item.setAttribute('aria-selected', String(active));
+          const panel = panels[index];
+          if (panel) panel.hidden = !active;
+          industryLinks.forEach(link => {
+            if (link.dataset.industryPanel === panel?.id) link.hidden = !active;
+          });
+        });
+      }
+
+      function syncLayout(inline: boolean) {
+        if (!panelGroup) return;
+        if (inline) {
+          group.setAttribute('role', 'group');
+          group.removeAttribute('aria-orientation');
+        } else {
+          group.setAttribute('role', 'tablist');
+          group.setAttribute('aria-orientation', 'vertical');
+        }
+        tabs.forEach((tab, index) => {
+          const panel = panels[index];
+          if (inline) {
+            tab.removeAttribute('role');
+            tab.removeAttribute('aria-selected');
+            if (panel) {
+              panel.setAttribute('role', 'region');
+              tab.after(panel);
+            }
+          } else {
+            tab.setAttribute('role', 'tab');
+            tab.removeAttribute('aria-expanded');
+            if (panel) {
+              panel.setAttribute('role', 'tabpanel');
+              panelGroup.append(panel);
+            }
+          }
+        });
+        panelGroup.hidden = inline;
+      }
+
+      function updateLayout() {
+        syncLayout(mobile.matches);
+        selectTab(selected);
+      }
+
+      updateLayout();
+      mobile.addEventListener('change', updateLayout, { signal });
+      signal.addEventListener('abort', () => {
+        syncLayout(false);
+        selectTab(selected, false);
+      }, { once: true });
       tabs.forEach((tab, index) => {
         let hoverTimer: ReturnType<typeof setTimeout>;
-        tab.addEventListener('click', () => selectTab(tab, tabs), { signal });
+        tab.addEventListener('click', () => selectTab(tab), { signal });
         tab.addEventListener('pointerenter', event => {
           if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
           clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => selectTab(tab, tabs), 90);
+          hoverTimer = setTimeout(() => selectTab(tab), 90);
         }, { signal });
         tab.addEventListener('pointerleave', () => clearTimeout(hoverTimer), { signal });
         signal.addEventListener('abort', () => clearTimeout(hoverTimer), { once: true });
@@ -132,7 +180,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           event.preventDefault();
           const offset = keys.indexOf(event.key) < 2 ? 1 : -1;
           const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1)! : tabs[(index + offset + tabs.length) % tabs.length];
-          selectTab(next, tabs);
+          selectTab(next);
           next.focus();
         }, { signal });
       });

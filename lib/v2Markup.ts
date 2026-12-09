@@ -1,4 +1,12 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { imagePath, prefixHtmlPaths } from './htmlPaths';
+
+const responsiveImages = join(process.cwd(), 'public', 'images', 'responsive');
+const widthManifest = join(responsiveImages, 'widths.json');
+const originalWidths: Record<string, number> = existsSync(widthManifest)
+  ? JSON.parse(readFileSync(widthManifest, 'utf8'))
+  : {};
 
 const projectPhotos: Record<string, string> = {
   'work-doctorverse': 'media-1e8092980e19d0.webp',
@@ -18,7 +26,30 @@ export function preparePageMarkup(body: string) {
     const withProjectCards = section.replace(/(<article class="client-card"[^>]*>)([\s\S]*?)<\/article>/g, addProjectCardArtwork);
     return addProcessPills(withProjectCards);
   });
-  return prefixHtmlPaths(updated);
+  return prefixHtmlPaths(updated.replace(/<img\b[^>]*>/g, addResponsiveImage));
+}
+
+function addResponsiveImage(tag: string) {
+  const name = tag.match(/\bsrc="(?:\/ds-website)?\/images\/([\w.-]+)\.webp"/)?.[1];
+  if (!name) return tag;
+  const isHero = /class="full-hero-image"|fetchpriority="high"/i.test(tag);
+  const attributes = isHero || /\bloading=/.test(tag) ? tag : tag.replace('<img ', '<img loading="lazy" ');
+  const candidates = [256, 480, 768, 1200].flatMap(width => {
+    const filename = `responsive/${name}-${width}.webp`;
+    return existsSync(join(responsiveImages, `${name}-${width}.webp`))
+      ? [`${imagePath(filename)} ${width}w`] : [];
+  });
+  const originalWidth = originalWidths[`${name}.webp`];
+  if (!candidates.length || !originalWidth) return attributes;
+  candidates.push(`${imagePath(`${name}.webp`)} ${originalWidth}w`);
+
+  let sizes = '(max-width: 720px) 90vw, (max-width: 1000px) 45vw, 560px';
+  if (tag.includes('full-hero-image')) sizes = '100vw';
+  else if (tag.includes('service-card-photo')) sizes = '(max-width: 600px) 320px, (max-width: 1200px) 30vw, 260px';
+  else if (name.startsWith('why-sculpture-')) sizes = '240px';
+  else if (isHero) sizes = '(max-width: 1000px) 90vw, 48vw';
+
+  return attributes.replace('<img ', `<img srcset="${candidates.join(', ')}" sizes="${sizes}" `);
 }
 
 function addProjectCardArtwork(card: string, opening: string, content: string) {

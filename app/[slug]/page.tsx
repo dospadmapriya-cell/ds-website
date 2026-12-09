@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
+import { socialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
 
 interface PageProps {
@@ -31,9 +32,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${page.title} | Docking Station`,
       url: `/${slug}`,
+      images: [socialPreview],
     },
     twitter: {
       card: 'summary_large_image',
+      images: [socialPreview.url],
       title: `${page.title} | Docking Station`,
     },
   };

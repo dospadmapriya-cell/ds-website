@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { socialPreview } from '@/lib/siteMetadata';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dockingstation.co.in'),
@@ -19,19 +20,14 @@ export const metadata: Metadata = {
     title: 'Software, websites and digital growth | Docking Station',
     description:
       'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
-    images: [
-      {
-        url: '/ds-website/images/media-ecca5827a4c30d.webp',
-        alt: 'Docking Station Technologies',
-      },
-    ],
+    images: [socialPreview],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Software, websites and digital growth | Docking Station',
     description:
       'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
-    images: ['/ds-website/images/media-ecca5827a4c30d.webp'],
+    images: [socialPreview.url],
   },
   icons: {
     icon: '/ds-website/images/media-ecca5827a4c30d.webp',
