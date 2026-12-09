@@ -94,7 +94,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.01, rootMargin: '0px 0px 120px 0px' }
       );
       revealEls.forEach((el) => observer?.observe(el));
     }

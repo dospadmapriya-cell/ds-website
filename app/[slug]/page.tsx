@@ -25,6 +25,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   return {
     title: `${page.title} | Docking Station`,
+    alternates: {
+      canonical: `/${slug}`,
+    },
+    openGraph: {
+      title: `${page.title} | Docking Station`,
+      url: `/${slug}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${page.title} | Docking Station`,
+    },
   };
 }
 

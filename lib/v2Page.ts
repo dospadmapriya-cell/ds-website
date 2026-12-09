@@ -36,7 +36,7 @@ function addHero(main: HTMLElement) {
 }
 
 function addServiceFlips(main: HTMLElement, signal: AbortSignal) {
-  const grid = main.querySelector('#services .service-grid');
+  const grid = main.querySelector<HTMLElement>('#services .service-grid');
   if (!grid) return;
   const cards = [...grid.querySelectorAll<HTMLElement>('.service-card')];
   const pointer = matchMedia(finePointer);
@@ -81,7 +81,46 @@ function addServiceFlips(main: HTMLElement, signal: AbortSignal) {
   document.addEventListener('click', event => {
     if (!pointer.matches && !grid.contains(event.target as Node)) flip();
   }, { signal });
+  addServiceScrollDots(grid, signal);
   return grid;
+}
+
+function addServiceScrollDots(grid: HTMLElement, signal: AbortSignal) {
+  grid.id ||= 'home-service-cards';
+  const controls = document.createElement('div');
+  controls.className = 'service-scroll-dots';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Service cards scroll controls');
+  const buttons = ['Scroll to first services', 'Scroll to last services'].map(label => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-controls', grid.id);
+    controls.append(button);
+    return button;
+  });
+  grid.after(controls);
+
+  function update() {
+    const end = grid.scrollWidth - grid.clientWidth;
+    const showEnd = end > 0 && grid.scrollLeft >= end / 2;
+    buttons[0].setAttribute('aria-pressed', String(!showEnd));
+    buttons[1].setAttribute('aria-pressed', String(showEnd));
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      grid.scrollTo({
+        left: index === 0 ? 0 : grid.scrollWidth - grid.clientWidth,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }, { signal });
+  });
+  grid.addEventListener('scroll', update, { passive: true, signal });
+  const resize = new ResizeObserver(update);
+  resize.observe(grid);
+  signal.addEventListener('abort', () => resize.disconnect(), { once: true });
+  update();
 }
 
 function addCardDetails(main: HTMLElement, signal: AbortSignal) {
@@ -135,18 +174,6 @@ export function mountV2Page(main: HTMLElement) {
   const { signal } = controller;
   const original = main.innerHTML;
   const firstSection = main.firstElementChild;
-  const html = document.documentElement;
-  function fitSections() {
-    html.style.setProperty('--ds-vw', `${html.clientWidth}px`);
-    document.querySelectorAll<HTMLElement>('main > section, section.closing, footer.site-footer').forEach(section => {
-      const parent = section.parentElement!;
-      const style = getComputedStyle(parent);
-      const left = parent.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
-      section.style.setProperty('--ds-ml', `${-left}px`);
-    });
-  }
-  fitSections();
-  window.addEventListener('resize', fitSections, { signal });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...main.querySelectorAll<HTMLElement>(':scope > section.section:not(.audit)')];
   sections.forEach((section, index) => decoration(section, `ds-amb${index % 2 ? ' flip' : ''}`, blobs + dots));
@@ -185,7 +212,7 @@ export function mountV2Page(main: HTMLElement) {
       entry.target.classList.add('ds-on');
       reveal.unobserve(entry.target);
     }
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px 120px 0px', threshold: 0.01 });
   main.querySelectorAll('section:not(.hero) h2, .section-head, .card, .service-card, .case-card, article, figure:not(.hero-photo-frame), details, form, .product-feature').forEach(element => {
     if (reduced.matches || element.closest('.hero, .ds-rv') || element.getBoundingClientRect().top < innerHeight * .9) return;
     element.classList.add('ds-rv');

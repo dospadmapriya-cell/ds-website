@@ -4,9 +4,40 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://dockingstation.co.in'),
   title: 'Software, websites and digital growth | Docking Station',
   description:
     'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://dockingstation.co.in',
+    siteName: 'Docking Station Technologies',
+    title: 'Software, websites and digital growth | Docking Station',
+    description:
+      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    images: [
+      {
+        url: '/ds-website/images/media-ecca5827a4c30d.webp',
+        alt: 'Docking Station Technologies',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Software, websites and digital growth | Docking Station',
+    description:
+      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    images: ['/ds-website/images/media-ecca5827a4c30d.webp'],
+  },
+  icons: {
+    icon: '/ds-website/images/media-ecca5827a4c30d.webp',
+    shortcut: '/ds-website/images/media-ecca5827a4c30d.webp',
+    apple: '/ds-website/images/media-ecca5827a4c30d.webp',
+  },
 };
 
 export default function RootLayout({
@@ -17,6 +48,28 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'Docking Station Technologies',
+              url: 'https://dockingstation.co.in',
+              logo: 'https://dockingstation.co.in/ds-website/images/media-ecca5827a4c30d.webp',
+              email: 'info@dockingstation.co.in',
+              telephone: '+91-94964-68961',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '3rd Floor, Gayatri Building, Technopark Campus, Kazhakkoottam',
+                addressLocality: 'Thiruvananthapuram',
+                postalCode: '695581',
+                addressRegion: 'KL',
+                addressCountry: 'IN',
+              },
+            }),
+          }}
+        />
         <a className="skip" href="#main-content">
           Skip to content
         </a>

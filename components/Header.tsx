@@ -57,16 +57,20 @@ function SiteHeader({ group }: { group?: string }) {
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-      const trigger = header?.querySelector<HTMLElement>('.header-search-toggle[aria-expanded="true"], .nav-trigger[aria-expanded="true"], .menu-toggle[aria-expanded="true"]');
+      const trigger = header?.querySelector<HTMLElement>('.header-search-toggle[aria-expanded="true"]')
+        ?? header?.querySelector<HTMLElement>('.menu-toggle[aria-expanded="true"]')
+        ?? header?.querySelector<HTMLElement>('.nav-trigger[aria-expanded="true"]');
+      if (!trigger) return;
+      event.preventDefault();
       closeMenus();
-      trigger?.focus({ preventScroll: true });
+      trigger.focus({ preventScroll: true });
     };
     const handleClickOutside = (event: MouseEvent) => {
       if (!header?.contains(event.target as Node)) closeMenus();
     };
-    const handleFocusOutside = (event: FocusEvent) => {
+    function handleFocusOutside(event: FocusEvent): void {
       if (!header?.contains(event.target as Node)) setOpenMenu(null);
-    };
+    }
     const desktop = matchMedia('(min-width:1200px)');
     const closeMobile = () => {
       if (desktop.matches) setMobileOpen(false);
@@ -229,6 +233,11 @@ function SiteHeader({ group }: { group?: string }) {
           <Link className="nav-link" href="/gallery" data-nav="gallery" aria-current={group === 'gallery' ? 'page' : undefined}>
             Gallery
           </Link>
+          <div className="nav-mobile-cta">
+            <Link className="btn btn-primary ds-gloss unified-button" href="/audit">
+              <span className="inner">Free Digital Audit</span>
+            </Link>
+          </div>
         </nav>
 
         <div className="header-actions">
