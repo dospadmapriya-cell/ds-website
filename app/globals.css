@@ -2081,9 +2081,22 @@ html body #industries .solution-list li:hover{transform:translateY(-3px);box-sha
 @media (max-width:700px){html body #industries .solution-list{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- OUR CLIENTS (cards like the service cards) ---------- */
-html body #work .client-grid{display:grid!important;grid-template-columns:1.25fr 1fr!important;grid-auto-rows:minmax(300px,auto);gap:18px!important}
+html body #work .client-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr))!important;
+  grid-template-areas:"doctorverse klp drona" "doctorverse medayil city-hardware";
+  grid-auto-rows:minmax(300px,auto);
+  gap:18px!important;
+}
 html body #work .client-card{position:relative!important;display:block!important;min-height:320px;border-radius:28px!important;overflow:hidden!important;padding:0!important;border:0!important;background:#E9EFF3!important;box-shadow:0 24px 50px -34px rgba(16,47,76,.55)!important;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease}
-html body #work .client-card:first-child{grid-row:span 2;min-height:660px}
+#work .client-card[data-client="doctorverse"]{grid-area:doctorverse}
+#work .client-card[data-client="klp"]{grid-area:klp}
+#work .client-card[data-client="medayil"]{grid-area:medayil}
+#work .client-card[data-client="drona"]{grid-area:drona}
+#work .client-card[data-client="city-hardware"]{grid-area:city-hardware}
+@media (min-width:901px){
+  html body #work .client-card[data-client="doctorverse"]{min-height:660px}
+}
 html body #work .client-card .project-photo{position:absolute!important;inset:0!important;margin:0!important;border-radius:0!important;height:auto!important}
 html body #work .client-card .project-photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 html body #work .client-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,39,59,.15) 0%,rgba(11,39,59,0) 30%,rgba(11,39,59,0) 55%,rgba(11,39,59,.35) 100%);pointer-events:none}
@@ -2101,7 +2114,14 @@ html body #work .client-card:hover{transform:translateY(-6px);box-shadow:0 34px 
 html body #work .client-card:hover .project-photo img{transform:scale(1.07)}
 html body #work .client-card:hover .client-body{transform:translateY(-4px)}
 html body #work .client-card:hover a.ds-card-arrow{background:#8CC63E var(--ds-arrow-white) center/16px no-repeat;transform:rotate(45deg)}
-@media (max-width:900px){html body #work .client-grid{grid-template-columns:minmax(0,1fr)!important}html body #work .client-card:first-child{grid-row:auto;min-height:440px}html body #work .client-card{min-height:400px}}
+@media (max-width:900px){
+  html body #work .client-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"doctorverse" "klp" "medayil" "drona" "city-hardware";
+  }
+  html body #work .client-card{min-height:400px}
+  html body #work .client-card[data-client="doctorverse"]{min-height:440px}
+}
 
 /* ---------- PRODUCTS: Canva glass-wave panels ---------- */
 html body .product-card.nexus{background:linear-gradient(90deg,rgba(6,24,46,.78) 0%,rgba(6,24,46,.45) 50%,rgba(6,24,46,.15) 100%),var(--ds-wave-dark) center/cover no-repeat!important;border-radius:30px!important}
