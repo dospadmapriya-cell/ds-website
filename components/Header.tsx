@@ -102,10 +102,30 @@ function SiteHeader({ group }: { group?: string }) {
   }, [searchOpen]);
 
   useEffect(() => {
-    if (mobileOpen) {
-      headerRef.current?.querySelector<HTMLElement>('.nav-trigger')?.focus({ preventScroll: true });
-    }
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    headerRef.current?.querySelector<HTMLElement>('.nav-drawer-close')?.focus({ preventScroll: true });
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [mobileOpen]);
+
+  const closeDrawer = () => {
+    setMobileOpen(false);
+    setOpenMenu(null);
+    headerRef.current?.querySelector<HTMLElement>('.menu-toggle')?.focus({ preventScroll: true });
+  };
+
+  const keepDrawerFocus = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (!mobileOpen || event.key !== 'Tab') return;
+    const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href], button')]
+      .filter(control => !control.closest('[inert]') && control.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey ? event.target === first : event.target === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  };
 
   const toggleMenu = (id: string) => {
     clearTimeout(hoverClose.current);
@@ -176,7 +196,16 @@ function SiteHeader({ group }: { group?: string }) {
           />
         </Link>
 
-        <nav className={`nav${mobileOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation" onClick={closeNavigation}>
+        <div className="nav-drawer-backdrop" aria-hidden="true" onClick={closeDrawer} />
+        <nav className={`nav${mobileOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation" onClick={closeNavigation} onKeyDown={keepDrawerFocus}>
+          <div className="nav-drawer-heading">
+            <span>Menu</span>
+            <button className="nav-drawer-close" type="button" aria-label="Close menu" onClick={closeDrawer}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
           <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`} {...submenuHover('menu-services')}>
             <button
               className="nav-trigger"
@@ -256,6 +285,7 @@ function SiteHeader({ group }: { group?: string }) {
                   <Link href="/products">All products</Link>
                   <Link href="/nexus">Nexus · Clinic management</Link>
                   <Link href="/pharmasense">PharmaSense · Pharmacy billing</Link>
+                  <Link href="/work-city-hardware">StoreSense · Store Management</Link>
                 </div>
               </div>
             </div>
@@ -271,8 +301,8 @@ function SiteHeader({ group }: { group?: string }) {
             Gallery
           </Link>
           <div className="nav-mobile-cta">
-            <Link className="btn btn-primary ds-gloss unified-button" href="/audit">
-              <span className="inner">Free Digital Audit</span>
+            <Link className="btn btn-primary ds-gloss unified-button ds-lux" href="/audit">
+              <span className="inner ds-lux-in">Free Digital Audit</span>
             </Link>
           </div>
         </nav>
