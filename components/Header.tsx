@@ -36,6 +36,8 @@ function SiteHeader({ group }: { group?: string }) {
   const [query, setQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const hoverClose = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hoverMenu = useRef<string | null>(null);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -51,6 +53,8 @@ function SiteHeader({ group }: { group?: string }) {
   useEffect(() => {
     const header = headerRef.current;
     const closeMenus = () => {
+      clearTimeout(hoverClose.current);
+      hoverMenu.current = null;
       setOpenMenu(null);
       setMobileOpen(false);
       setSearchOpen(false);
@@ -73,6 +77,9 @@ function SiteHeader({ group }: { group?: string }) {
     }
     const desktop = matchMedia('(min-width:1200px)');
     const closeMobile = () => {
+      clearTimeout(hoverClose.current);
+      hoverMenu.current = null;
+      setOpenMenu(null);
       if (desktop.matches) setMobileOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
@@ -80,6 +87,7 @@ function SiteHeader({ group }: { group?: string }) {
     document.addEventListener('focusin', handleFocusOutside);
     desktop.addEventListener('change', closeMobile);
     return () => {
+      clearTimeout(hoverClose.current);
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('click', handleClickOutside);
       document.removeEventListener('focusin', handleFocusOutside);
@@ -100,9 +108,32 @@ function SiteHeader({ group }: { group?: string }) {
   }, [mobileOpen]);
 
   const toggleMenu = (id: string) => {
+    clearTimeout(hoverClose.current);
     setSearchOpen(false);
-    setOpenMenu((prev) => (prev === id ? null : id));
+    const openedByHover = hoverMenu.current === id;
+    hoverMenu.current = null;
+    setOpenMenu(prev => prev === id && !openedByHover ? null : id);
   };
+
+  const submenuHover = (id: string) => ({
+    onPointerEnter(event: React.PointerEvent<HTMLElement>) {
+      if (event.pointerType !== 'mouse' || !matchMedia('(min-width:1200px) and (hover:hover)').matches) return;
+      clearTimeout(hoverClose.current);
+      if (openMenu === id) return;
+      hoverMenu.current = id;
+      setSearchOpen(false);
+      setOpenMenu(id);
+    },
+    onPointerLeave(event: React.PointerEvent<HTMLElement>) {
+      if (event.pointerType !== 'mouse' || !matchMedia('(min-width:1200px) and (hover:hover)').matches) return;
+      if (hoverMenu.current !== id || event.currentTarget.querySelector('.mega :focus-visible')) return;
+      clearTimeout(hoverClose.current);
+      hoverClose.current = setTimeout(() => {
+        hoverMenu.current = null;
+        setOpenMenu(current => current === id ? null : current);
+      }, 200);
+    },
+  });
 
   const results: SearchResult[] = React.useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -146,7 +177,7 @@ function SiteHeader({ group }: { group?: string }) {
         </Link>
 
         <nav className={`nav${mobileOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation" onClick={closeNavigation}>
-          <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`}>
+          <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`} {...submenuHover('menu-services')}>
             <button
               className="nav-trigger"
               type="button"
@@ -156,7 +187,7 @@ function SiteHeader({ group }: { group?: string }) {
             >
               Services<span className="chevron" aria-hidden="true"></span>
             </button>
-            <div className="mega" id="menu-services">
+            <div className="mega" id="menu-services" inert={openMenu !== 'menu-services'}>
               <div className="container mega-grid">
                 <div className="mega-intro">
                   <span className="eyebrow">Services</span>
@@ -175,7 +206,7 @@ function SiteHeader({ group }: { group?: string }) {
             </div>
           </div>
 
-          <div className={`nav-item${openMenu === 'menu-industries' ? ' open' : ''}`}>
+          <div className={`nav-item${openMenu === 'menu-industries' ? ' open' : ''}`} {...submenuHover('menu-industries')}>
             <button
               className="nav-trigger"
               type="button"
@@ -185,7 +216,7 @@ function SiteHeader({ group }: { group?: string }) {
             >
               Industries<span className="chevron" aria-hidden="true"></span>
             </button>
-            <div className="mega" id="menu-industries">
+            <div className="mega" id="menu-industries" inert={openMenu !== 'menu-industries'}>
               <div className="container mega-grid">
                 <div className="mega-intro">
                   <span className="eyebrow">Industries</span>
@@ -204,7 +235,7 @@ function SiteHeader({ group }: { group?: string }) {
             </div>
           </div>
 
-          <div className={`nav-item${openMenu === 'menu-products' ? ' open' : ''}`}>
+          <div className={`nav-item${openMenu === 'menu-products' ? ' open' : ''}`} {...submenuHover('menu-products')}>
             <button
               className="nav-trigger"
               type="button"
@@ -214,7 +245,7 @@ function SiteHeader({ group }: { group?: string }) {
             >
               Products<span className="chevron" aria-hidden="true"></span>
             </button>
-            <div className="mega" id="menu-products">
+            <div className="mega" id="menu-products" inert={openMenu !== 'menu-products'}>
               <div className="container mega-grid">
                 <div className="mega-intro">
                   <span className="eyebrow">Products</span>
