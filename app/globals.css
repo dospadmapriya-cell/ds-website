@@ -2426,8 +2426,17 @@ html body #faq .faq-list details:not([open]):hover summary .ds-faq-x{background:
 html body :is(#industries,#products,#audit,#faq,#why,#work,#services,#process,main,section,header,footer) :is(a,button).ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux{border-radius:16px!important;padding:2px!important;min-height:0!important;height:auto!important;width:auto;letter-spacing:normal!important;text-transform:none!important;font-weight:500!important;font-size:15px!important;line-height:1.2!important}
 html body :is(#industries,#products,#audit,#faq,#why,#work,#services,#process,main,section,header,footer) :is(a,button).ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux .ds-lux-in{padding:12px 22px!important;border-radius:14px!important;font-size:15px!important;font-weight:500!important;letter-spacing:normal!important;line-height:1.2!important;min-height:0!important}
 html body :is(#industries,#products,#audit,#faq,#why,#work,#services,#process,main,section,header,footer) :is(a,button).ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux.ds-lux::before{border-radius:16px!important;height:100%!important;width:70px!important}
-html body #faq .faq-list{display:block!important;columns:2 420px;column-gap:20px!important}
-html body #faq .faq-list details{break-inside:avoid;display:block!important;width:100%!important;align-self:start!important;height:auto!important}
+html body #faq .faq-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 20px!important;
+  align-items:start;
+}
+#faq .faq-column{min-width:0}
+html body #faq .faq-list details{display:block!important;width:100%!important;height:auto!important}
+@media (max-width:955px){
+  html body #faq .faq-list{grid-template-columns:minmax(0,1fr)}
+}
 html body #industries .tab:not([aria-selected=true],[aria-expanded=true]):hover{background:#E6F0F5!important;color:#0E2536!important;border-radius:18px!important}
 html body #industries .tab:not([aria-selected=true],[aria-expanded=true]):hover .industry-number,html body #industries .tab:not([aria-selected=true],[aria-expanded=true]):hover .industry-arrow{background-color:#fff!important}
 html body #industries .tab:not([aria-selected=true],[aria-expanded=true]):hover .industry-name{color:#0E2536!important}
