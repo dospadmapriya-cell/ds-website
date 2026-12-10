@@ -1344,7 +1344,8 @@ main .hero.hero-reference{background:#f5f6f6!important;background-image:none!imp
 .hero-reference .hero-card .benefit,.hero-reference .hero-card .benefit:first-of-type,.hero-reference .hero-card .benefit:last-child{border-radius:21px;padding:17px!important}
 .hero-reference .hero-card .benefit-team,.hero-reference .hero-card .benefit-team:last-child{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:12px;background:#2b4052;padding:17px!important}
 .hero-reference .hero-card .benefit-team>div{display:flex;flex-direction:column;gap:7px}
-.hero-reference .hero-card .benefit-team h2{font-size:17px!important;line-height:1.17;letter-spacing:-.018em;font-weight:600!important;color:white;margin:0;max-width:none}
+.hero-reference .hero-card .benefit-team > div{min-width:0}
+.hero-reference .hero-card .benefit-team b{max-width:none}
 .hero-reference .hero-card .benefit-team h2 .heading-accent{color:#9bd155}
 .hero-reference .hero-card .benefit-team p{position:static;opacity:1;transform:none;background:none;padding:0;display:block;pointer-events:auto;color:#deebf1;font-size:16px;line-height:1.36}
 .hero-reference .hero-card .benefit-team strong{display:block;color:#fff;font-size:16px;line-height:1.2;font-weight:600}
@@ -1498,11 +1499,8 @@ html body .hero-reference .hero-visual-grid{
 html body .hero-reference .hero-photo-frame{min-height:0;height:auto!important;align-self:stretch}
 }
 @media (min-width:901px) and (max-height:760px){
-  html body .hero-reference h1{font-size:clamp(36px,7.4dvh,56px)!important}
-  html body .hero-reference .hero-copy{padding-top:0}
-  html body .hero-reference .hero-copy .eyebrow{margin-bottom:12px}
-  html body .hero-reference .hero-copy .lead{margin-block:16px 0!important}
-  html body .hero-reference .hero-copy .actions{margin-top:20px}
+  html body .hero-reference h1{font-size:clamp(36px,7.4vh,56px)!important}
+  html body .hero-reference .lead{margin-bottom:20px!important}
 }
 @media (min-width:901px) and (max-height:760px){
 html body .hero-reference .hero-card .benefit,html body .hero-reference .hero-card .benefit:first-of-type,html body .hero-reference .hero-card .benefit:last-child{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:clamp(76px,calc((100svh - var(--ds-hh,96px) - 110px) / 4),120px)!important}
@@ -2442,7 +2440,7 @@ html body #industries [role=tabpanel]:not([hidden]){animation:dsPanelIn .35s cub
 html body .hero.hero-reference h1 .digital-word,html body .hero.hero-reference .hero-copy .digital-word{color:var(--logo-blue)!important;-webkit-text-fill-color:var(--logo-blue)!important}
 html body .hero.hero-reference h1 .growth-word,html body .hero.hero-reference .hero-copy .growth-word{color:var(--logo-green)!important;-webkit-text-fill-color:var(--logo-green)!important}
 /* section heading accents: logo blue → logo green */
-html body main section:not(.audit):not(.inner-hero) h2 .heading-accent,html body #why h2 .heading-accent,html body #services h2 .heading-accent{background:linear-gradient(90deg,var(--logo-blue) 0%,var(--logo-blue) 40%,var(--logo-green) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body main section:not(.audit):not(.inner-hero) h2 .heading-accent,html body #why h2 .heading-accent,html body #services h2 .heading-accent,html body .hero-reference .benefit-team b .heading-accent{background:linear-gradient(90deg,var(--logo-blue) 0%,var(--logo-blue) 40%,var(--logo-green) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 html body section.audit h2 .heading-accent{color:var(--logo-green)!important;-webkit-text-fill-color:var(--logo-green)!important}
 html body #why .why-number{background:linear-gradient(90deg,var(--logo-blue),var(--logo-green))!important;-webkit-background-clip:text!important;background-clip:text!important}
 html body .hero-reference .hero-card .benefit .heading-accent{color:var(--logo-green-d)!important}
@@ -3175,9 +3173,8 @@ html body .site-header .nav-link:active {
 :root {
   --text-caption: 12px;
   --text-section: clamp(32px, 3vw, 46px);
-  --text-display: clamp(38px, 4.8vw, 72px);
 }
-html body main h1,
+html body main section:not(.hero-reference) h1,
 html body main h2,
 html body main h3,
 html body section.closing h2 {
@@ -3186,31 +3183,21 @@ html body section.closing h2 {
 html body main>section:not(.hero-reference) h2 {
   font-size: var(--text-section) !important;
 }
-html body .hero-reference .hero-copy h1 {
-  font-size: var(--text-display) !important;
-}
 @supports (font-size: round(1px, 1px)) {
   html body main>section:not(.hero-reference) h2 {
     font-size: round(var(--text-section), 1px) !important;
   }
-  html body .hero-reference .hero-copy h1 {
-    font-size: round(var(--text-display), 1px) !important;
-  }
-}
-html body .hero-reference .hero-card .benefit b {
-  font-size: var(--type-base) !important;
 }
 html body main .micro-label,
 html body main .chip {
   font-size: var(--text-caption);
 }
 @keyframes dsHeroEnter {
-  from { translate: 0 12px; }
+  from { translate: 0 28px; }
   to { translate: none; }
 }
 .hero-reference .ds-in {
   animation-name: dsHeroEnter;
-  animation-duration: .5s;
 }
 @media (max-width: 768px) {
   .ds-bgfx .ds-blob,
