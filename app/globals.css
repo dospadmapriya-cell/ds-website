@@ -2754,13 +2754,9 @@ html body :is(main>section,section.closing):not(.hero-reference):not(.inner-hero
 html body :is(main>section,section.closing):not(.hero-reference):not(.inner-hero):not(.audit):not(#ds-a):not(#ds-b):not(#ds-c)>.container>:last-child{margin-bottom:0!important}
 @media (max-width:640px){:root{--ds-sec-y:56px}}
 
-/* The last content section and contact panel share one section gap. */
+/* Keep the preceding section's spacing separate from the white contact panel. */
 html body main:has(~ section.closing) > section:last-of-type:not(.inner-hero,.hero-reference,.audit,#ds-a,#ds-b,#ds-c) {
   --section-end-gap: calc(var(--ds-sec-y) / 2);
-}
-
-html body main:has(> section:last-of-type:not(.inner-hero,.hero-reference,.audit,#ds-a,#ds-b,#ds-c)) ~ section.closing {
-  --section-start-gap: calc(var(--ds-sec-y) / 2);
 }
 
 /* spacing balance: audit, hero, footer */
