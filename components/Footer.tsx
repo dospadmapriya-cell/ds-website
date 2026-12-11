@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import CopyrightYear from './CopyrightYear';
 import { talkCurve, talkRings, waves } from '@/lib/v2Artwork';
 
 export default function Footer() {
@@ -185,7 +186,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal-row">
-            <span>© 2026 Docking Station Technologies Private Limited. All rights reserved.</span>
+            <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited. All rights reserved.</span>
             <div>
               <Link href="/privacy">Privacy information</Link>
               <Link href="/terms">Website terms</Link>

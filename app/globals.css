@@ -2960,7 +2960,7 @@ html body :is(section#process,section.ds-proc) .ds-pills.ds-pills::before{top:50
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{position:absolute;left:0;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:0;color:#142E40;opacity:0;will-change:transform,opacity}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler svg{position:relative;width:40px;height:40px;display:block;filter:drop-shadow(0 0 6px rgba(0,174,239,.55))}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler::before{content:"";position:absolute;right:26px;top:50%;width:70px;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,rgba(0,174,239,0),rgba(0,174,239,.55) 70%,rgba(20,46,64,.9));}
-@media (max-width:900px){html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{display:none!important}}
+@media (max-width:520px){html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{display:none!important}}
 @media (prefers-reduced-motion:reduce){html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{display:none!important}}
 
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{width:auto;height:auto}
@@ -2977,6 +2977,27 @@ html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow .ds-cstr
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler{width:0!important;height:0!important}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-traveler::before{right:0!important}
 html body :is(section#process,section.ds-proc) .ds-pills.ds-pills::before{display:none!important;content:none!important}
+
+@media (520px < width <= 900px) {
+  .ds-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body :is(section#process,section.ds-proc) .ds-pills .ds-pill {
+    margin-inline: 0 !important;
+  }
+
+  .ds-pills .ds-pill.grad {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ds-pills .ds-pill.img:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
 
 @media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
   html body :is(section#process,section.ds-proc) .ds-pills.ds-pills.ds-on::after {
@@ -3005,6 +3026,26 @@ html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.grad:hover::be
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.grad>*{position:relative;z-index:1}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.grad b,html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.grad em{color:#fff!important;text-shadow:0 1px 6px rgba(0,70,110,.45)}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.grad em{opacity:1!important}
+
+@media (900px < width <= 1120px) {
+  html body :is(section#process,section.ds-proc) .ds-pills {
+    gap: 18px !important;
+  }
+
+  .ds-pills .ds-pill:not(.arrow) {
+    padding-inline: 14px !important;
+    border-radius: 40px;
+  }
+
+  .ds-pills .ds-pill b {
+    font-size: 22px;
+  }
+
+  .ds-pills .ds-pill.arrow {
+    flex-basis: 96px !important;
+    height: 96px !important;
+  }
+}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow{color:#00AEEF!important}html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow svg{color:#00AEEF!important;stroke:#00AEEF!important;filter:drop-shadow(0 0 6px rgba(0,174,239,.35))}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow{background:#8CC63E!important;box-shadow:0 18px 34px -18px rgba(110,170,40,.65)!important}
 html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow{color:#fff!important}html body :is(section#process,section.ds-proc) .ds-pills .ds-pill.arrow svg{color:#fff!important;stroke:#fff!important;filter:drop-shadow(0 1px 4px rgba(60,110,20,.35))!important}
@@ -3324,6 +3365,18 @@ html body section#audit.audit > .container > .two-col > form.form-card > .field 
 
 /* Let each contact tile grow with its text in the stacked layout. */
 @media (max-width: 999px) {
+  html body section.closing .closing-banner {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+    padding: 22px clamp(18px, 4vw, 32px) !important;
+  }
+
+  html body section.closing .closing-banner .actions {
+    margin-top: 0;
+  }
+
   html body section.closing .contact-row {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;

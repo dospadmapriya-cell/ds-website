@@ -85,12 +85,39 @@ export function mountJourney(grid: Element | undefined, pills: HTMLElement | und
     pills.append(traveler);
     center.prepend(streak);
     let visible = false;
+    const tablet = matchMedia('(520px < width <= 900px)');
+    const phone = matchMedia('(max-width: 520px)');
 
     function drawProcess() {
       animations.forEach(animation => animation.cancel());
       animations = [];
-      if (!pills || !visible || reduced.matches || matchMedia('(max-width:900px)').matches) return;
+      if (!pills || !visible || reduced.matches || phone.matches) return;
       const bounds = pills.getBoundingClientRect();
+      const timing = { duration: 5200, iterations: Infinity, easing: 'linear', delay: 600 };
+
+      if (tablet.matches) {
+        const [discover, design, build, support] = steps.filter(step => step !== center);
+        const point = (step: HTMLElement) => {
+          const rect = step.getBoundingClientRect();
+          return [rect.left + rect.width / 2 - bounds.left, rect.top + rect.height / 2 - bounds.top];
+        };
+        const [left, top] = point(discover);
+        const [right] = point(design);
+        const [, bottom] = point(build);
+        const [end] = point(support);
+        const turn = 20;
+        const offsetPath = `path("M ${left} ${top} H ${right - turn} Q ${right} ${top} ${right} ${top + turn} V ${bottom - turn} Q ${right} ${bottom} ${right - turn} ${bottom} H ${end}")`;
+        traveler.style.top = '0';
+        animations = [traveler.animate([
+          { offset: 0, offsetPath, offsetDistance: '0%', opacity: 0 },
+          { offset: .03, offsetPath, offsetDistance: '3%', opacity: 1 },
+          { offset: .88, offsetPath, offsetDistance: '100%', opacity: 1 },
+          { offset: .96, offsetPath, offsetDistance: '100%', opacity: 0 },
+          { offset: 1, offsetPath, offsetDistance: '100%', opacity: 0 },
+        ], timing)];
+        return;
+      }
+
       const first = steps[0].getBoundingClientRect();
       const last = steps.at(-1)!.getBoundingClientRect();
       const middle = center.getBoundingClientRect();
@@ -107,7 +134,6 @@ export function mountJourney(grid: Element | undefined, pills: HTMLElement | und
         { offset: .96, transform: `translateX(${end + 20 - offset}px)`, opacity: 0 },
         { offset: 1, transform: `translateX(${end + 20 - offset}px)`, opacity: 0 },
       ];
-      const timing = { duration: 5200, iterations: Infinity, easing: 'linear', delay: 600 };
       animations = [traveler.animate(frames(0), timing), streak.animate(frames(middle.left - bounds.left), timing)];
     }
 
@@ -124,6 +150,8 @@ export function mountJourney(grid: Element | undefined, pills: HTMLElement | und
     pillResize = new ResizeObserver(drawProcess);
     pillResize.observe(pills);
     reduced.addEventListener('change', drawProcess, { signal });
+    tablet.addEventListener('change', drawProcess, { signal });
+    phone.addEventListener('change', drawProcess, { signal });
   }
 
   return () => {
