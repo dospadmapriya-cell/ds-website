@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { socialPreview } from '@/lib/siteMetadata';
+import { siteOrigin, socialPreview } from '@/lib/siteMetadata';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dockingstation.co.in'),
+  metadataBase: new URL(siteOrigin),
   title: 'Software, websites and digital growth | Docking Station',
   description:
     'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',

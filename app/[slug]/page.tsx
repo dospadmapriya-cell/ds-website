@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
-import { socialPreview } from '@/lib/siteMetadata';
+import { pageBreadcrumbs, pageSocialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
 
 interface PageProps {
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const title = page.metaTitle ?? `${page.title} | Docking Station`;
   const description = page.description ? { description: page.description } : {};
+  const preview = pageSocialPreview(page.body, page.title);
   return {
     title,
     ...description,
@@ -36,11 +37,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       ...description,
       url: `/${slug}`,
-      images: [socialPreview],
+      images: [preview],
     },
     twitter: {
       card: 'summary_large_image',
-      images: [socialPreview.url],
+      images: [preview],
       title,
       ...description,
     },
@@ -57,6 +58,12 @@ export default async function SubPage({ params }: PageProps) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(pageBreadcrumbs(slug, page.title, page.group)).replace(/</g, '\\u003c'),
+        }}
+      />
       <main
         id="main-content"
         data-page={slug}
