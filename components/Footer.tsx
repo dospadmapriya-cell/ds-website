@@ -140,9 +140,6 @@ export default function Footer() {
                   <Link href="/industry-manufacturing">Manufacturing and industrial</Link>
                 </li>
                 <li>
-                  <Link href="/industry-home-services">Home and local services</Link>
-                </li>
-                <li>
                   <Link href="/industry-other-industries">Also built for</Link>
                 </li>
               </ul>
