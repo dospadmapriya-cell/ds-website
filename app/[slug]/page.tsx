@@ -24,20 +24,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) {
     return { title: 'Not Found | Docking Station' };
   }
+  const title = page.metaTitle ?? `${page.title} | Docking Station`;
+  const description = page.description ? { description: page.description } : {};
   return {
-    title: `${page.title} | Docking Station`,
+    title,
+    ...description,
     alternates: {
       canonical: `/${slug}`,
     },
     openGraph: {
-      title: `${page.title} | Docking Station`,
+      title,
+      ...description,
       url: `/${slug}`,
       images: [socialPreview],
     },
     twitter: {
       card: 'summary_large_image',
       images: [socialPreview.url],
-      title: `${page.title} | Docking Station`,
+      title,
+      ...description,
     },
   };
 }
