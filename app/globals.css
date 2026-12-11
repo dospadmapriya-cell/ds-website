@@ -4326,3 +4326,10 @@ html body main[data-page="careers"] .careers-enquiry > a .inner {
   padding: 4px 0 !important;
   overflow-wrap: anywhere;
 }
+
+/* ===== Fix mobile footer links breaking mid-word ===== */
+html body .site-footer .footer-grid li a {
+  display: block !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
