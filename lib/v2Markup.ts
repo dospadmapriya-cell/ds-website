@@ -10,9 +10,9 @@ const originalWidths: Record<string, number> = existsSync(widthManifest)
 
 const projectPhotos: Record<string, string> = {
   'work-doctorverse': 'media-1e8092980e19d0.webp',
-  'work-klp': 'project-klp-residency.webp',
+  'work-klp': 'client-klp-residency.webp',
   'work-medayil': 'media-5baa93a4b76ede.webp',
-  'work-klp-finance': 'hero-digital-projects-unique.webp',
+  'work-klp-finance': 'client-klp-finance.webp',
   'work-drona': 'client-drona.webp',
   'work-city-hardware': 'client-city-hardware.webp',
   'work-dental': 'hero-work-dental-unique.webp',

@@ -2181,6 +2181,7 @@ html body main .feature::before,html body main section:not(#services) .service-c
 html body main .feature:nth-child(even)::before,html body main section:not(#services) .service-card:nth-child(even)::before,html body main .person:nth-child(even)::before{background:var(--ds-shapes-b) center/cover no-repeat!important}
 html body main .feature:hover :is(h3,h4,b,strong,small,a),html body main section:not(#services) .service-card:hover :is(h3,h4,b,strong,small,a),html body main .person:hover :is(h3,h4,b,strong,small){color:#0E2536!important}
 html body main .feature:hover p,html body main section:not(#services) .service-card:hover p,html body main .person:hover :is(p,span){color:#3F5261!important}
+html body main .feature:hover :is(h3,h4) span{color:inherit!important}
 html body main .feature:hover,html body main section:not(#services) .service-card:hover,html body main .person:hover{box-shadow:0 26px 48px -26px rgba(11,74,110,.35),inset 0 1px 0 #fff!important;border-color:rgba(255,255,255,.9)!important}
 html body main .feature:hover .icon-box,html body main section:not(#services) .service-card:hover .icon-box{background:#fff!important;box-shadow:0 8px 18px -10px rgba(11,74,110,.45)!important}
 html body main .form-card{border-radius:26px!important;background:var(--ds-shapes-c) center/cover no-repeat,#fff!important}
@@ -2573,7 +2574,7 @@ html body section.closing .contact-row .contact-detail .contact-value:first-chil
 html body section.closing .contact-row>*:last-child::after{border-radius:12px!important;background-color:#F3F7F9!important}
 html body section.closing .contact-row>*:last-child:hover::after{background-color:var(--logo-green)!important;transform:none!important}
 /* Search bar: no inner focus box, ring on the whole bar instead */
-html body #site-search-query,html body #site-search-query:focus,html body #site-search-query:focus-visible{outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body #site-search-query{outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
 html body form.inline-search-bar{border-radius:16px!important;transition:box-shadow .25s ease,border-color .25s ease}
 html body form.inline-search-bar:focus-within{border-color:#00AEEF!important;box-shadow:0 0 0 4px rgba(0,174,239,.15)!important;outline:none!important}
 html body section#audit .check-status{color:#CDEBD0!important;font-size:13px!important;margin:8px 0 0!important}
@@ -4025,4 +4026,303 @@ html body main[data-page="work"] section:not(#work) .work-cards .client-card a.d
       grid-row: 6;
     }
   }
+}
+
+/* Keep the search controls and results within their available width. */
+html body .inline-search-bar .inline-search-submit {
+  display: grid !important;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  margin-inline-start: -5px;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+html body .inline-search-bar .inline-search-submit:hover {
+  background: var(--ice) !important;
+}
+html body .inline-search-bar .inline-search-submit:hover {
+  transform: none;
+  box-shadow: none !important;
+}
+html body .inline-search-bar .inline-search-submit:focus-visible {
+  outline-offset: -3px !important;
+}
+@media (forced-colors: active) {
+  html body form.inline-search-bar:focus-within {
+    outline: 2px solid Highlight !important;
+  }
+}
+.search-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.search-preview-heading .search-status {
+  margin: 0;
+}
+.search-view-all {
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 600;
+}
+.search-view-all:hover {
+  text-decoration: underline;
+}
+.site-search-panel .site-search-results {
+  max-height: none;
+  overflow: visible;
+}
+.site-search-panel .inline-search-matches {
+  max-height: none;
+  overflow: visible;
+}
+.site-search-panel .site-search-result,
+.search-page-status,
+.search-page-results .site-search-result {
+  overflow-wrap: anywhere;
+}
+.search-page h1 {
+  margin-bottom: 24px;
+}
+.search-page-status {
+  margin: 18px 0 8px;
+  color: var(--muted);
+}
+html body .search-page-results {
+  list-style: none;
+  min-width: 0;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+.search-page-results .site-search-result {
+  display: grid;
+  grid-template-columns: clamp(64px, 14vw, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+}
+.search-page-results img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+@media (max-width: 480px) {
+  html body form.inline-search-bar {
+    padding-inline: 10px !important;
+    gap: 8px !important;
+  }
+  .search-page-results .site-search-result {
+    padding: 10px;
+  }
+}
+
+/* Contact page enquiry and office cards. */
+body:has(main[data-page="contact"]) > .closing {
+  display: none !important;
+}
+main[data-page="contact"] .contact-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+main[data-page="contact"] .enquiry-form {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+}
+main[data-page="contact"] .enquiry-form .field > :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+main[data-page="contact"] .contact-details {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+main[data-page="contact"] .contact-details > :is(.contact-method, .contact-follow) {
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff, #f7fbfd);
+  box-shadow: 0 0 0 1px #e3ecf1, 0 22px 44px -32px rgba(16, 47, 76, .45);
+}
+main[data-page="contact"] .contact-method {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 4px clamp(12px, 1.6vw, 18px);
+}
+main[data-page="contact"] .contact-method > :not(.contact-method-icon) {
+  grid-column: 2;
+}
+main[data-page="contact"] .contact-method-icon {
+  grid-row: 1 / span 4;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4vw, 52px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #1fbaf2, #0099d8);
+  box-shadow: 0 10px 22px -10px rgba(16, 47, 76, .55);
+}
+main[data-page="contact"] .contact-method:nth-child(2) .contact-method-icon {
+  background: linear-gradient(135deg, #9bd24c, #6fae2a);
+}
+main[data-page="contact"] .contact-method:nth-child(3) .contact-method-icon {
+  background: linear-gradient(135deg, #0b4d7a, #0d3a5c);
+}
+main[data-page="contact"] .contact-method-icon svg {
+  width: 23px;
+  height: 23px;
+}
+html body main[data-page="contact"] .contact-details .eyebrow {
+  display: block;
+  margin: 2px 0 4px;
+  color: #526977 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+main[data-page="contact"] .contact-details .eyebrow::before {
+  display: none;
+}
+html body main[data-page="contact"] .contact-method h3 {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 22px) !important;
+  line-height: 1.3;
+}
+html body main[data-page="contact"] .contact-method a {
+  color: var(--ink);
+  text-decoration: none;
+}
+html body main[data-page="contact"] .contact-method a:hover {
+  color: var(--link);
+}
+main[data-page="contact"] .contact-method:first-child > a {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid #d9e6ec;
+  border-radius: 999px;
+  background: #fff;
+}
+main[data-page="contact"] .contact-method p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+html body main[data-page="contact"] .contact-map-link {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top right, #126494, transparent 65%), linear-gradient(135deg, #0b4d7a, #0a2e4a);
+  box-shadow: 0 24px 44px -26px rgba(11, 58, 92, .8);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.contact-map-icon,
+.contact-map-arrow {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+}
+.contact-map-icon {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .12);
+}
+.contact-map-arrow {
+  border-radius: 50%;
+  color: #102f40;
+  background: #8cc63e;
+}
+.contact-map-link svg {
+  width: 19px;
+  height: 19px;
+}
+main[data-page="contact"] .contact-follow,
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+main[data-page="contact"] .contact-follow {
+  justify-content: space-between;
+}
+.site-footer .social-links {
+  margin-top: 24px;
+}
+html body :is(main[data-page="contact"], .site-footer) .social-links a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #fff !important;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+  text-decoration: none;
+}
+.social-links svg {
+  width: 19px;
+  height: 19px;
+}
+html body main[data-page="contact"] .social-links .social-facebook,
+html body .site-footer .social-facebook:hover {
+  background: #1877f2;
+}
+html body main[data-page="contact"] .social-links .social-instagram,
+html body .site-footer .social-instagram:hover {
+  background: radial-gradient(circle at 30% 110%, #ffd776, #f77737 25%, #e1306c 55%, #833ab4);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main[data-page="contact"] .contact-method,
+  main[data-page="contact"] .contact-map-link,
+  .contact-map-arrow {
+    transition: transform .35s ease;
+  }
+  main[data-page="contact"] :is(.contact-method, .contact-map-link):hover {
+    transform: translateY(-3px);
+  }
+  .contact-map-link:hover .contact-map-arrow {
+    transform: rotate(45deg);
+  }
+}
+@media (max-width: 760px) {
+  main[data-page="contact"] .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Align the Careers email action with the copy and note. */
+main[data-page="careers"] .careers-enquiry {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+main[data-page="careers"] .careers-enquiry > :is(.lead, .message-strip) {
+  margin: 0;
+  width: 100%;
+}
+main[data-page="careers"] .careers-enquiry > a {
+  min-width: 0;
+  max-width: 100%;
+}
+html body main[data-page="careers"] .careers-enquiry > a .inner {
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 0 !important;
+  overflow-wrap: anywhere;
 }

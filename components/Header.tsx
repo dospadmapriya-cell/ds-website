@@ -2,25 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
 import { PAGES } from '@/data/pages';
 import { mountPressFeedback } from '@/lib/v2Press';
-
-interface SearchResult {
-  slug: string;
-  title: string;
-  snippet: string;
-}
-
-let searchIndex: Array<{ slug: string; title: string; content: string; searchable: string }> | undefined;
-
-function getSearchIndex() {
-  return searchIndex ??= Object.entries(PAGES).map(([slug, page]) => {
-    const source = new DOMParser().parseFromString(page.body, 'text/html');
-    const content = (source.body.textContent ?? '').replace(/\s+/g, ' ').trim();
-    return { slug, title: page.title, content, searchable: `${page.title} ${content}`.toLowerCase() };
-  });
-}
 
 export default function Header() {
   const pathname = usePathname();
@@ -34,6 +19,9 @@ function SiteHeader({ group }: { group?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const router = useRouter();
+  const [submitting, startSearch] = React.useTransition();
+  const { results, loading, failed } = useSiteSearch(searchOpen ? query : '');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const hoverClose = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -155,22 +143,8 @@ function SiteHeader({ group }: { group?: string }) {
     },
   });
 
-  const results: SearchResult[] = React.useMemo(() => {
-    const search = query.trim().toLowerCase();
-    if (search.length < 2) return [];
-    const words = search.split(/\s+/);
-    return getSearchIndex()
-      .filter(({ searchable }) => words.every(word => searchable.includes(word)))
-      .sort((a, b) => Number(b.title.toLowerCase().includes(search)) - Number(a.title.toLowerCase().includes(search)))
-      .slice(0, 10)
-      .map(({ slug, title, content }) => {
-        const start = Math.max(0, content.toLowerCase().indexOf(search) - 35);
-        return { slug, title, snippet: `${start ? '…' : ''}${content.slice(start, start + 150)}…` };
-      });
-  }, [query]);
-
-  const matchingPages = results.length;
-  const showMatches = query.trim().length >= 2;
+  const showMatches = Boolean(query.trim());
+  const isSearching = loading || submitting;
   const closeSearch = () => {
     setSearchOpen(false);
     headerRef.current?.querySelector<HTMLElement>('.header-search-toggle')?.focus({ preventScroll: true });
@@ -352,21 +326,28 @@ function SiteHeader({ group }: { group?: string }) {
           <form
             className="inline-search-bar"
             role="search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              headerRef.current?.querySelector<HTMLAnchorElement>('.site-search-result')?.click();
+            action="/ds-website/search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!showMatches) return;
+              const destination = searchHref(query);
+              startSearch(() => router.push(destination));
+              if (window.location.pathname.endsWith('/search')) setSearchOpen(false);
             }}
           >
-            <svg className="inline-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m16 16 4.5 4.5" />
-            </svg>
+            <button className="inline-search-submit" type="submit" aria-label="Show search results">
+              <svg className="inline-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+            </button>
             <label className="inline-search-label" htmlFor="site-search-query">
               Search Docking Station
             </label>
             <input
               ref={searchInputRef}
               id="site-search-query"
+              name="q"
               type="search"
               placeholder="Search..."
               autoComplete="off"
@@ -387,19 +368,28 @@ function SiteHeader({ group }: { group?: string }) {
           </form>
 
           <div className="inline-search-matches" hidden={!showMatches}>
-            <p className="search-status" aria-live="polite">
-              {showMatches && (matchingPages ? `${matchingPages} matching page${matchingPages === 1 ? '' : 's'}` : 'No matching pages. Try a service or product name.')}
-            </p>
-            <div id="site-search-results" className="site-search-results">
-              {results.map((r) => (
+            <div className="search-preview-heading">
+              <p className="search-status" role="status">
+                {showMatches && (isSearching ? 'Searching…' : failed ? 'Search is unavailable. Try again.'
+                  : results.length ? `${results.length} result${results.length === 1 ? '' : 's'}`
+                  : 'No results found. Try a different keyword.')}
+              </p>
+              {showMatches && (
+                <Link href={searchHref(query)} className="search-view-all" onClick={() => setSearchOpen(false)}>
+                  View all results
+                </Link>
+              )}
+            </div>
+            <div id="site-search-results" className="site-search-results" aria-busy={isSearching}>
+              {!isSearching && results.slice(0, 5).map(result => (
                 <Link
-                  key={r.slug}
-                  href={r.slug === 'index' ? '/' : `/${r.slug}`}
+                  key={result.title}
+                  href={result.href}
                   className="site-search-result"
                   onClick={() => setSearchOpen(false)}
                 >
-                  <strong>{r.title}</strong>
-                  <small>{r.snippet}</small>
+                  <strong>{result.title}</strong>
+                  <small>{result.description}</small>
                 </Link>
               ))}
             </div>

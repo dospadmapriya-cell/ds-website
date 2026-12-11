@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
 import { talkCurve, talkRings, waves } from '@/lib/v2Artwork';
+import { socialLinksHtml } from '@/lib/socialLinks';
 
 export default function Footer() {
   return (
@@ -180,6 +181,7 @@ export default function Footer() {
                   <Link href="/contact?interest=nexus">Book a demo</Link>
                 </li>
               </ul>
+              <div className="social-links" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
             </div>
           </div>
           <div className="legal-row">
