@@ -3947,3 +3947,82 @@ html body main .project-case-media img.case-photo {
 html body :is(button, input[type="submit"], input[type="button"], a.btn, a.unified-button, a.card-text-link) {
   min-height: 46px !important;
 }
+
+
+
+
+/* Compact project cards and align their deliverables within each row. */
+html body main[data-page="work"] section:not(#work) .work-cards {
+  grid-auto-rows: auto;
+  gap: clamp(18px, 2vw, 24px) !important;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .ds-cc-photo {
+  aspect-ratio: 2 / 1;
+  align-self: start;
+  width: 100%;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .client-body {
+  min-height: 0;
+  gap: 0;
+  padding: clamp(16px, 1.5vw, 20px) clamp(16px, 1.6vw, 22px) 0 !important;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .client-body :is(.eyebrow, h3) {
+  margin-bottom: 8px !important;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .client-body > p {
+  min-height: 0;
+  padding-top: 0;
+  line-height: 1.45 !important;
+  margin-bottom: 14px !important;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .delivered {
+  margin-bottom: 0;
+  padding-top: 12px;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .delivered > span {
+  margin-bottom: 8px;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .chips {
+  gap: 8px;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .chip {
+  font-size: 12px !important;
+  padding: 3px 8px !important;
+}
+html body main[data-page="work"] section:not(#work) .work-cards .client-card a.ds-card-arrow {
+  padding: 10px clamp(16px, 1.6vw, 22px) 14px !important;
+  box-sizing: border-box;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 641px) {
+    html body main[data-page="work"] section:not(#work) .work-cards {
+      /* Share the description and deliverables heights across card rows. */
+      grid-auto-rows: auto auto auto 1fr 1fr auto;
+    }
+    html body main[data-page="work"] section:not(#work) .work-cards .client-card:not([hidden]) {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: span 6 !important;
+      row-gap: 0;
+    }
+    html body main[data-page="work"] section:not(#work) .work-cards .client-body {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: 2 / span 4;
+      align-items: start;
+      row-gap: 0;
+    }
+    html body main[data-page="work"] section:not(#work) .work-cards .client-body > * {
+      grid-area: auto;
+    }
+    html body main[data-page="work"] section:not(#work) .work-cards .delivered {
+      margin-top: 0 !important;
+    }
+    html body main[data-page="work"] section:not(#work) .work-cards .ds-card-arrow {
+      grid-row: 6;
+    }
+  }
+}
