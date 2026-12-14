@@ -91,10 +91,7 @@ function SiteHeader({ group }: { group?: string }) {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     headerRef.current?.querySelector<HTMLElement>('.nav-drawer-close')?.focus({ preventScroll: true });
-    return () => { document.body.style.overflow = previousOverflow; };
   }, [mobileOpen]);
 
   const closeDrawer = () => {

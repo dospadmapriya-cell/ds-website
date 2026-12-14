@@ -3109,6 +3109,17 @@ html body .site-search-results {
 .nav-mobile-cta, .nav-drawer-heading, .nav-drawer-backdrop { display: none; }
 
 @media (max-width: 1199px) {
+  /* Lock the viewport without making body a scroll container for the sticky header. */
+  html:has(.site-header.menu-open) {
+    overflow: hidden;
+  }
+
+  /* A backdrop filter would anchor the fixed drawer to the header. */
+  .site-header.menu-open {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   html body .site-header .nav {
     display: block;
     position: fixed;
