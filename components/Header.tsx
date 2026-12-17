@@ -255,7 +255,7 @@ function SiteHeader({ group }: { group?: string }) {
                   <Link href="/products">All products</Link>
                   <Link href="/nexus">Nexus · Clinic management</Link>
                   <Link href="/pharmasense">PharmaSense · Pharmacy billing</Link>
-                  <Link href="/work-city-hardware">StoreSense · Store Management</Link>
+                  <Link href="/storesense">StoreSense · Store Management</Link>
                 </div>
               </div>
             </div>
