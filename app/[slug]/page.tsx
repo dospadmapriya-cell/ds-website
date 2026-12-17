@@ -64,6 +64,27 @@ export default async function SubPage({ params }: PageProps) {
           __html: JSON.stringify(pageBreadcrumbs(slug, page.title, page.group)).replace(/</g, '\\u003c'),
         }}
       />
+      {(slug === 'nexus' || slug === 'pharmasense' || slug === 'storesense') && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: slug === 'nexus' ? 'Nexus' : slug === 'pharmasense' ? 'PharmaSense' : 'StoreSense',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web',
+              description: page.description,
+              url: `https://dockingstation.co.in/${slug}`,
+              provider: {
+                '@type': 'Organization',
+                name: 'Docking Station Technologies',
+                url: 'https://dockingstation.co.in',
+              },
+            }),
+          }}
+        />
+      )}
       <main
         id="main-content"
         data-page={slug}

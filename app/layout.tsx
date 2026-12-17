@@ -66,6 +66,17 @@ export default function RootLayout({
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'Docking Station Technologies',
+              url: 'https://dockingstation.co.in',
+            }),
+          }}
+        />
         <a className="skip" href="#main-content">
           Skip to content
         </a>

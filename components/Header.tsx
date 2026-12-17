@@ -227,7 +227,6 @@ function SiteHeader({ group }: { group?: string }) {
                   <Link href="/industries">All industries</Link>
                   <Link href="/industry-healthcare">Healthcare</Link>
                   <Link href="/industry-travel-stays">Travel and stays</Link>
-                  <Link href="/industry-manufacturing">Manufacturing and industrial</Link>
                   <Link href="/industry-other-industries">Also built for</Link>
                 </div>
               </div>
