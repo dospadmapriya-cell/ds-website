@@ -27,8 +27,16 @@ jobs:
           cache: "npm"
       - name: Install dependencies
         run: npm ci
+      - name: Read GitHub Pages address
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Build with Next.js
         run: npm run build
+        env:
+          # This workflow publishes the staging copy on GitHub Pages: use its own address
+          # (including the /<repo> path) and keep it out of search results.
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_NOINDEX: "true"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,10 +1,8 @@
 import { imagePath } from './htmlPaths';
-
-export const siteOrigin = 'https://dockingstation.co.in';
-const assetOrigin = 'https://dospadmapriya-cell.github.io';
+import { absoluteUrl, SITE_URL } from './site';
 
 export const socialPreview = {
-  url: new URL(imagePath('hero-supplied-office.webp'), assetOrigin).href,
+  url: new URL(imagePath('hero-supplied-office.webp'), SITE_URL).href,
   alt: 'Docking Station Technologies',
 };
 
@@ -14,7 +12,7 @@ export function pageSocialPreview(body: string, title: string) {
   if (!filename) return socialPreview;
 
   return {
-    url: new URL(imagePath(filename), assetOrigin).href,
+    url: new URL(imagePath(filename), SITE_URL).href,
     alt: hero?.match(/\balt="([^"]+)"/)?.[1] ?? title,
   };
 }
@@ -40,7 +38,7 @@ export function pageBreadcrumbs(slug: string, title: string, group: string) {
       '@type': 'ListItem',
       position: index + 1,
       name,
-      item: new URL(path, siteOrigin).href,
+      item: absoluteUrl(path),
     })),
   };
 }

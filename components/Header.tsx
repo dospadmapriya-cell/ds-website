@@ -6,6 +6,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
 import { PAGES } from '@/data/pages';
 import { mountPressFeedback } from '@/lib/v2Press';
+import { imagePath } from '@/lib/htmlPaths';
+import { sitePath } from '@/lib/site';
 
 export default function Header() {
   const pathname = usePathname();
@@ -159,7 +161,7 @@ function SiteHeader({ group }: { group?: string }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Docking Station home">
           <img
-            src="/ds-website/images/media-ecca5827a4c30d.webp"
+            src={imagePath('media-ecca5827a4c30d.webp')}
             alt="Docking Station Technologies"
             width={1180}
             height={866}
@@ -322,7 +324,7 @@ function SiteHeader({ group }: { group?: string }) {
           <form
             className="inline-search-bar"
             role="search"
-            action="/ds-website/search"
+            action={sitePath('/search')}
             onSubmit={(event) => {
               event.preventDefault();
               if (!showMatches) return;

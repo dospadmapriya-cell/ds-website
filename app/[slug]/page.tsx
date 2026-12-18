@@ -5,6 +5,7 @@ import { PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
 import { pageBreadcrumbs, pageSocialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
+import { absoluteUrl } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -31,12 +32,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     ...description,
     alternates: {
-      canonical: `/${slug}`,
+      canonical: absoluteUrl(`/${slug}`),
     },
     openGraph: {
       title,
       ...description,
-      url: `/${slug}`,
+      url: absoluteUrl(`/${slug}`),
       images: [preview],
     },
     twitter: {
@@ -75,11 +76,11 @@ export default async function SubPage({ params }: PageProps) {
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
               description: page.description,
-              url: `https://dockingstation.co.in/${slug}`,
+              url: absoluteUrl(`/${slug}`),
               provider: {
                 '@type': 'Organization',
                 name: 'Docking Station Technologies',
-                url: 'https://dockingstation.co.in',
+                url: absoluteUrl('/'),
               },
             }),
           }}

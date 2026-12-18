@@ -2,20 +2,24 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { siteOrigin, socialPreview } from '@/lib/siteMetadata';
+import { socialPreview } from '@/lib/siteMetadata';
+import { imagePath } from '@/lib/htmlPaths';
+import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
+
+const logo = imagePath('media-ecca5827a4c30d.webp');
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
+  metadataBase: new URL(SITE_URL),
   title: 'Software, websites and digital growth | Docking Station',
   description:
     'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
   alternates: {
-    canonical: '/',
+    canonical: absoluteUrl('/'),
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://dockingstation.co.in',
+    url: absoluteUrl('/'),
     siteName: 'Docking Station Technologies',
     title: 'Software, websites and digital growth | Docking Station',
     description:
@@ -30,10 +34,13 @@ export const metadata: Metadata = {
     images: [socialPreview.url],
   },
   icons: {
-    icon: '/ds-website/images/media-ecca5827a4c30d.webp',
-    shortcut: '/ds-website/images/media-ecca5827a4c30d.webp',
-    apple: '/ds-website/images/media-ecca5827a4c30d.webp',
+    icon: logo,
+    shortcut: logo,
+    apple: logo,
   },
+  ...(SITE_NOINDEX && {
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  }),
 };
 
 export default function RootLayout({
@@ -51,8 +58,8 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Organization',
               name: 'Docking Station Technologies',
-              url: 'https://dockingstation.co.in',
-              logo: 'https://dockingstation.co.in/ds-website/images/media-ecca5827a4c30d.webp',
+              url: absoluteUrl('/'),
+              logo: new URL(logo, SITE_URL).href,
               email: 'info@dockingstation.co.in',
               telephone: '+91-94964-68961',
               address: {
@@ -73,7 +80,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               name: 'Docking Station Technologies',
-              url: 'https://dockingstation.co.in',
+              url: absoluteUrl('/'),
             }),
           }}
         />

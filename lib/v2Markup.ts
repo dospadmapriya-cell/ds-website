@@ -33,7 +33,7 @@ export function preparePageMarkup(body: string) {
 }
 
 function addResponsiveImage(tag: string) {
-  const name = tag.match(/\bsrc="(?:\/ds-website)?\/images\/([\w.-]+)\.webp"/)?.[1];
+  const name = tag.match(/\bsrc="(?:\/[\w-]+)?\/images\/([\w.-]+)\.webp"/)?.[1];
   if (!name) return tag;
   const isHero = /class="full-hero-image"|fetchpriority="high"/i.test(tag);
   const attributes = isHero || /\bloading=/.test(tag) ? tag : tag.replace('<img ', '<img loading="lazy" ');

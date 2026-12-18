@@ -3,11 +3,12 @@ import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
 import { talkCurve, talkRings, waves } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
+import { imagePath } from '@/lib/htmlPaths';
 
 export default function Footer() {
   return (
     <>
-      <section className="closing" style={{ '--ds-talk-img': 'url("/ds-website/images/office-entrance-detail.webp")' } as React.CSSProperties}>
+      <section className="closing" style={{ '--ds-talk-img': `url("${imagePath('office-entrance-detail.webp')}")` } as React.CSSProperties}>
         <div className="ds-amb flip" aria-hidden="true">
           <div className="ds-blob b1" />
           <div className="ds-blob b2" />
@@ -29,7 +30,7 @@ export default function Footer() {
             </div>
             <div className="ds-talk-art" aria-hidden="true">
               <span dangerouslySetInnerHTML={{ __html: talkRings }} />
-              <div className="ds-talk-tile"><img src="/ds-website/images/media-ecca5827a4c30d.webp" alt="" /></div>
+              <div className="ds-talk-tile"><img src={imagePath('media-ecca5827a4c30d.webp')} alt="" /></div>
             </div>
           </div>
           <div className="contact-row">
@@ -98,7 +99,7 @@ export default function Footer() {
             <div className="footer-brand">
               <Link href="/" aria-label="Docking Station home">
                 <img
-                  src="/ds-website/images/media-ecca5827a4c30d.webp"
+                  src={imagePath('media-ecca5827a4c30d.webp')}
                   alt="Docking Station Technologies"
                   loading="lazy"
                   width={1180}
