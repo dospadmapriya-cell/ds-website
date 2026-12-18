@@ -3,16 +3,16 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { socialPreview } from '@/lib/siteMetadata';
-import { imagePath } from '@/lib/htmlPaths';
 import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
+import { jsonLd, organizationSchema, websiteSchema } from '@/lib/structuredData';
 
-const logo = imagePath('media-ecca5827a4c30d.webp');
+const description =
+  'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Software, websites and digital growth | Docking Station',
-  description:
-    'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+  description,
   alternates: {
     canonical: absoluteUrl('/'),
   },
@@ -22,21 +22,14 @@ export const metadata: Metadata = {
     url: absoluteUrl('/'),
     siteName: 'Docking Station Technologies',
     title: 'Software, websites and digital growth | Docking Station',
-    description:
-      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    description,
     images: [socialPreview],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Software, websites and digital growth | Docking Station',
-    description:
-      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    description,
     images: [socialPreview.url],
-  },
-  icons: {
-    icon: logo,
-    shortcut: logo,
-    apple: logo,
   },
   ...(SITE_NOINDEX && {
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
@@ -53,36 +46,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Docking Station Technologies',
-              url: absoluteUrl('/'),
-              logo: new URL(logo, SITE_URL).href,
-              email: 'info@dockingstation.co.in',
-              telephone: '+91-94964-68961',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '3rd Floor, Gayatri Building, Technopark Campus, Kazhakkoottam',
-                addressLocality: 'Thiruvananthapuram',
-                postalCode: '695581',
-                addressRegion: 'KL',
-                addressCountry: 'IN',
-              },
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: 'Docking Station Technologies',
-              url: absoluteUrl('/'),
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([organizationSchema(), websiteSchema()]) }}
         />
         <a className="skip" href="#main-content">
           Skip to content

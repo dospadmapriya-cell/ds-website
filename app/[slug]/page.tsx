@@ -6,6 +6,7 @@ import PageEnhancer from '@/components/PageEnhancer';
 import { pageBreadcrumbs, pageSocialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
 import { absoluteUrl } from '@/lib/site';
+import { faqSchema, jsonLd, serviceSchema } from '@/lib/structuredData';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,6 +57,9 @@ export default async function SubPage({ params }: PageProps) {
   if (!page) {
     notFound();
   }
+  const faq = faqSchema(page.body);
+  const service = page.group === 'services' && slug !== 'services'
+    ? serviceSchema(slug, page.title, page.description) : null;
 
   return (
     <>
@@ -77,15 +81,13 @@ export default async function SubPage({ params }: PageProps) {
               operatingSystem: 'Web',
               description: page.description,
               url: absoluteUrl(`/${slug}`),
-              provider: {
-                '@type': 'Organization',
-                name: 'Docking Station Technologies',
-                url: absoluteUrl('/'),
-              },
+              provider: { '@id': `${absoluteUrl('/')}#organization` },
             }),
           }}
         />
       )}
+      {service && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(service) }} />}
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faq) }} />}
       <main
         id="main-content"
         data-page={slug}

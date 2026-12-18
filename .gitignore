@@ -17,6 +17,7 @@
 /.next/
 /out/
 /public/images/responsive/
+/public/images/og/
 
 # production
 /build
