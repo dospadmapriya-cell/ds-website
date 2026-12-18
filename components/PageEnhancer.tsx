@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
 import { BASE_PATH } from '@/lib/htmlPaths';
+import { FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
 
 interface PageEnhancerProps {
   page: string;
@@ -255,14 +256,73 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           `Contact: ${contact}`,
         ] : [...data].filter(([, value]) => String(value).trim()).map(([name, value]) => `${name}: ${value}`);
         if (company && !audit) {
-          lines.push(`Interest: ${form.querySelector('select')?.selectedOptions[0]?.textContent || 'General enquiry'}`);
+          lines.push(`Interest: ${(form.querySelector('select')?.value && form.querySelector('select')?.selectedOptions[0]?.textContent) || 'General enquiry'}`);
           lines.push(`Project: ${String(data.get('message') ?? '').trim() || 'To discuss'}`);
         }
         const body = lines.join('\n');
-        const subject = encodeURIComponent(company ? `${audit ? 'Free Digital Audit' : 'Website enquiry'}: ${company}` : `Docking Station Inquiry (${page})`);
-        setEmailText(body);
-        setEmailHref(`mailto:info@dockingstation.co.in?subject=${subject}&body=${encodeURIComponent(body)}`);
-        emailDialogRef.current?.showModal();
+        const subject = company ? `${audit ? 'Free Digital Audit' : 'Website enquiry'}: ${company}` : `Docking Station Inquiry (${page})`;
+        const openEmailDraft = () => {
+          setEmailText(body);
+          setEmailHref(`mailto:info@dockingstation.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+          emailDialogRef.current?.showModal();
+        };
+        const setStatus = (text: string, state?: 'sending' | 'success' | 'error') => {
+          if (!status) return;
+          status.textContent = text;
+          if (state) (status as HTMLElement).dataset.state = state;
+          else delete (status as HTMLElement).dataset.state;
+        };
+        const thanks = 'Thank you. Your request has reached our team and we will be in touch soon.';
+
+        // Spam trap ticked: act as if it worked, send nothing.
+        if (data.get('botcheck')) {
+          form.reset();
+          setStatus(thanks, 'success');
+          return;
+        }
+        if (!FORMS_SEND_DIRECTLY) {
+          openEmailDraft();
+          return;
+        }
+
+        const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (submit?.disabled) return;
+        if (submit) submit.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        setStatus('Sending your request…', 'sending');
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        const payload = {
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: company ? `${company} (website form)` : 'Docking Station website',
+          ...(isEmail && { email: contact }),
+          form: audit ? 'Free Digital Audit' : 'Contact enquiry',
+          page: window.location.href,
+          details: body,
+          botcheck: false,
+        };
+        fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal,
+        })
+          .then(async (response) => {
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+            form.reset();
+            setStatus(thanks, 'success');
+            window.dispatchEvent(new CustomEvent('ds:lead', { detail: { form: audit ? 'audit' : 'contact' } }));
+          })
+          .catch(() => {
+            if (signal.aborted) return;
+            setStatus('We could not send your request just now. You can send it by email instead.', 'error');
+            openEmailDraft();
+          })
+          .finally(() => {
+            if (submit) submit.disabled = false;
+            form.removeAttribute('aria-busy');
+          });
       };
       form.addEventListener('submit', fn);
       formHandlers.push({ el: form, fn });

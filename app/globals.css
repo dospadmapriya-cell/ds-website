@@ -4368,3 +4368,9 @@ html body .hero.hero-reference h1 .growth-word,html body .hero.hero-reference .h
 html body main section:not(.audit) .eyebrow:not(.product-card.nexus .eyebrow),html body #industries .micro-label,html body main section:not(#work) .client-card .client-body .eyebrow{color:var(--text-blue)!important}
 html body main section:not(#work) .client-card .delivered>span{color:var(--text-muted)!important}
 html body main section:not(#work) .filter-row .filter-btn[aria-pressed=true],.filter-btn[aria-pressed=true]{background:var(--text-blue)!important;border-color:var(--text-blue)!important;color:#fff!important;box-shadow:0 10px 22px -12px rgba(0,113,159,.7)!important}
+
+/* FUN-001: form delivery states */
+.form-status[data-state=sending]{color:var(--text-muted)}
+.form-status[data-state=success]{color:var(--text-green);font-weight:600}
+.form-status[data-state=error]{color:#b42318;font-weight:600}
+.enquiry-form[aria-busy=true] button[type=submit]{opacity:.7;cursor:progress}

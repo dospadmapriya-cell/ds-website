@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { imagePath, prefixHtmlPaths } from './htmlPaths';
+import { prepareFormMarkup } from './forms';
 
 const responsiveImages = join(process.cwd(), 'public', 'images', 'responsive');
 const widthManifest = join(responsiveImages, 'widths.json');
@@ -29,7 +30,7 @@ export function preparePageMarkup(body: string) {
     const withProjectCards = section.replace(/(<article class="client-card"[^>]*>)([\s\S]*?)<\/article>/g, addProjectCardArtwork);
     return addProcessPills(withProjectCards);
   });
-  return prefixHtmlPaths(updated.replace(/<img\b[^>]*>/g, addResponsiveImage));
+  return prefixHtmlPaths(prepareFormMarkup(updated.replace(/<img\b[^>]*>/g, addResponsiveImage)));
 }
 
 function addResponsiveImage(tag: string) {
