@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { socialPreview } from '@/lib/siteMetadata';
 import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
 import { jsonLd, organizationSchema, websiteSchema } from '@/lib/structuredData';
+
+// Inter is the site typeface (Figma "Docking Station"). Loaded as the variable font so
+// every weight the stylesheet uses is real; globals.css reads it through --head/--body.
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 const description =
   'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';
@@ -42,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <body>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd([organizationSchema(), websiteSchema()]) }}
