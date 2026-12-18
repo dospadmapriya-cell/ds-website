@@ -10,7 +10,9 @@
 // SITE_NOINDEX=true marks a build as staging: every page gets
 // <meta name="robots" content="noindex, nofollow"> and robots.txt drops the sitemap.
 
-const DEV_SITE_URL = 'http://localhost:3000';
+// Local dev keeps the /ds-website path the site has always used, so existing
+// bookmarks like http://localhost:3000/ds-website keep working.
+const DEV_SITE_URL = 'http://localhost:3000/ds-website';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || DEV_SITE_URL).replace(/\/+$/, '');
 
