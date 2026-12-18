@@ -34,8 +34,9 @@ jobs:
         run: npm run build
         env:
           # This workflow publishes the staging copy on GitHub Pages: use its own address
-          # (including the /<repo> path) and keep it out of search results.
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # and /<repo> path, and keep it out of search results.
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           SITE_NOINDEX: "true"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

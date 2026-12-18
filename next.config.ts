@@ -1,14 +1,20 @@
 import type { NextConfig } from 'next';
 import { BASE_PATH } from './lib/site';
 
-// The public address comes from NEXT_PUBLIC_SITE_URL (see lib/site.ts and
-// .env.example). A production build without it would publish canonical and
-// sitemap URLs for localhost, so refuse to build.
-if (process.env.NODE_ENV === 'production' && !process.env.NEXT_PUBLIC_SITE_URL) {
-  throw new Error(
-    'NEXT_PUBLIC_SITE_URL is not set. Set it to the public address of the site, e.g. ' +
-      'NEXT_PUBLIC_SITE_URL=https://example.com or https://user.github.io/ds-website',
-  );
+// The public origin comes from NEXT_PUBLIC_SITE_URL and the base path from
+// NEXT_PUBLIC_BASE_PATH (see lib/site.ts and .env.example). A production build
+// without the origin would publish localhost canonical and sitemap URLs, so refuse.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+if (process.env.NODE_ENV === 'production') {
+  if (!siteUrl) {
+    throw new Error(
+      'NEXT_PUBLIC_SITE_URL is not set. Set it to the public origin, e.g. https://example.com, ' +
+        'and NEXT_PUBLIC_BASE_PATH to the sub-path if any, e.g. /ds-website.',
+    );
+  }
+  if (new URL(siteUrl).pathname.replace(/\/+$/, '')) {
+    throw new Error('NEXT_PUBLIC_SITE_URL must be an origin with no path. Put the path in NEXT_PUBLIC_BASE_PATH.');
+  }
 }
 
 const nextConfig: NextConfig = {
