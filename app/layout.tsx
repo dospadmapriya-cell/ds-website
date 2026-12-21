@@ -9,7 +9,7 @@ import { jsonLd, organizationSchema, websiteSchema } from '@/lib/structuredData'
 
 // Inter is the site typeface (Figma "Docking Station"). Loaded as the variable font so
 // every weight the stylesheet uses is real; globals.css reads it through --head/--body.
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-inter', display: 'swap' });
 
 const description =
   'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';

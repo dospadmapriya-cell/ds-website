@@ -187,6 +187,57 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       });
     });
 
+    main.querySelectorAll<HTMLElement>('[data-ts-slider]').forEach(slider => {
+      const viewport = slider.querySelector<HTMLElement>('.ts-viewport');
+      const cards = [...slider.querySelectorAll<HTMLElement>('.ts-card')];
+      const dots = [...slider.querySelectorAll<HTMLButtonElement>('.ts-dot')];
+      const prev = slider.querySelector<HTMLButtonElement>('.ts-prev');
+      const next = slider.querySelector<HTMLButtonElement>('.ts-next');
+      if (!viewport || !cards.length) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 0;
+      let settleTimer: ReturnType<typeof setTimeout>;
+
+      function mark(index: number) {
+        active = Math.max(0, Math.min(cards.length - 1, index));
+        cards.forEach((card, i) => card.classList.toggle('is-active', i === active));
+        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
+        if (prev) prev.disabled = active === 0;
+        if (next) next.disabled = active === cards.length - 1;
+      }
+
+      function show(index: number) {
+        mark(index);
+        const max = viewport!.scrollWidth - viewport!.clientWidth;
+        const left = Math.min(cards[active].offsetLeft - cards[0].offsetLeft, max);
+        viewport!.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+      }
+
+      // A swipe or trackpad scroll picks the card that now sits at the left edge.
+      function syncFromScroll() {
+        const max = viewport!.scrollWidth - viewport!.clientWidth;
+        const x = viewport!.scrollLeft;
+        if (max > 0 && x >= max - 2 && cards[active].offsetLeft - cards[0].offsetLeft >= max - 2) return;
+        const offsets = cards.map(card => Math.abs(card.offsetLeft - cards[0].offsetLeft - x));
+        mark(offsets.indexOf(Math.min(...offsets)));
+      }
+
+      prev?.addEventListener('click', () => show(active - 1), { signal });
+      next?.addEventListener('click', () => show(active + 1), { signal });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i), { signal }));
+      viewport.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(active + (event.key === 'ArrowRight' ? 1 : -1));
+      }, { signal });
+      viewport.addEventListener('scroll', () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(syncFromScroll, 120);
+      }, { signal, passive: true });
+      signal.addEventListener('abort', () => clearTimeout(settleTimer), { once: true });
+      mark(0);
+    });
+
     main.querySelectorAll<HTMLElement>('.hero-card').forEach(rail => {
       const cards = [...rail.querySelectorAll<HTMLElement>('[data-hero-card]')];
       cards.forEach(card => {

@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
-import { talkCurve, talkRings, waves } from '@/lib/v2Artwork';
+import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
 
@@ -92,26 +92,28 @@ export default function Footer() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="ds-amb dark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: waves.replaceAll('dswg', 'footer-wg').replaceAll('dswf', 'footer-wf') }} />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <Link href="/" aria-label="Docking Station home">
-                <img
-                  src={imagePath('media-ecca5827a4c30d.webp')}
-                  alt="Docking Station Technologies"
-                  loading="lazy"
-                  width={1180}
-                  height={866}
-                  decoding="async"
-                />
-              </Link>
-              <p>Software, websites and digital growth for businesses.</p>
-            </div>
-            <div>
-              <h3>Services</h3>
-              <ul>
+      <footer className="ft-block">
+        <div className="ft-inner">
+          <div className="ft-top">
+            <Link className="ft-logo" href="/" aria-label="Docking Station home">
+              <img
+                src={imagePath('media-ecca5827a4c30d.webp')}
+                alt="Docking Station Technologies"
+                loading="lazy"
+                width={1180}
+                height={866}
+                decoding="async"
+              />
+            </Link>
+            <p className="ft-tagline">
+              Software, websites and <br />
+              digital growth for businesses.
+            </p>
+          </div>
+          <div className="ft-grid">
+            <nav className="ft-col" aria-label="Services">
+              <h3 className="ft-heading">Services</h3>
+              <ul className="ft-links">
                 <li>
                   <Link href="/service-digital-presence">Digital presence and growth</Link>
                 </li>
@@ -128,10 +130,10 @@ export default function Footer() {
                   <Link href="/service-business-software">Business software and automation</Link>
                 </li>
               </ul>
-            </div>
-            <div>
-              <h3>Industries</h3>
-              <ul>
+            </nav>
+            <nav className="ft-col" aria-label="Industries">
+              <h3 className="ft-heading">Industries</h3>
+              <ul className="ft-links">
                 <li>
                   <Link href="/industry-healthcare">Healthcare</Link>
                 </li>
@@ -142,10 +144,10 @@ export default function Footer() {
                   <Link href="/industry-other-industries">Also built for</Link>
                 </li>
               </ul>
-            </div>
-            <div>
-              <h3>Company</h3>
-              <ul>
+            </nav>
+            <nav className="ft-col" aria-label="Company">
+              <h3 className="ft-heading">Company</h3>
+              <ul className="ft-links">
                 <li>
                   <Link href="/about">About us</Link>
                 </li>
@@ -165,10 +167,10 @@ export default function Footer() {
                   <Link href="/audit">Free Digital Audit</Link>
                 </li>
               </ul>
-            </div>
-            <div>
-              <h3>Products</h3>
-              <ul>
+            </nav>
+            <nav className="ft-col" aria-label="Products">
+              <h3 className="ft-heading">Products</h3>
+              <ul className="ft-links">
                 <li>
                   <Link href="/nexus">Nexus, clinic management</Link>
                 </li>
@@ -179,12 +181,12 @@ export default function Footer() {
                   <Link href="/contact?interest=nexus">Book a demo</Link>
                 </li>
               </ul>
-              <div className="social-links" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
-            </div>
+              <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
+            </nav>
           </div>
-          <div className="legal-row">
+          <div className="ft-legal">
             <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited. All rights reserved.</span>
-            <div>
+            <div className="ft-legal-links">
               <Link href="/privacy">Privacy information</Link>
               <Link href="/terms">Website terms</Link>
             </div>
