@@ -1,4 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+// SEO-005: own title, and no canonical inherited from the home page.
+export const metadata: Metadata = {
+  title: 'Page not found | Docking Station',
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

@@ -1,39 +1,44 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { siteOrigin, socialPreview } from '@/lib/siteMetadata';
+import { socialPreview } from '@/lib/siteMetadata';
+import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
+import { jsonLd, organizationSchema, websiteSchema } from '@/lib/structuredData';
+
+// Inter is the site typeface (Figma "Docking Station"). Loaded as the variable font so
+// every weight the stylesheet uses is real; globals.css reads it through --head/--body.
+const inter = Inter({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-inter', display: 'swap' });
+
+const description =
+  'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
+  metadataBase: new URL(SITE_URL),
   title: 'Software, websites and digital growth | Docking Station',
-  description:
-    'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+  description,
   alternates: {
-    canonical: '/',
+    canonical: absoluteUrl('/'),
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://dockingstation.co.in',
+    url: absoluteUrl('/'),
     siteName: 'Docking Station Technologies',
     title: 'Software, websites and digital growth | Docking Station',
-    description:
-      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    description,
     images: [socialPreview],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Software, websites and digital growth | Docking Station',
-    description:
-      'Docking Station Technologies builds software, websites, and digital growth systems for businesses.',
+    description,
     images: [socialPreview.url],
   },
-  icons: {
-    icon: '/ds-website/images/media-ecca5827a4c30d.webp',
-    shortcut: '/ds-website/images/media-ecca5827a4c30d.webp',
-    apple: '/ds-website/images/media-ecca5827a4c30d.webp',
-  },
+  ...(SITE_NOINDEX && {
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  }),
 };
 
 export default function RootLayout({
@@ -42,40 +47,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <body>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Docking Station Technologies',
-              url: 'https://dockingstation.co.in',
-              logo: 'https://dockingstation.co.in/ds-website/images/media-ecca5827a4c30d.webp',
-              email: 'info@dockingstation.co.in',
-              telephone: '+91-94964-68961',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '3rd Floor, Gayatri Building, Technopark Campus, Kazhakkoottam',
-                addressLocality: 'Thiruvananthapuram',
-                postalCode: '695581',
-                addressRegion: 'KL',
-                addressCountry: 'IN',
-              },
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: 'Docking Station Technologies',
-              url: 'https://dockingstation.co.in',
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([organizationSchema(), websiteSchema()]) }}
         />
         <a className="skip" href="#main-content">
           Skip to content

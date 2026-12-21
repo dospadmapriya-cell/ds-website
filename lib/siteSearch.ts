@@ -14,9 +14,9 @@ const keywords: Record<string, string> = {
   'service-booking-commerce': 'ecommerce online shop shopping cart online store reservations appointments',
   'service-customer-engagement': 'crm customer retention loyalty marketing whatsapp follow up',
   'service-business-software': 'workflow automation custom software erp inventory management',
+  storesense: 'store management retail hardware billing stock inventory point of sale pos',
   'industry-healthcare': 'medical hospitals clinics pharmacy dental',
   'industry-travel-stays': 'hospitality hotels accommodation tourism',
-  'industry-manufacturing': 'industry factory factories industrial manufacturing',
   'industry-other-industries': 'retail education training professional services',
   nexus: 'clinic management software emr ehr electronic medical records hospital patient records',
   pharmasense: 'pharma sense pharmacy billing software stock inventory medical store',
@@ -77,14 +77,6 @@ function getIndex() {
     };
   });
 
-  const storeProject = index.find(entry => entry.href === '/work-city-hardware');
-  if (storeProject) index.push({
-    ...storeProject,
-    title: 'StoreSense',
-    description: 'Store management software for stock, billing and daily sales. See how it was used at City Hardware.',
-    names: 'storesense store sense',
-    terms: 'store management retail billing stock inventory point of sale pos',
-  });
   return index;
 }
 

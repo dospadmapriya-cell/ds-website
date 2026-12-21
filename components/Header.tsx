@@ -6,6 +6,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
 import { PAGES } from '@/data/pages';
 import { mountPressFeedback } from '@/lib/v2Press';
+import { imagePath } from '@/lib/htmlPaths';
+import { sitePath } from '@/lib/site';
 
 export default function Header() {
   const pathname = usePathname();
@@ -159,10 +161,10 @@ function SiteHeader({ group }: { group?: string }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Docking Station home">
           <img
-            src="/ds-website/images/media-ecca5827a4c30d.webp"
+            src={imagePath('logo-docking-station.webp')}
             alt="Docking Station Technologies"
-            width={1180}
-            height={866}
+            width={684}
+            height={380}
             decoding="async"
           />
         </Link>
@@ -177,6 +179,9 @@ function SiteHeader({ group }: { group?: string }) {
               </svg>
             </button>
           </div>
+          <Link className="nav-link" href="/" data-nav="home" aria-current={group === 'home' ? 'page' : undefined}>
+            Home
+          </Link>
           <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`} {...submenuHover('menu-services')}>
             <button
               className="nav-trigger"
@@ -295,8 +300,8 @@ function SiteHeader({ group }: { group?: string }) {
               <path d="m16 16 4.5 4.5" />
             </svg>
           </button>
-          <Link className="btn btn-primary header-cta ds-gloss unified-button ds-lux" href="/audit" onClick={closeNavigation}>
-            <span className="inner ds-lux-in">Free Digital Audit</span>
+          <Link className="btn btn-primary header-cta ds-gloss unified-button" href="/audit" onClick={closeNavigation}>
+            <span className="inner">Free Digital Audit</span>
           </Link>
         </div>
 
@@ -322,7 +327,7 @@ function SiteHeader({ group }: { group?: string }) {
           <form
             className="inline-search-bar"
             role="search"
-            action="/ds-website/search"
+            action={sitePath('/search')}
             onSubmit={(event) => {
               event.preventDefault();
               if (!showMatches) return;

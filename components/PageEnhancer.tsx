@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
 import { BASE_PATH } from '@/lib/htmlPaths';
+import { FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
 
 interface PageEnhancerProps {
   page: string;
@@ -186,6 +187,57 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       });
     });
 
+    main.querySelectorAll<HTMLElement>('[data-ts-slider]').forEach(slider => {
+      const viewport = slider.querySelector<HTMLElement>('.ts-viewport');
+      const cards = [...slider.querySelectorAll<HTMLElement>('.ts-card')];
+      const dots = [...slider.querySelectorAll<HTMLButtonElement>('.ts-dot')];
+      const prev = slider.querySelector<HTMLButtonElement>('.ts-prev');
+      const next = slider.querySelector<HTMLButtonElement>('.ts-next');
+      if (!viewport || !cards.length) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 0;
+      let settleTimer: ReturnType<typeof setTimeout>;
+
+      function mark(index: number) {
+        active = Math.max(0, Math.min(cards.length - 1, index));
+        cards.forEach((card, i) => card.classList.toggle('is-active', i === active));
+        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
+        if (prev) prev.disabled = active === 0;
+        if (next) next.disabled = active === cards.length - 1;
+      }
+
+      function show(index: number) {
+        mark(index);
+        const max = viewport!.scrollWidth - viewport!.clientWidth;
+        const left = Math.min(cards[active].offsetLeft - cards[0].offsetLeft, max);
+        viewport!.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+      }
+
+      // A swipe or trackpad scroll picks the card that now sits at the left edge.
+      function syncFromScroll() {
+        const max = viewport!.scrollWidth - viewport!.clientWidth;
+        const x = viewport!.scrollLeft;
+        if (max > 0 && x >= max - 2 && cards[active].offsetLeft - cards[0].offsetLeft >= max - 2) return;
+        const offsets = cards.map(card => Math.abs(card.offsetLeft - cards[0].offsetLeft - x));
+        mark(offsets.indexOf(Math.min(...offsets)));
+      }
+
+      prev?.addEventListener('click', () => show(active - 1), { signal });
+      next?.addEventListener('click', () => show(active + 1), { signal });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i), { signal }));
+      viewport.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(active + (event.key === 'ArrowRight' ? 1 : -1));
+      }, { signal });
+      viewport.addEventListener('scroll', () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(syncFromScroll, 120);
+      }, { signal, passive: true });
+      signal.addEventListener('abort', () => clearTimeout(settleTimer), { once: true });
+      mark(0);
+    });
+
     main.querySelectorAll<HTMLElement>('.hero-card').forEach(rail => {
       const cards = [...rail.querySelectorAll<HTMLElement>('[data-hero-card]')];
       cards.forEach(card => {
@@ -255,14 +307,73 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           `Contact: ${contact}`,
         ] : [...data].filter(([, value]) => String(value).trim()).map(([name, value]) => `${name}: ${value}`);
         if (company && !audit) {
-          lines.push(`Interest: ${form.querySelector('select')?.selectedOptions[0]?.textContent || 'General enquiry'}`);
+          lines.push(`Interest: ${(form.querySelector('select')?.value && form.querySelector('select')?.selectedOptions[0]?.textContent) || 'General enquiry'}`);
           lines.push(`Project: ${String(data.get('message') ?? '').trim() || 'To discuss'}`);
         }
         const body = lines.join('\n');
-        const subject = encodeURIComponent(company ? `${audit ? 'Free Digital Audit' : 'Website enquiry'}: ${company}` : `Docking Station Inquiry (${page})`);
-        setEmailText(body);
-        setEmailHref(`mailto:info@dockingstation.co.in?subject=${subject}&body=${encodeURIComponent(body)}`);
-        emailDialogRef.current?.showModal();
+        const subject = company ? `${audit ? 'Free Digital Audit' : 'Website enquiry'}: ${company}` : `Docking Station Inquiry (${page})`;
+        const openEmailDraft = () => {
+          setEmailText(body);
+          setEmailHref(`mailto:info@dockingstation.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+          emailDialogRef.current?.showModal();
+        };
+        const setStatus = (text: string, state?: 'sending' | 'success' | 'error') => {
+          if (!status) return;
+          status.textContent = text;
+          if (state) (status as HTMLElement).dataset.state = state;
+          else delete (status as HTMLElement).dataset.state;
+        };
+        const thanks = 'Thank you. Your request has reached our team and we will be in touch soon.';
+
+        // Spam trap ticked: act as if it worked, send nothing.
+        if (data.get('botcheck')) {
+          form.reset();
+          setStatus(thanks, 'success');
+          return;
+        }
+        if (!FORMS_SEND_DIRECTLY) {
+          openEmailDraft();
+          return;
+        }
+
+        const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (submit?.disabled) return;
+        if (submit) submit.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        setStatus('Sending your request…', 'sending');
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        const payload = {
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: company ? `${company} (website form)` : 'Docking Station website',
+          ...(isEmail && { email: contact }),
+          form: audit ? 'Free Digital Audit' : 'Contact enquiry',
+          page: window.location.href,
+          details: body,
+          botcheck: false,
+        };
+        fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal,
+        })
+          .then(async (response) => {
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+            form.reset();
+            setStatus(thanks, 'success');
+            window.dispatchEvent(new CustomEvent('ds:lead', { detail: { form: audit ? 'audit' : 'contact' } }));
+          })
+          .catch(() => {
+            if (signal.aborted) return;
+            setStatus('We could not send your request just now. You can send it by email instead.', 'error');
+            openEmailDraft();
+          })
+          .finally(() => {
+            if (submit) submit.disabled = false;
+            form.removeAttribute('aria-busy');
+          });
       };
       form.addEventListener('submit', fn);
       formHandlers.push({ el: form, fn });
