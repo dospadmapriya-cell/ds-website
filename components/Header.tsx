@@ -4,16 +4,16 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
-import { PAGES } from '@/data/pages';
 import { mountPressFeedback } from '@/lib/v2Press';
 import { imagePath } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
 
-export default function Header() {
+/** pageGroups maps a page to its menu item; the layout passes it so page content stays out of this script. */
+export default function Header({ pageGroups }: { pageGroups: Record<string, string> }) {
   const pathname = usePathname();
   useEffect(mountPressFeedback, []);
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? 'index';
-  return <SiteHeader key={pathname} group={Object.hasOwn(PAGES, slug) ? PAGES[slug].group : undefined} />;
+  return <SiteHeader key={pathname} group={Object.hasOwn(pageGroups, slug) ? pageGroups[slug] : undefined} />;
 }
 
 function SiteHeader({ group }: { group?: string }) {
@@ -161,7 +161,7 @@ function SiteHeader({ group }: { group?: string }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Docking Station home">
           <img
-            src={imagePath('logo-docking-station.webp')}
+            src={imagePath('logo-docking-station-small.webp')}
             alt="Docking Station Technologies"
             width={684}
             height={380}

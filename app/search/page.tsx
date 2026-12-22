@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import UtilityHero from '@/components/UtilityHero';
 import SearchResults from './search-results';
 
 export const metadata: Metadata = {
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <main id="main-content" data-page="search" tabIndex={-1}>
-      <section className="section search-page">
-        <div className="container">
-          <h1>Search results</h1>
+      <UtilityHero title="Search results" />
+      <section className="sp-what ss-utility search-page">
+        <div className="sp-wrap">
           <Suspense fallback={<p role="status">Loading search…</p>}>
             <SearchResults />
           </Suspense>

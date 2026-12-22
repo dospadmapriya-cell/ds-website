@@ -30,7 +30,7 @@ export default function Footer() {
             </div>
             <div className="ds-talk-art" aria-hidden="true">
               <span dangerouslySetInnerHTML={{ __html: talkRings }} />
-              <div className="ds-talk-tile"><img src={imagePath('media-ecca5827a4c30d.webp')} alt="" /></div>
+              <div className="ds-talk-tile"><img src={imagePath('logo-mark-small.webp')} alt="" loading="lazy" decoding="async" /></div>
             </div>
           </div>
           <div className="contact-row">
@@ -97,7 +97,7 @@ export default function Footer() {
           <div className="ft-top">
             <Link className="ft-logo" href="/" aria-label="Docking Station home">
               <img
-                src={imagePath('media-ecca5827a4c30d.webp')}
+                src={imagePath('logo-mark-small.webp')}
                 alt="Docking Station Technologies"
                 loading="lazy"
                 width={1180}

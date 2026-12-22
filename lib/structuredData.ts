@@ -4,8 +4,8 @@ import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
 import { socialLinks } from './socialLinks';
 
-const ORG_ID = `${absoluteUrl('/')}#organization`;
-const WEBSITE_ID = `${absoluteUrl('/')}#website`;
+export const ORG_ID = `${absoluteUrl('/')}#organization`;
+export const WEBSITE_ID = `${absoluteUrl('/')}#website`;
 
 export const AREAS_SERVED = [
   { '@type': 'Country', name: 'India' },
@@ -24,6 +24,7 @@ export function organizationSchema() {
     logo: new URL(imagePath('media-ecca5827a4c30d.webp'), SITE_URL).href,
     description:
       'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses.',
+    foundingDate: '2013',
     email: 'info@dockingstation.co.in',
     telephone: '+91-94964-68961',
     address: {
@@ -61,20 +62,8 @@ export function websiteSchema() {
   };
 }
 
-export function serviceSchema(slug: string, name: string, description?: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name,
-    serviceType: name,
-    ...(description && { description }),
-    url: absoluteUrl(`/${slug}`),
-    provider: { '@id': ORG_ID },
-    areaServed: AREAS_SERVED,
-  };
-}
-
-const decode = (html: string) =>
+/** Text of an HTML fragment, with tags removed and entities decoded. */
+export const plainText = (html: string) =>
   html
     .replace(/<[^>]+>/g, '')
     .replace(/&quot;/g, '"')
@@ -86,7 +75,7 @@ const decode = (html: string) =>
 /** FAQPage from the page's own visible <details><summary>question</summary>answer</details> blocks. */
 export function faqSchema(body: string) {
   const items = [...body.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
-    .map(([, question, answer]) => ({ question: decode(question), answer: decode(answer) }))
+    .map(([, question, answer]) => ({ question: plainText(question), answer: plainText(answer) }))
     .filter(({ question, answer }) => question && answer);
   if (items.length < 2) return null;
   return {

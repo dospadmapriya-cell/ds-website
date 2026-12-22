@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import UtilityHero from '@/components/UtilityHero';
 
 // SEO-005: own title, and no canonical inherited from the home page.
 export const metadata: Metadata = {
@@ -11,15 +12,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="not-found section">
-        <div className="container">
-          <h1>Page not found.</h1>
-          <p>Choose a page from the navigation to continue.</p>
-          <div className="actions">
-            <Link className="btn btn-primary ds-lux" href="/">
-              <span className="ds-lux-in">Back to home</span>
-            </Link>
-          </div>
+      <UtilityHero title="Page not found." />
+      <section className="sp-what ss-utility">
+        <div className="sp-wrap">
+          <p className="ss-lead">Choose a page from the navigation to continue.</p>
+          <Link className="sp-cta-btn" href="/">Back to home</Link>
         </div>
       </section>
     </main>

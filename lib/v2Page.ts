@@ -175,6 +175,7 @@ function addCardDetails(main: HTMLElement, signal: AbortSignal) {
     link.classList.add(/^(learn more|read|see|view|explore)/i.test(link.textContent?.trim() ?? '') ? 'ds-sec' : 'ds-pri');
   });
   main.querySelectorAll<HTMLElement>('.btn-primary, .btn-green, button.btn, button[type=submit], #industries a.text-link.unified-button, .ds-pri').forEach(element => {
+    if (element.matches('.sp-flat')) return;
     element.classList.add('ds-lux');
     const inner = element.querySelector(':scope > .inner') ?? document.createElement('span');
     inner.classList.add('ds-lux-in');

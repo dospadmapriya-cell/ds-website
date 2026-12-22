@@ -16,7 +16,7 @@ function shareImage(webpName: string, alt: string) {
 export const socialPreview = shareImage('hero-supplied-office.webp', 'Docking Station Technologies');
 
 export function pageSocialPreview(body: string, title: string) {
-  const hero = body.match(/<img\b[^>]*\bclass="full-hero-image"[^>]*>/)?.[0];
+  const hero = body.match(/<img\b[^>]*\bclass="(?:[^"]*\s)?full-hero-image(?:\s[^"]*)?"[^>]*>/)?.[0];
   const filename = hero?.match(/\bsrc="\/images\/([\w.-]+\.webp)"/)?.[1];
   if (!filename) return socialPreview;
   return shareImage(filename, hero?.match(/\balt="([^"]+)"/)?.[1] ?? title);
@@ -34,11 +34,12 @@ export function pageBreadcrumbs(slug: string, title: string, group: string) {
   const trail = [{ path: '/', name: 'Home' }];
   const groupName = breadcrumbGroups.get(group);
   if (groupName && group !== slug) trail.push({ path: `/${group}`, name: groupName });
-  trail.push({ path: `/${slug}`, name: title });
+  trail.push({ path: `/${slug}`, name: title.split(' | ')[0] });
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${absoluteUrl(`/${slug}`)}#breadcrumb`,
     itemListElement: trail.map(({ path, name }, index) => ({
       '@type': 'ListItem',
       position: index + 1,

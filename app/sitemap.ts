@@ -1,7 +1,8 @@
 import { execSync } from 'node:child_process';
 import type { MetadataRoute } from 'next';
 import { PAGES } from '@/data/pages';
-import { absoluteUrl } from '@/lib/site';
+import { imagePath } from '@/lib/htmlPaths';
+import { absoluteUrl, SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -22,9 +23,11 @@ function contentLastModified(): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = contentLastModified();
-  return Object.keys(PAGES).map((slug) => ({
+  return Object.entries(PAGES).map(([slug, { body }]) => ({
     url: absoluteUrl(slug === 'index' ? '/' : `/${slug}`),
     lastModified,
+    images: [...new Set([...body.matchAll(/<img\b[^>]*\bsrc="\/images\/([^"]+)"/g)].map(([, file]) => file))]
+      .map((file) => new URL(imagePath(file), SITE_URL).href),
     changeFrequency: slug === 'index' ? 'weekly' : 'monthly',
     priority: slug === 'index' ? 1.0 : 0.8,
   }));
