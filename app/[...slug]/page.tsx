@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PAGES } from '@/data/pages';
+import { VISIBLE_PAGES } from '@/data/pages';
 import PageEnhancer from '@/components/PageEnhancer';
 import { pageBreadcrumbs, pageSocialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
@@ -16,14 +16,14 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(PAGES)
+  return Object.keys(VISIBLE_PAGES)
     .filter((slug) => slug !== 'index')
     .map((slug) => ({ slug: slug.split('/') }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const slug = (await params).slug.join('/');
-  const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
+  const page = Object.hasOwn(VISIBLE_PAGES, slug) ? VISIBLE_PAGES[slug] : undefined;
   if (!page) {
     return { title: 'Not Found | Docking Station' };
   }
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SubPage({ params }: PageProps) {
   const slug = (await params).slug.join('/');
-  const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
+  const page = Object.hasOwn(VISIBLE_PAGES, slug) ? VISIBLE_PAGES[slug] : undefined;
 
   if (!page) {
     notFound();
@@ -70,6 +70,7 @@ export default async function SubPage({ params }: PageProps) {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema(slug)) }} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faq) }} />}
+      {page.draft && <p className="draft-note">Draft, open on the local site only. Waiting for: {page.draft}.</p>}
       <main
         id="main-content"
         data-page={slug}

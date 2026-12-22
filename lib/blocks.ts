@@ -28,6 +28,27 @@ function icon(index: number) {
   return `<span class="png-icon" data-icon="${index}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
 }
 
+/** Page header: photo, H1 and, where the page has them, a short intro and a button. */
+export function heroBlock({ image, title, lead, button }: {
+  image: { src: string; alt: string };
+  title: string;
+  lead?: string;
+  button?: { label: string; href: string };
+}) {
+  return `<section class="sp-hero" aria-labelledby="sp-hero-title"><img class="full-hero-image sp-hero-img" src="${image.src}" alt="${escape(image.alt)}" width="1920" height="640" fetchpriority="high" decoding="async"><div class="sp-hero-shade" aria-hidden="true"></div><div class="sp-wrap sp-hero-inner"><h1 id="sp-hero-title" class="sp-hero-title" tabindex="-1">${escape(title)}</h1>${lead ? `<p class="sp-hero-lead">${escape(lead)}</p>` : ''}${button ? `<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>` : ''}</div></section>`;
+}
+
+/** Numbered picture cards on the Services hub. */
+export function serviceCards(items: Array<{
+  path: string;
+  title: string;
+  text: string;
+  image: { src: string; alt: string; width: number; height: number };
+}>) {
+  return items.map(({ path, title, text, image }, index) =>
+    `<article class="sp-card"><div class="sp-card-media sp-tint-${(index % 5) + 1}"><img src="${image.src}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></div><div class="sp-card-body"><span class="sp-num">0${index + 1}</span><h3>${escape(title)}</h3><p>${escape(text)}</p><a class="sp-explore" href="/${path}" aria-label="Explore ${escape(title)}">Explore${arrow}</a></div></article>`).join('');
+}
+
 export interface Feature {
   title: string;
   text: string;
@@ -42,31 +63,38 @@ export function featureGrid({ items, grey, ...heading }: Heading & { items: Feat
 }
 
 /** "How we start": the three steps for one service. */
-export function howWeStart(steps: Array<{ title: string; text: string }>, heading: Heading = { id: 'how-we-start', title: 'How we', accent: 'start.' }) {
+export function howWeStart(steps: Array<{ title: string; text?: string }>, heading: Heading = { id: 'how-we-start', title: 'How we', accent: 'start.' }) {
   const items = steps.map(({ title, text }, index) =>
-    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}"><h3>${escape(title)}</h3><p>${escape(text)}</p></li>`);
+    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}"><h3>${escape(title)}</h3>${text ? `<p>${escape(text)}</p>` : ''}</li>`);
   return `<section class="sp-cta ss-clarity" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<ol class="sp-steps ss-scope">${items.join('')}</ol></div></section>`;
 }
+
+/** Case studies whose client has agreed to be named. Add an address here to switch on its links. */
+const LINKED_CASE_STUDIES = new Set(['/work/doctorverse', '/work/klp-residency', '/work/medayil']);
 
 export interface Project {
   /** Sector and place, never the client name. */
   title: string;
   text: string;
-  /** Case study address. Leave out until that case study is live. */
+  /** Case study address. The link shows only for addresses in LINKED_CASE_STUDIES. */
   href?: string;
+  /** Icon number, shown in a tinted panel above the text. */
+  icon?: number;
   photo?: { src: string; alt: string; width: number; height: number };
 }
 
 /** "Projects like this": described by sector and place, linking to the case study when there is one. */
 export function projectsLikeThis(projects: Project[], heading: Heading = { id: 'projects-like-this', title: 'Projects', accent: 'like this.' }) {
-  const cards = projects.map(({ title, text, href, photo }) => {
+  const cards = projects.map(({ title, text, href, icon: iconIndex, photo }, index) => {
     const figure = photo
-      ? `<figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure>` : '';
-    const link = href
+      ? `<figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure>`
+      : iconIndex === undefined ? ''
+        : `<div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div>`;
+    const link = href && LINKED_CASE_STUDIES.has(href)
       ? `<a class="sp-explore ss-work-link" href="${href}" aria-label="Read the case study: ${escape(title)}">Read the case study${arrow}</a>` : '';
     return `<article class="ss-work-card">${figure}<div class="ss-work-body"><h3>${escape(title)}</h3><p class="ss-work-text">${escape(text)}</p>${link}</div></article>`;
   });
-  return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid">${cards.join('')}</div></div></section>`;
+  return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid ss-work-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
 /** Page FAQ. The page template turns it into FAQPage structured data, and llms-full.txt includes it.

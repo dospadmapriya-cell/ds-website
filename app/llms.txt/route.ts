@@ -31,13 +31,14 @@ export function GET() {
     return `## ${heading}\n\n${items.map(line).join('\n')}`;
   });
 
+  const services = NAV_SECTIONS.find(({ id }) => id === 'services')?.links.map(({ label }) => label) ?? [];
   const products = NAV_SECTIONS.find(({ id }) => id === 'products')?.links.map(({ label }) => label.replace(' · ', ' (').replace(/( \(.*)$/, '$1)')) ?? [];
 
   const body = `# Docking Station Technologies
 
 > ${COMPANY_LINE}
 
-${MARKETS_LINE} Services cover search and AI visibility, websites and portals, booking and e-commerce, customer engagement, and business software and automation. Products: ${products.join(', ')}.
+${MARKETS_LINE} Services: ${services.join('; ')}. Products: ${products.join(', ')}.
 
 - Website: ${absoluteUrl('/')}
 - Address: 3rd Floor, Gayatri Building, Technopark Campus, Kazhakkoottam, Thiruvananthapuram, Kerala 695581, India

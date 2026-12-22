@@ -1,7 +1,7 @@
 // Page-level JSON-LD for the inner pages, built only from content that is
 // already visible on each page, so the markup and the copy cannot drift apart.
 import type { PageData } from '@/data/pages';
-import { PAGES } from '@/data/pages';
+import { VISIBLE_PAGES } from '@/data/pages';
 import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
 import { AREAS_SERVED, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
@@ -153,7 +153,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
 
 /** WebPage node plus the page's main entity, as one linked graph. */
 export function pageSchema(slug: string) {
-  const page = PAGES[slug];
+  const page = VISIBLE_PAGES[slug];
   const url = absoluteUrl(`/${slug}`);
   const images = pageImages(page.body);
   const entity = mainEntity(slug, page, url);

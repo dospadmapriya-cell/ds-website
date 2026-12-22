@@ -4964,3 +4964,13 @@ html body section#audit:not(.au-block) .audit-scope{grid-area:3/1/4/-1;margin-to
 html body section#audit:not(.au-block) .audit-scope ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
 html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card{grid-area:4/1/5/-1}
 }
+
+/* Phase 3: service pages */
+html body main section.sp-hero .sp-hero-lead{max-width:36em;margin:0!important;font-size:clamp(16px,1.25vw,21px)!important;line-height:1.6!important;color:#e3edf3!important}
+html body main section.sp-hero a.sp-cta-btn{align-self:flex-start}
+html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-title{max-width:15em;font-size:clamp(32px,3.34vw,60px)!important}
+@media(min-width:1200px){html body main .sp-grid-services{grid-template-columns:repeat(4,minmax(0,1fr))}html body main .ss-work-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:641px){html body main .ss-work-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.draft-note{margin:0;padding:10px 20px;background:#fff3cd;color:#5c4300;font-size:15px;text-align:center}
+html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.8) 45%,rgba(11,39,59,0) 85%)}
+@media(max-width:1000px){html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.84) 70%,rgba(11,39,59,.6) 100%)}}
