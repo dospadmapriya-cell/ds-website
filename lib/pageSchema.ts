@@ -15,7 +15,6 @@ const PAGE_TYPES: Record<string, string> = {
   industries: 'CollectionPage',
   products: 'CollectionPage',
   work: 'CollectionPage',
-  gallery: 'ImageGallery',
 };
 
 const attribute = (tag: string, name: string) => plainText(tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? '');
@@ -71,13 +70,13 @@ function offerings(name: string, body: string): Node | undefined {
 
 function mainEntity(slug: string, page: PageData, url: string): Node | null {
   const { body, description } = page;
-  if (slug === 'services') return itemList(url, body, 'sp-card', /^\/service-/);
-  if (slug === 'industries') return itemList(url, body, 'ss-feature', /^\/industry-/);
-  if (slug === 'work') return itemList(url, body, 'ss-work-card', /^\/work-/);
-  if (slug === 'products') return itemList(url, body, 'ss-feature ss-product', /^\/(nexus|pharmasense|storesense)$/);
+  if (slug === 'services') return itemList(url, body, 'sp-card', /^\/services\//);
+  if (slug === 'industries') return itemList(url, body, 'ss-feature', /^\/industries\//);
+  if (slug === 'work') return itemList(url, body, 'ss-work-card', /^\/work\//);
+  if (slug === 'products') return itemList(url, body, 'ss-feature ss-product', /^\/products\//);
 
-  if (slug.startsWith('service-') || slug.startsWith('industry-')) {
-    const name = slug.startsWith('service-') ? page.title : (page.metaTitle ?? page.title).split(' | ')[0];
+  if (slug.startsWith('services/') || slug.startsWith('industries/')) {
+    const name = slug.startsWith('services/') ? page.title : (page.metaTitle ?? page.title).split(' | ')[0];
     return {
       '@type': 'Service',
       '@id': `${url}#service`,
@@ -91,7 +90,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
     };
   }
 
-  if (slug === 'nexus' || slug === 'pharmasense' || slug === 'storesense') {
+  if (slug.startsWith('products/')) {
     return {
       '@type': 'SoftwareApplication',
       '@id': `${url}#software`,
@@ -104,7 +103,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
     };
   }
 
-  if (slug.startsWith('work-')) {
+  if (slug.startsWith('work/')) {
     const facts = Object.fromEntries([...body.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)]
       .map(([, term, value]) => [plainText(term), value]));
     const delivered = [...(facts['What we delivered'] ?? '').matchAll(/<li>([^<]*)<\/li>/g)].map(([, item]) => plainText(item));
@@ -173,7 +172,6 @@ export function pageSchema(slug: string) {
         publisher: { '@id': ORG_ID },
         breadcrumb: { '@id': `${url}#breadcrumb` },
         ...(images[0] && { primaryImageOfPage: images[0] }),
-        ...(slug === 'gallery' && { image: images.slice(1) }),
         ...(entity && { mainEntity: { '@id': entity['@id'] } }),
       },
       ...(described ? [entity] : []),

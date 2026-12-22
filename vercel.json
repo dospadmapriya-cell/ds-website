@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/service-digital-presence", "destination": "/services/search-ai-visibility", "statusCode": 301 },
+    { "source": "/service-websites-portals", "destination": "/services/websites-portals", "statusCode": 301 },
+    { "source": "/service-booking-commerce", "destination": "/services/booking-ecommerce", "statusCode": 301 },
+    { "source": "/service-customer-engagement", "destination": "/services/customer-engagement", "statusCode": 301 },
+    { "source": "/service-business-software", "destination": "/services/business-software", "statusCode": 301 },
+    { "source": "/nexus", "destination": "/products/nexus", "statusCode": 301 },
+    { "source": "/pharmasense", "destination": "/products/pharmasense", "statusCode": 301 },
+    { "source": "/storesense", "destination": "/products/store-management", "statusCode": 301 },
+    { "source": "/industry-healthcare", "destination": "/industries/healthcare", "statusCode": 301 },
+    { "source": "/industry-travel-stays", "destination": "/industries/hospitality", "statusCode": 301 },
+    { "source": "/industry-other-industries", "destination": "/industries", "statusCode": 301 },
+    { "source": "/work-doctorverse", "destination": "/work/doctorverse", "statusCode": 301 },
+    { "source": "/work-klp", "destination": "/work/klp-residency", "statusCode": 301 },
+    { "source": "/work-klp-finance", "destination": "/work/klp-finance", "statusCode": 301 },
+    { "source": "/work-medayil", "destination": "/work/medayil", "statusCode": 301 },
+    { "source": "/work-drona", "destination": "/work/drona", "statusCode": 301 },
+    { "source": "/work-city-hardware", "destination": "/work/city-hardwares", "statusCode": 301 },
+    { "source": "/gallery", "destination": "/about", "statusCode": 301 }
+  ]
+}

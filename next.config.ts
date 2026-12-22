@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { BASE_PATH } from './lib/site';
+import { redirects } from './vercel.json';
 
 // The public origin comes from NEXT_PUBLIC_SITE_URL and the base path from
 // NEXT_PUBLIC_BASE_PATH (see lib/site.ts and .env.example). A production build
@@ -17,8 +18,14 @@ if (process.env.NODE_ENV === 'production') {
   }
 }
 
+// Old addresses live in vercel.json. A static export cannot use Next.js redirects, so they
+// apply here in local dev only; scripts/write-redirects.mjs covers the exported site.
+const isDev = process.env.NODE_ENV === 'development';
+
 const nextConfig: NextConfig = {
-  output: 'export',
+  ...(isDev
+    ? { redirects: async () => redirects.map(({ source, destination }) => ({ source, destination, permanent: false })) }
+    : { output: 'export' as const }),
   devIndicators: false,
   ...(BASE_PATH && { basePath: BASE_PATH }),
   allowedDevOrigins: ['192.168.29.220'],

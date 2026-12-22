@@ -7,16 +7,17 @@ import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
 import { mountPressFeedback } from '@/lib/v2Press';
 import { imagePath } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
+import type { NavSection } from '@/lib/navigation';
 
-/** pageGroups maps a page to its menu item; the layout passes it so page content stays out of this script. */
-export default function Header({ pageGroups }: { pageGroups: Record<string, string> }) {
+/** pageGroups maps a page to its menu item. The layout passes it and the menu so page content stays out of this script. */
+export default function Header({ pageGroups, sections }: { pageGroups: Record<string, string>; sections: NavSection[] }) {
   const pathname = usePathname();
   useEffect(mountPressFeedback, []);
-  const slug = pathname.split('/').filter(Boolean).at(-1) ?? 'index';
-  return <SiteHeader key={pathname} group={Object.hasOwn(pageGroups, slug) ? pageGroups[slug] : undefined} />;
+  const slug = pathname.split('/').filter(Boolean).join('/') || 'index';
+  return <SiteHeader key={pathname} sections={sections} group={Object.hasOwn(pageGroups, slug) ? pageGroups[slug] : undefined} />;
 }
 
-function SiteHeader({ group }: { group?: string }) {
+function SiteHeader({ group, sections }: { group?: string; sections: NavSection[] }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -179,100 +180,42 @@ function SiteHeader({ group }: { group?: string }) {
               </svg>
             </button>
           </div>
-          <Link className="nav-link" href="/" data-nav="home" aria-current={group === 'home' ? 'page' : undefined}>
-            Home
-          </Link>
-          <div className={`nav-item${openMenu === 'menu-services' ? ' open' : ''}`} {...submenuHover('menu-services')}>
-            <button
-              className="nav-trigger"
-              type="button"
-              aria-expanded={openMenu === 'menu-services'}
-              aria-controls="menu-services"
-              onClick={() => toggleMenu('menu-services')}
-            >
-              Services<span className="chevron" aria-hidden="true"></span>
-            </button>
-            <div className="mega" id="menu-services" inert={openMenu !== 'menu-services'}>
-              <div className="container mega-grid">
-                <div className="mega-intro">
-                  <span className="eyebrow">Services</span>
-                  <h3>Connected expertise.</h3>
-                  <p>From first search to everyday operations.</p>
-                </div>
-                <div className="mega-links">
-                  <Link href="/services">All services</Link>
-                  <Link href="/service-digital-presence">Digital presence and growth</Link>
-                  <Link href="/service-websites-portals">Websites and portals</Link>
-                  <Link href="/service-booking-commerce">Booking, ordering and <span className="ds-nw">e-commerce</span></Link>
-                  <Link href="/service-customer-engagement">Customer engagement and retention</Link>
-                  <Link href="/service-business-software">Business software and automation</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className={`nav-item${openMenu === 'menu-industries' ? ' open' : ''}`} {...submenuHover('menu-industries')}>
-            <button
-              className="nav-trigger"
-              type="button"
-              aria-expanded={openMenu === 'menu-industries'}
-              aria-controls="menu-industries"
-              onClick={() => toggleMenu('menu-industries')}
-            >
-              Industries<span className="chevron" aria-hidden="true"></span>
-            </button>
-            <div className="mega" id="menu-industries" inert={openMenu !== 'menu-industries'}>
-              <div className="container mega-grid">
-                <div className="mega-intro">
-                  <span className="eyebrow">Industries</span>
-                  <h3>Connected expertise.</h3>
-                  <p>Solutions shaped around the people in your sector.</p>
-                </div>
-                <div className="mega-links">
-                  <Link href="/industries">All industries</Link>
-                  <Link href="/industry-healthcare">Healthcare</Link>
-                  <Link href="/industry-travel-stays">Travel and stays</Link>
-                  <Link href="/industry-other-industries">Also built for</Link>
+          {sections.map(({ id, label, tagline, all, links }) => {
+            const menu = `menu-${id}`;
+            return (
+              <div key={id} className={`nav-item${openMenu === menu ? ' open' : ''}`} {...submenuHover(menu)}>
+                <button
+                  className="nav-trigger"
+                  type="button"
+                  aria-expanded={openMenu === menu}
+                  aria-controls={menu}
+                  onClick={() => toggleMenu(menu)}
+                >
+                  {label}<span className="chevron" aria-hidden="true"></span>
+                </button>
+                <div className="mega" id={menu} inert={openMenu !== menu}>
+                  <div className="container mega-grid">
+                    <div className="mega-intro">
+                      <span className="eyebrow">{label}</span>
+                      <h3>{tagline}</h3>
+                    </div>
+                    <div className="mega-links">
+                      <Link href={`/${id}`}>{all}</Link>
+                      {links.map(({ path, label: name }) => (
+                        <Link key={path} href={`/${path}`}>{name}</Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className={`nav-item${openMenu === 'menu-products' ? ' open' : ''}`} {...submenuHover('menu-products')}>
-            <button
-              className="nav-trigger"
-              type="button"
-              aria-expanded={openMenu === 'menu-products'}
-              aria-controls="menu-products"
-              onClick={() => toggleMenu('menu-products')}
-            >
-              Products<span className="chevron" aria-hidden="true"></span>
-            </button>
-            <div className="mega" id="menu-products" inert={openMenu !== 'menu-products'}>
-              <div className="container mega-grid">
-                <div className="mega-intro">
-                  <span className="eyebrow">Products</span>
-                  <h3>Connected expertise.</h3>
-                  <p>Healthcare products built by Docking Station.</p>
-                </div>
-                <div className="mega-links">
-                  <Link href="/products">All products</Link>
-                  <Link href="/nexus">Nexus · Clinic management</Link>
-                  <Link href="/pharmasense">PharmaSense · Pharmacy billing</Link>
-                  <Link href="/storesense">StoreSense · Store Management</Link>
-                </div>
-              </div>
-            </div>
-          </div>
+            );
+          })}
 
           <Link className="nav-link" href="/work" data-nav="work" aria-current={group === 'work' ? 'page' : undefined}>
-            Work
+            Our work
           </Link>
           <Link className="nav-link" href="/about" data-nav="about" aria-current={group === 'about' ? 'page' : undefined}>
             About
-          </Link>
-          <Link className="nav-link" href="/gallery" data-nav="gallery" aria-current={group === 'gallery' ? 'page' : undefined}>
-            Gallery
           </Link>
           <div className="nav-mobile-cta">
             <Link className="btn btn-primary ds-gloss unified-button ds-lux" href="/audit">

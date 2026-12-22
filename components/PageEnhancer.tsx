@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
 import { BASE_PATH } from '@/lib/htmlPaths';
+import { sitePath } from '@/lib/site';
 import { FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
 
 interface PageEnhancerProps {
@@ -39,13 +40,13 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         const raw = window.location.hash.slice(2);
         const slug = raw.split('?')[0] || '';
         const query = raw.includes('?') ? '?' + raw.split('?')[1] : '';
-        router.replace(`/${slug}${query}`);
+        window.location.replace(`${sitePath(`/${slug}`)}${query}`);
       }
     };
     handleHash();
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
-  }, [router]);
+  }, []);
 
   // Back to top scroll listener
   useEffect(() => {

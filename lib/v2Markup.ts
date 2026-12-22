@@ -10,15 +10,12 @@ const originalWidths: Record<string, number> = existsSync(widthManifest)
   : {};
 
 const projectPhotos: Record<string, string> = {
-  'work-doctorverse': 'media-1e8092980e19d0.webp',
-  'work-klp': 'client-klp-residency.webp',
-  'work-medayil': 'media-5baa93a4b76ede.webp',
-  'work-klp-finance': 'client-klp-finance.webp',
-  'work-drona': 'client-drona.webp',
-  'work-city-hardware': 'client-city-hardware.webp',
-  'work-dental': 'hero-work-dental-unique.webp',
-  'work-gearbox': 'hero-work-gearbox-unique.webp',
-  'work-local': 'hero-work-local-unique.webp',
+  'work/doctorverse': 'media-1e8092980e19d0.webp',
+  'work/klp-residency': 'client-klp-residency.webp',
+  'work/medayil': 'media-5baa93a4b76ede.webp',
+  'work/klp-finance': 'client-klp-finance.webp',
+  'work/drona': 'client-drona.webp',
+  'work/city-hardwares': 'client-city-hardware.webp',
 };
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
@@ -58,7 +55,7 @@ function addResponsiveImage(tag: string) {
 }
 
 function addProjectCardArtwork(card: string, opening: string, content: string) {
-  const link = content.match(/<a class="text-link card-text-link" href="\/(work-[a-z-]+)"[^>]*>[\s\S]*?<\/a>/);
+  const link = content.match(/<a class="text-link card-text-link" href="\/(work\/[a-z-]+)"[^>]*>[\s\S]*?<\/a>/);
   if (!link) return card;
   const heading = content.match(/<h3>([^<]*)<\/h3>/)?.[1];
   const label = link[0].match(/>([^<]+)<\/a>$/)?.[1] ?? 'Open project';

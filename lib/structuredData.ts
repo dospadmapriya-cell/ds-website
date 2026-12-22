@@ -1,5 +1,6 @@
 // JSON-LD builders. Every entity points at the same Organization @id so search
 // and answer engines read the site as one company with clear contact details.
+import { COMPANY_LINE } from './company';
 import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
 import { socialLinks } from './socialLinks';
@@ -9,7 +10,9 @@ export const WEBSITE_ID = `${absoluteUrl('/')}#website`;
 
 export const AREAS_SERVED = [
   { '@type': 'Country', name: 'India' },
+  { '@type': 'Country', name: 'United Arab Emirates' },
   { '@type': 'Country', name: 'United States' },
+  { '@type': 'Country', name: 'Ireland' },
   { '@type': 'Place', name: 'Europe' },
 ];
 
@@ -22,8 +25,7 @@ export function organizationSchema() {
     alternateName: 'Docking Station',
     url: absoluteUrl('/'),
     logo: new URL(imagePath('media-ecca5827a4c30d.webp'), SITE_URL).href,
-    description:
-      'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses.',
+    description: COMPANY_LINE,
     foundingDate: '2013',
     email: 'info@dockingstation.co.in',
     telephone: '+91-94964-68961',
@@ -42,11 +44,11 @@ export function organizationSchema() {
         telephone: '+91-94964-68961',
         email: 'info@dockingstation.co.in',
         availableLanguage: ['en'],
-        areaServed: ['IN', 'US', 'EU'],
+        areaServed: ['IN', 'AE', 'US', 'IE', 'EU'],
       },
     ],
     areaServed: AREAS_SERVED,
-    sameAs: socialLinks.map(({ href }) => href.split('?')[0]),
+    sameAs: socialLinks.map(({ href }) => href),
   };
 }
 

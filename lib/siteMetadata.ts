@@ -26,7 +26,7 @@ const breadcrumbGroups = new Map([
   ['services', 'Services'],
   ['industries', 'Industries'],
   ['products', 'Products'],
-  ['work', 'Work'],
+  ['work', 'Our work'],
   ['about', 'About us'],
 ]);
 

@@ -3,6 +3,8 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { NAV_SECTIONS } from '@/lib/navigation';
 import { PAGES } from '@/data/pages';
 import { socialPreview } from '@/lib/siteMetadata';
 import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
@@ -14,10 +16,11 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 // Same family, so italic text uses it. Only the testimonials and footer tagline need it: not preloaded.
 const interItalic = Inter({ subsets: ['latin'], style: 'italic', variable: '--font-inter-italic', display: 'swap', preload: false });
 
+// Which menu item each page belongs to.
 const pageGroups = Object.fromEntries(Object.entries(PAGES).map(([slug, page]) => [slug, page.group]));
 
 const description =
-  'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';
+  'Docking Station builds websites, business software and digital growth systems for businesses in India, the UAE, the USA, Ireland and across Europe.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -61,9 +64,10 @@ export default function RootLayout({
         <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <Header pageGroups={pageGroups} />
+        <Header pageGroups={pageGroups} sections={NAV_SECTIONS} />
         {children}
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

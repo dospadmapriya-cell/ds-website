@@ -4,6 +4,16 @@ import CopyrightYear from './CopyrightYear';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
+import { COMPANY_LINE } from '@/lib/company';
+import { NAV_SECTIONS } from '@/lib/navigation';
+
+function SectionLinks({ id }: { id: string }) {
+  return NAV_SECTIONS.find((section) => section.id === id)?.links.map(({ path, label }) => (
+    <li key={path}>
+      <Link href={`/${path}`}>{label}</Link>
+    </li>
+  ));
+}
 
 export default function Footer() {
   return (
@@ -105,63 +115,41 @@ export default function Footer() {
                 decoding="async"
               />
             </Link>
-            <p className="ft-tagline">
-              Software, websites and <br />
-              digital growth for businesses.
-            </p>
+            <div className="ft-intro">
+              <p className="ft-tagline">
+                Software, websites and <br />
+                digital growth for businesses.
+              </p>
+              <p className="ft-company">{COMPANY_LINE}</p>
+            </div>
           </div>
           <div className="ft-grid">
             <nav className="ft-col" aria-label="Services">
               <h3 className="ft-heading">Services</h3>
               <ul className="ft-links">
-                <li>
-                  <Link href="/service-digital-presence">Digital presence and growth</Link>
-                </li>
-                <li>
-                  <Link href="/service-websites-portals">Websites and portals</Link>
-                </li>
-                <li>
-                  <Link href="/service-booking-commerce">Booking, ordering and <span className="ds-nw">e-commerce</span></Link>
-                </li>
-                <li>
-                  <Link href="/service-customer-engagement">Customer engagement and retention</Link>
-                </li>
-                <li>
-                  <Link href="/service-business-software">Business software and automation</Link>
-                </li>
+                <SectionLinks id="services" />
               </ul>
             </nav>
             <nav className="ft-col" aria-label="Industries">
               <h3 className="ft-heading">Industries</h3>
               <ul className="ft-links">
-                <li>
-                  <Link href="/industry-healthcare">Healthcare</Link>
-                </li>
-                <li>
-                  <Link href="/industry-travel-stays">Travel and stays</Link>
-                </li>
-                <li>
-                  <Link href="/industry-other-industries">Also built for</Link>
-                </li>
+                <SectionLinks id="industries" />
               </ul>
             </nav>
             <nav className="ft-col" aria-label="Company">
               <h3 className="ft-heading">Company</h3>
               <ul className="ft-links">
                 <li>
-                  <Link href="/about">About us</Link>
+                  <Link href="/work">Our work</Link>
                 </li>
                 <li>
-                  <Link href="/work">Work</Link>
+                  <Link href="/about">About us</Link>
                 </li>
                 <li>
                   <Link href="/careers">Careers</Link>
                 </li>
                 <li>
                   <Link href="/contact">Contact</Link>
-                </li>
-                <li>
-                  <Link href="/gallery">Gallery</Link>
                 </li>
                 <li>
                   <Link href="/audit">Free Digital Audit</Link>
@@ -171,12 +159,7 @@ export default function Footer() {
             <nav className="ft-col" aria-label="Products">
               <h3 className="ft-heading">Products</h3>
               <ul className="ft-links">
-                <li>
-                  <Link href="/nexus">Nexus, clinic management</Link>
-                </li>
-                <li>
-                  <Link href="/pharmasense">PharmaSense, pharmacy billing</Link>
-                </li>
+                <SectionLinks id="products" />
                 <li>
                   <Link href="/contact?interest=nexus">Book a demo</Link>
                 </li>

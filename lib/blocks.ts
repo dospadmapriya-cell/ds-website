@@ -1,0 +1,89 @@
+// Shared page blocks for data/pages.ts. Each one returns the same markup the current
+// pages use, so new pages pick up the existing design. Text is plain text, not HTML.
+import { WHATSAPP_HREF } from './company';
+
+const escape = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const arrow =
+  '<span class="sp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+
+interface Heading {
+  /** Unique id on the page, used to name the section. */
+  id: string;
+  title: string;
+  /** End of the heading, shown in blue. */
+  accent?: string;
+  eyebrow?: string;
+}
+
+function head({ id, title, accent, eyebrow }: Heading) {
+  return `<div class="sp-head">${eyebrow ? `<p class="sp-eyebrow">${escape(eyebrow)}</p>` : ''}<h2 id="${id}" class="sp-title">${escape(title)}${accent ? ` <span class="sp-c-blue">${escape(accent)}</span>` : ''}</h2></div>`;
+}
+
+/** Icon from the shared 6-column, 4-row sprite (0 to 23). */
+function icon(index: number) {
+  const x = (index % 6) * 20;
+  const y = ((Math.floor(index / 6) * 100) / 3).toFixed(6);
+  return `<span class="png-icon" data-icon="${index}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
+}
+
+export interface Feature {
+  title: string;
+  text: string;
+  icon: number;
+}
+
+/** Grid of icon tiles: service capabilities, product features. */
+export function featureGrid({ items, grey, ...heading }: Heading & { items: Feature[]; grey?: boolean }) {
+  const tiles = items.map((item, index) =>
+    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(item.icon)}</span></div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p></div></article>`);
+  return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid">${tiles.join('')}</div></div></section>`;
+}
+
+/** "How we start": the three steps for one service. */
+export function howWeStart(steps: Array<{ title: string; text: string }>, heading: Heading = { id: 'how-we-start', title: 'How we', accent: 'start.' }) {
+  const items = steps.map(({ title, text }, index) =>
+    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}"><h3>${escape(title)}</h3><p>${escape(text)}</p></li>`);
+  return `<section class="sp-cta ss-clarity" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<ol class="sp-steps ss-scope">${items.join('')}</ol></div></section>`;
+}
+
+export interface Project {
+  /** Sector and place, never the client name. */
+  title: string;
+  text: string;
+  /** Case study address. Leave out until that case study is live. */
+  href?: string;
+  photo?: { src: string; alt: string; width: number; height: number };
+}
+
+/** "Projects like this": described by sector and place, linking to the case study when there is one. */
+export function projectsLikeThis(projects: Project[], heading: Heading = { id: 'projects-like-this', title: 'Projects', accent: 'like this.' }) {
+  const cards = projects.map(({ title, text, href, photo }) => {
+    const figure = photo
+      ? `<figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure>` : '';
+    const link = href
+      ? `<a class="sp-explore ss-work-link" href="${href}" aria-label="Read the case study: ${escape(title)}">Read the case study${arrow}</a>` : '';
+    return `<article class="ss-work-card">${figure}<div class="ss-work-body"><h3>${escape(title)}</h3><p class="ss-work-text">${escape(text)}</p>${link}</div></article>`;
+  });
+  return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid">${cards.join('')}</div></div></section>`;
+}
+
+/** Page FAQ. The page template turns it into FAQPage structured data, and llms-full.txt includes it.
+ * Rules: buyer's words, first sentence answers on its own, 40 to 60 words, company or product
+ * name in every answer, and no question on more than one page. */
+export function faqBlock(items: Array<{ question: string; answer: string }>) {
+  const entries = items.map(({ question, answer }, index) =>
+    `<details class="fq-item" name="docking-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`);
+  const half = Math.ceil(entries.length / 2);
+  const columns = [entries.slice(0, half), entries.slice(half)].filter((column) => column.length)
+    .map((column) => `<div class="fq-col">${column.join('')}</div>`).join('');
+  return `<section class="fq-block" id="faq" aria-labelledby="faq-title"><div class="fq-inner"><div class="fq-top"><div class="fq-head"><p class="fq-eyebrow">FAQ</p><h2 id="faq-title" class="fq-title">Questions we <span class="fq-accent">hear often.</span></h2></div><div class="fq-card"><p class="fq-card-title">Still have a question?</p><a class="fq-card-link" href="mailto:info@dockingstation.co.in"><span>info@dockingstation.co.in</span><span class="fq-card-arrow" aria-hidden="true">↗</span></a></div></div><div class="fq-list">${columns}</div></div></section>`;
+}
+
+/** Call-to-action row. The WhatsApp button appears once the number is set in lib/company.ts. */
+export function ctaButtons({ label, href, whatsapp = true }: { label: string; href: string; whatsapp?: boolean }) {
+  const chat = whatsapp && WHATSAPP_HREF
+    ? `<a class="ds-cta-chat" href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>` : '';
+  return `<div class="ds-cta-row"><a class="sp-cta-btn" href="${href}">${escape(label)}</a>${chat}</div>`;
+}

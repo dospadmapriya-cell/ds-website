@@ -9,20 +9,19 @@ export interface SearchResult {
 }
 
 const keywords: Record<string, string> = {
-  'service-digital-presence': 'seo search engine optimisation optimization google maps listings local seo digital marketing',
-  'service-websites-portals': 'web design website development web development web portal landing page',
-  'service-booking-commerce': 'ecommerce online shop shopping cart online store reservations appointments',
-  'service-customer-engagement': 'crm customer retention loyalty marketing whatsapp follow up',
-  'service-business-software': 'workflow automation custom software erp inventory management',
-  storesense: 'store management retail hardware billing stock inventory point of sale pos',
-  'industry-healthcare': 'medical hospitals clinics pharmacy dental',
-  'industry-travel-stays': 'hospitality hotels accommodation tourism',
-  'industry-other-industries': 'retail education training professional services',
-  nexus: 'clinic management software emr ehr electronic medical records hospital patient records',
-  pharmasense: 'pharma sense pharmacy billing software stock inventory medical store',
-  'work-city-hardware': 'cityhardware store management stock management inventory pos point of sale',
-  'work-doctorverse': 'doctor verse',
-  'work-klp-finance': 'klpfinance gold loan',
+  'services/search-ai-visibility': 'digital presence growth aeo geo chatgpt seo search engine optimisation optimization google maps listings local seo digital marketing',
+  'services/websites-portals': 'web design website development web development web portal landing page',
+  'services/booking-ecommerce': 'ecommerce online shop shopping cart online store reservations appointments',
+  'services/customer-engagement': 'crm customer retention loyalty marketing whatsapp follow up',
+  'services/business-software': 'workflow automation custom software erp inventory management',
+  'products/store-management': 'store management retail hardware billing stock inventory point of sale pos',
+  'industries/healthcare': 'medical hospitals clinics pharmacy dental',
+  'industries/hospitality': 'hospitality hotels accommodation tourism',
+  'products/nexus': 'clinic management software emr ehr electronic medical records hospital patient records',
+  'products/pharmasense': 'pharma sense pharmacy billing software stock inventory medical store',
+  'work/city-hardwares': 'cityhardware store management stock management inventory pos point of sale',
+  'work/doctorverse': 'doctor verse',
+  'work/klp-finance': 'klpfinance gold loan',
   audit: 'seo audit website check up website audit digital audit free audit',
   careers: 'jobs openings vacancies employment hiring',
   contact: 'phone email address office location get in touch',
@@ -60,7 +59,7 @@ function getIndex() {
       .map(element => element.textContent?.replace(/\s+/g, ' ').trim() ?? '').filter(Boolean);
     const hero = source.querySelector<HTMLImageElement>('img.full-hero-image, .hero img');
     const image = hero?.getAttribute('src');
-    const title = slug.startsWith('work-') || slug === 'terms'
+    const title = slug.startsWith('work/') || slug === 'terms'
       ? source.querySelector('h1')?.textContent?.trim() || page.title
       : page.title;
     return {

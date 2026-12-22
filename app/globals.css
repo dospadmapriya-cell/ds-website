@@ -3260,7 +3260,7 @@ html body section.closing a.contact-value:is(:hover, :focus-visible) {
 }
 
 /* Related project photos on industry pages fill their existing frames. */
-main[data-page^="industry-"] img.case-photo.media-illustration {
+main[data-page^="industries/"] img.case-photo.media-illustration {
   padding: 0;
   object-fit: cover;
   mix-blend-mode: normal;
@@ -4918,3 +4918,28 @@ html body .back-top:not(.visible){visibility:hidden}
    PageEnhancer sets data-painted straight after, and the page then renders normally.
    Links to a section (/#faq) are left out, so they land in the right place. */
 html:not([data-painted]):not(:has(:target)) main[data-page="index"]>section:nth-of-type(n+3),html:not([data-painted]):not(:has(:target)) main[data-page="index"]~:is(section.closing,footer){content-visibility:auto;contain-intrinsic-size:auto 1100px}
+
+/* Phase 1: footer company line, call-to-action row, floating WhatsApp button */
+footer.ft-block .ft-intro{max-width:600px}
+footer.ft-block .ft-company{max-width:none;margin:16px 0 0;font-size:clamp(15px,.94vw,17px);font-weight:400;line-height:1.65;color:rgba(255,255,255,.86)}
+html body header.site-header .mega-intro h3{max-width:300px;margin-top:14px;font-size:clamp(17px,1.05vw,20px)!important;font-weight:500!important;line-height:1.4!important;text-transform:none}
+html body main .ds-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+html body main .ds-cta-chat{font-weight:600;color:#00678a;text-decoration:underline;text-underline-offset:4px}
+.wa-float{position:fixed;z-index:39;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;border-radius:26px;background:#0b7a4b;box-shadow:0 12px 28px -12px rgba(4,60,36,.6);font-size:16px;font-weight:600;color:#fff;text-decoration:none;transition:background-color .2s ease}
+.wa-float:hover{background:#08633c;color:#fff}
+.wa-float:focus-visible{outline:3px solid #0dafdf;outline-offset:3px}
+.wa-float svg{width:26px;height:26px;flex:none}
+html body:has(.wa-float) .back-top{right:256px;bottom:28px}
+@media(max-width:720px){.wa-float{right:16px;bottom:16px;width:52px;padding:0;justify-content:center}.wa-float span{display:none}html body:has(.wa-float) .back-top{right:80px;bottom:20px}}
+@media print{.wa-float{display:none}}
+@media(min-width:1200px){
+html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(7)){grid-template-rows:repeat(4,62px)}
+html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(9)){grid-template-rows:repeat(5,62px)}
+html body header.site-header .mega-links:has(>a:nth-child(7))>a:nth-child(3n)::after{content:""}
+html body header.site-header .mega-links:has(>a:nth-child(7)):not(:has(>a:nth-child(9)))>a:nth-child(4n)::after,html body header.site-header .mega-links:has(>a:nth-child(9))>a:nth-child(5n)::after{content:none}
+}
+footer.ft-block .ft-links li{padding-block:.5em;line-height:1.4}
+footer.ft-block .ft-links li::before{top:1.2em}
+body:has(.wa-float) footer.ft-block .ft-inner{padding-bottom:76px}
+html body main:not([data-page="index"]) #faq.fq-block .fq-inner{width:min(1430px,calc(100% - 2 * clamp(20px,5vw,80px)));max-width:none;padding-inline:0}
+html body main:not([data-page="index"]) #faq.fq-block .fq-head{padding-left:0}

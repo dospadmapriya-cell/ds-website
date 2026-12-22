@@ -1,6 +1,8 @@
 // /llms.txt: a plain-language map of the site for AI assistants and answer
 // engines (https://llmstxt.org). Built from the same page data as the site.
 import { PAGES } from '@/data/pages';
+import { COMPANY_LINE, MARKETS_LINE } from '@/lib/company';
+import { NAV_SECTIONS } from '@/lib/navigation';
 import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -9,11 +11,11 @@ const SECTIONS: Array<[heading: string, group: string]> = [
   ['Services', 'services'],
   ['Products', 'products'],
   ['Industries', 'industries'],
-  ['Selected work (case studies)', 'work'],
+  ['Our work', 'work'],
   ['Company', 'about'],
 ];
 
-const COMPANY_PAGES = ['contact', 'audit', 'gallery', 'privacy', 'terms'];
+const COMPANY_PAGES = ['contact', 'audit', 'privacy', 'terms'];
 
 function line(slug: string) {
   const page = PAGES[slug];
@@ -29,9 +31,13 @@ export function GET() {
     return `## ${heading}\n\n${items.map(line).join('\n')}`;
   });
 
+  const products = NAV_SECTIONS.find(({ id }) => id === 'products')?.links.map(({ label }) => label.replace(' · ', ' (').replace(/( \(.*)$/, '$1)')) ?? [];
+
   const body = `# Docking Station Technologies
 
-> Docking Station Technologies is a software and web development company in Technopark, Thiruvananthapuram, Kerala, India. It builds websites and portals, booking and e-commerce systems, customer engagement tools and custom business software, and runs digital growth work, for businesses in India, the USA and Europe. It also makes three software products: Nexus (clinic management), PharmaSense (pharmacy billing) and StoreSense (hardware store billing).
+> ${COMPANY_LINE}
+
+${MARKETS_LINE} Services cover search and AI visibility, websites and portals, booking and e-commerce, customer engagement, and business software and automation. Products: ${products.join(', ')}.
 
 - Website: ${absoluteUrl('/')}
 - Address: 3rd Floor, Gayatri Building, Technopark Campus, Kazhakkoottam, Thiruvananthapuram, Kerala 695581, India

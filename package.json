@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/prepare-images.mjs",
     "build": "next build",
+    "postbuild": "node scripts/write-redirects.mjs",
     "start": "next start",
     "lint": "eslint"
   },

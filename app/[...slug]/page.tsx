@@ -10,7 +10,7 @@ import { faqSchema, jsonLd } from '@/lib/structuredData';
 import { pageSchema } from '@/lib/pageSchema';
 
 interface PageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string[] }>;
 }
 
 export const dynamicParams = false;
@@ -18,11 +18,11 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(PAGES)
     .filter((slug) => slug !== 'index')
-    .map((slug) => ({ slug }));
+    .map((slug) => ({ slug: slug.split('/') }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const slug = (await params).slug.join('/');
   const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
   if (!page) {
     return { title: 'Not Found | Docking Station' };
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function SubPage({ params }: PageProps) {
-  const { slug } = await params;
+  const slug = (await params).slug.join('/');
   const page = Object.hasOwn(PAGES, slug) ? PAGES[slug] : undefined;
 
   if (!page) {
