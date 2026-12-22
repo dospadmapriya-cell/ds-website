@@ -4823,7 +4823,6 @@ html body main .ss-step-icon{display:inline-flex;align-items:center;justify-cont
 html body main .sp-step-g .ss-step-icon{color:#5d9a1c}
 html body main .ss-step-icon svg{width:22px;height:22px}
 /* leadership initials */
-html body main .ss-initials{font-size:clamp(22px,1.67vw,30px);font-weight:700;letter-spacing:.02em;color:#0b6f94}
 /* careers */
 html body main .ss-careers{align-items:start}
 html body main a.ss-mail{text-transform:none;letter-spacing:0;font-size:clamp(17px,1.25vw,22px);overflow-wrap:anywhere}
@@ -4943,3 +4942,25 @@ footer.ft-block .ft-links li::before{top:1.2em}
 body:has(.wa-float) footer.ft-block .ft-inner{padding-bottom:76px}
 html body main:not([data-page="index"]) #faq.fq-block .fq-inner{width:min(1430px,calc(100% - 2 * clamp(20px,5vw,80px)));max-width:none;padding-inline:0}
 html body main:not([data-page="index"]) #faq.fq-block .fq-head{padding-left:0}
+
+/* Phase 2: company pages */
+html body main .ss-person{color:#0b6f94}
+html body main .ss-person svg{width:54%;height:54%}
+html body main .ss-gallery-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body main .ss-gallery-tile figcaption{padding:12px 4px 2px;font-size:clamp(15px,.97vw,17px);line-height:1.4;color:#4e6574}
+@media(max-width:1000px){html body main .ss-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){html body main .ss-gallery-strip{grid-template-columns:minmax(0,1fr)}}
+html body main .ss-lead.ss-intro{max-width:920px}
+html body section#audit:not(.au-block) .audit-scope{margin-top:24px}
+html body section#audit:not(.au-block) .audit-scope h3{margin:0 0 12px!important;font-size:18px!important;font-weight:600!important;line-height:1.4!important;color:#fff!important}
+html body section#audit:not(.au-block) .audit-scope ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html body section#audit:not(.au-block) .audit-scope li{position:relative;padding-left:26px;font-size:15px;line-height:1.5;color:#e9f3f7}
+html body section#audit:not(.au-block) .audit-scope li::before{content:"";position:absolute;left:3px;top:.32em;width:6px;height:11px;border:solid #8cc63e;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body main .form-card>.note.form-promise{font-weight:600}
+html body main[data-page="contact"] .contact-method p strong{color:#102e43}
+html body main[data-page="contact"] .contact-method a[href^="https://wa.me"]{justify-self:start;margin-top:4px;color:#00678a;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(760px < width < 1000px){
+html body section#audit:not(.au-block) .audit-scope{grid-area:3/1/4/-1;margin-top:0}
+html body section#audit:not(.au-block) .audit-scope ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card{grid-area:4/1/5/-1}
+}

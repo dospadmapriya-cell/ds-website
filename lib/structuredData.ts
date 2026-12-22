@@ -16,15 +16,18 @@ export const AREAS_SERVED = [
   { '@type': 'Place', name: 'Europe' },
 ];
 
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'LocalBusiness'],
     '@id': ORG_ID,
     name: 'Docking Station Technologies',
     alternateName: 'Docking Station',
     url: absoluteUrl('/'),
     logo: new URL(imagePath('media-ecca5827a4c30d.webp'), SITE_URL).href,
+    image: new URL(imagePath('office-entrance.webp'), SITE_URL).href,
     description: COMPANY_LINE,
     foundingDate: '2013',
     email: 'info@dockingstation.co.in',
@@ -37,6 +40,13 @@ export function organizationSchema() {
       addressRegion: 'KL',
       addressCountry: 'IN',
     },
+    // Office visits. The phone line is open at all hours, see the support contact point.
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: WEEKDAYS,
+      opens: '09:30',
+      closes: '18:30',
+    },
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -45,6 +55,18 @@ export function organizationSchema() {
         email: 'info@dockingstation.co.in',
         availableLanguage: ['en'],
         areaServed: ['IN', 'AE', 'US', 'IE', 'EU'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        telephone: '+91-94964-68961',
+        availableLanguage: ['en'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [...WEEKDAYS, 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
       },
     ],
     areaServed: AREAS_SERVED,

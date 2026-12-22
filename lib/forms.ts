@@ -25,7 +25,8 @@ const HONEYPOT =
 /** Adjust the enquiry forms in page markup: add the spam trap, the line under the form and, when forms send directly, the button text. */
 export function prepareFormMarkup(html: string): string {
   if (!html.includes('enquiry-form')) return html;
-  return html.replace(/<form class="form-card enquiry-form"[^>]*>[\s\S]*?<\/form>/g, (form) => {
+  const page = FORMS_SEND_DIRECTLY ? html.replace('Prepare and send the email request with', 'Send the form with') : html;
+  return page.replace(/<form class="form-card enquiry-form"[^>]*>[\s\S]*?<\/form>/g, (form) => {
     let updated = form.replace(/<button class="btn btn-primary[^"]*" type="submit">/, (button) => HONEYPOT + button)
       .replace(/<p class="note">[\s\S]*?<\/p>/, () => `<p class="note">${FORMS_SEND_DIRECTLY ? '' : MAILTO_NOTE}${FORM_LINE}</p>`);
     if (FORMS_SEND_DIRECTLY) {

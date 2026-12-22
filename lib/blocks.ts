@@ -87,3 +87,9 @@ export function ctaButtons({ label, href, whatsapp = true }: { label: string; hr
     ? `<a class="ds-cta-chat" href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>` : '';
   return `<div class="ds-cta-row"><a class="sp-cta-btn" href="${href}">${escape(label)}</a>${chat}</div>`;
 }
+
+/** WhatsApp entry in the Contact page's details list. Empty until the number is set in lib/company.ts. */
+export function whatsappContact() {
+  if (!WHATSAPP_HREF) return '';
+  return `<div class="contact-method"><span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="eyebrow">WhatsApp</span><p>Message us any time, day or night.</p><a href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>`;
+}
