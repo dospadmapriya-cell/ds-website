@@ -14,10 +14,10 @@
     { "source": "/industry-other-industries", "destination": "/industries", "statusCode": 301 },
     { "source": "/work-doctorverse", "destination": "/work/doctorverse", "statusCode": 301 },
     { "source": "/work-klp", "destination": "/work/klp-residency", "statusCode": 301 },
-    { "source": "/work-klp-finance", "destination": "/work/klp-finance", "statusCode": 301 },
+    { "source": "/work-klp-finance", "destination": "/work", "statusCode": 301 },
     { "source": "/work-medayil", "destination": "/work/medayil", "statusCode": 301 },
-    { "source": "/work-drona", "destination": "/work/drona", "statusCode": 301 },
-    { "source": "/work-city-hardware", "destination": "/work/city-hardwares", "statusCode": 301 },
+    { "source": "/work-drona", "destination": "/work", "statusCode": 301 },
+    { "source": "/work-city-hardware", "destination": "/work", "statusCode": 301 },
     { "source": "/gallery", "destination": "/about", "statusCode": 301 }
   ]
 }

@@ -19,7 +19,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     group: 'products',
     body: [
       heroBlock({
-        image: { src: '/images/hero-nexus-unique.webp', alt: 'Clinic reception desk with an appointment calendar on screen and a patient check-in tablet' },
+        image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
         title: 'Nexus. Built around your daily work.',
       }),
       productIntro({
@@ -74,7 +74,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     group: 'products',
     body: [
       heroBlock({
-        image: { src: '/images/hero-pharmasense-unique.webp', alt: 'Pharmacy billing counter with a barcode scanner, receipt printer and stock list on screen' },
+        image: { src: '/images/ds-pharmasense-hero.webp', alt: 'Pharmacy counter with a computer, barcode scanner and receipt printer' },
         title: 'PharmaSense. Built around your daily work.',
       }),
       productIntro({
@@ -153,7 +153,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     group: 'products',
     body: [
       heroBlock({
-        image: { src: '/images/hero-digital-projects-unique.webp', alt: 'Laptop and phones showing a product catalogue beside a card payment terminal and parcel' },
+        image: { src: '/images/ds-storesense-hero.webp', alt: 'Hardware store counter with a computer, barcode scanner and receipt printer' },
         title: 'A store management system that tells you what to reorder.',
         lead: 'Know what is on your shelves, what is selling, what is running low and which supplier to call, without counting by hand. Built first for hardware and building-material stores, now used for shops of every kind.',
         actions: ctaButtons(demo('store-management')),
@@ -361,7 +361,7 @@ export const PRODUCTS_HUB: PageData = {
   group: 'products',
   body: [
     heroBlock({
-      image: { src: '/images/hero-products-unique.webp', alt: 'Appointment calendar on a monitor beside a barcode scanner and receipt printer' },
+      image: { src: '/images/ds-products-hero.webp', alt: 'Clinic desk with a stethoscope and laptop beside shelves of medicine boxes' },
       title: 'Software we built, own and use every day.',
       lead: 'Our products started as answers to real problems at real counters. Each one is used daily, improved every month and backed by the team that built it.',
     }),

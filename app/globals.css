@@ -4984,3 +4984,31 @@ html body main .ss-product .ss-product-text{margin-bottom:auto!important}
 
 /* Phase 5: industries */
 @media(min-width:1200px){html body main .ss-feature-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Phase 6: home and our work */
+html body main .hero-banner .hb-title{font-size:clamp(34px,3.75vw,58px)!important}
+html body #services.sv-block .sv-title{max-width:17em}
+html body #services.sv-block .sv-cards{--sv-gap:18px;--sv-w:calc((100cqi - 3 * var(--sv-gap)) / 4);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sv-gap);width:100%;margin-left:0}
+html body #services.sv-block .sv-card.sv-card{flex:0 0 calc((100% - 54px) / 4);min-height:calc(var(--sv-w) * 1.2)}
+@media(max-width:1100px){html body #services.sv-block .sv-cards{--sv-w:calc((100cqi - 36px) / 3)}html body #services.sv-block .sv-card.sv-card{flex-basis:calc((100% - 36px) / 3)}}
+@media(max-width:640px){html body #services.sv-block .sv-cards{--sv-gap:14px;--sv-w:calc((100cqi - 14px) / 2)}html body #services.sv-block .sv-card.sv-card{flex-basis:calc((100% - 14px) / 2);min-height:calc(var(--sv-w) * 1.4)}}
+html body #industries.in-block .in-photo img{object-position:82% 50%}
+html body main .wb-block{position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,9vw,170px) 0;background:#081826;color:#fff;font-family:var(--body)}
+html body main .wb-block .wb-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center}
+html body main .wb-block::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,24,38,.94) 0%,rgba(8,24,38,.8) 50%,rgba(8,24,38,.25) 100%);pointer-events:none}
+html body main .wb-block .wb-inner{max-width:1478px;margin:0 auto;padding-inline:24px}
+html body main .wb-block .wb-eyebrow{margin:0 0 20px;font-size:clamp(14px,.945vw,18px);font-weight:700;line-height:1.2;text-transform:uppercase;color:#a9def0}
+html body main .wb-block .wb-title{margin:0;max-width:19em;font-family:inherit!important;font-size:clamp(28px,2.62vw,50px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:uppercase;color:#fff!important}
+html body main .wb-block .wb-text{margin:20px 0 0;max-width:36em;font-size:clamp(17px,1.05vw,20px);line-height:1.7;color:#fff}
+html body main .wb-block .wb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:53px;margin-top:32px;padding:0 30px;border-radius:5px;background:var(--read-blue);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#fff}
+html body main .wb-block .wb-btn:hover{background:var(--read-blue-hover)}
+html body main .wb-block .wb-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#products.pr-block .pr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1409.3px;margin:18px auto 0;padding:0;list-style:none}
+#products.pr-block .pr-tile{display:flex;flex-direction:column;gap:18px;min-width:0;margin:0;padding:32px;border:1px solid #e3e9ed;border-radius:28px;background:#fff;color:#102f4c}
+#products.pr-block .pr-tile-icon{display:grid;flex:none;place-items:center;width:64px;height:64px;border-radius:18px;background:#edf5fc}
+#products.pr-block .pr-tile-name{margin:0;font-family:inherit!important;font-size:clamp(22px,1.7vw,32px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;color:inherit}
+#products.pr-block .pr-tile-text{max-width:36em;margin:10px 0 0;font-size:clamp(16px,1.05vw,20px);line-height:1.6;color:#3f5261}
+#products.pr-block .pr-tile .pr-actions{margin-top:auto}
+#products.pr-block .pr-tiles-1{grid-template-columns:minmax(0,1fr)}
+@media(min-width:961px){#products.pr-block .pr-tiles-1 .pr-tile{flex-direction:row;align-items:center;gap:32px;padding:36px 52px}#products.pr-block .pr-tiles-1 .pr-tile-copy{flex:1;min-width:0}#products.pr-block .pr-tiles-1 .pr-actions{flex:none;margin-top:0}}
+@media(max-width:640px){#products.pr-block .pr-tiles{grid-template-columns:minmax(0,1fr)}#products.pr-block .pr-tile{padding:24px 20px;border-radius:22px}}

@@ -159,3 +159,51 @@ export function relevantExperience({ image, text, button, ...heading }: Omit<Hea
     .replace(/<\/div>$/, `<p class="ss-lead">${escape(text)}</p></div>`);
   return `<section class="sp-what ss-split-sec" aria-labelledby="relevant-experience"><div class="sp-wrap sp-stack"><div class="ss-split"><figure class="ss-split-photo"><img src="${image.src}" alt="${escape(image.alt)}" loading="lazy" width="${image.width}" height="${image.height}" decoding="async"></figure><div class="ss-split-copy">${copy}<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a></div></div></div></section>`;
 }
+
+const factIcons = [
+  '<span class="ss-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>',
+  '<span class="ss-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M12 7v4M10 9h4"/></svg></span>',
+  '<span class="ss-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>',
+];
+const stepIcons = [
+  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>',
+  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M7.5 10.5l2.5 2.5 6-6"/></svg></span>',
+  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>',
+];
+
+interface Client {
+  name: string;
+  tag: string;
+  text: string;
+  delivered: string[];
+  photo: { src: string; alt: string; width: number; height: number };
+}
+
+const chips = (items: string[]) => `<ul class="ss-chips">${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
+
+/** Case study: photo with the facts, then the need, the scope and the result. */
+export function caseStudy({ name, tag, delivered, photo }: Client, { lead, steps }: { lead?: string; steps: Array<{ title: string; text: string }> }) {
+  const facts = [['Sector', escape(tag)], ['Client', escape(name)], ['What we delivered', chips(delivered)]]
+    .map(([label, value], index) => `<div><dt>${factIcons[index]}${label}</dt><dd>${value}</dd></div>`).join('');
+  const items = steps.map(({ title, text }, index) =>
+    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}">${stepIcons[index]}<h3>${escape(title)}</h3><p>${escape(text)}</p></li>`).join('');
+  return `<section class="sp-what ss-case"><div class="sp-wrap sp-stack"><div class="ss-case-card"><figure class="ss-case-photo"><img class="project-case-photo" src="${photo.src}" alt="${escape(photo.alt)}" loading="eager" width="${photo.width}" height="${photo.height}" decoding="async"></figure><dl class="ss-facts">${facts}</dl></div></div></section><section class="sp-cta ss-clarity" aria-labelledby="inside"><div class="sp-wrap sp-stack"><div class="sp-head"><h2 id="inside" class="sp-title">Inside <span class="sp-c-blue">the project.</span></h2>${lead ? `<p class="ss-lead">${escape(lead)}</p>` : ''}</div><ol class="sp-steps ss-scope">${items}</ol></div></section>`;
+}
+
+/** Client cards on Our work, with a filter for each sector that has a card. */
+export function workCards(clients: Array<Client & { path: string; filter: { value: string; label: string } }>) {
+  const sectors = new Map(clients.map(({ filter }) => [filter.value, filter.label]));
+  const filters = [['all', 'All work'], ...sectors].map(([value, label], index) =>
+    `<button type="button" class="filter-btn" data-filter="${value}" aria-pressed="${index === 0}">${escape(label)}</button>`).join('');
+  const cards = clients.map(({ path, name, tag, text, delivered, photo, filter }) =>
+    `<article class="ss-work-card" data-sector="${filter.value}"><figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure><div class="ss-work-body"><p class="ss-work-tag">${escape(tag)}</p><h3>${escape(name)}</h3><p class="ss-work-text">${escape(text)}</p><div class="ss-delivered"><p class="ss-delivered-label">What we delivered</p>${chips(delivered)}</div><a class="sp-explore ss-work-link" href="/${path}" aria-label="Read the case study: ${escape(name)}">Read the case study${arrow}</a></div></article>`).join('');
+  return `<section class="sp-approach ss-work" aria-labelledby="clients"><div class="sp-wrap sp-stack"><div class="ss-head-row">${head({ id: 'clients', eyebrow: 'Our clients', title: 'Explore', accent: 'our work.' })}</div><div class="filter-row ss-filters" role="group" aria-label="Filter projects">${filters}</div><div class="ss-work-grid work-cards">${cards}</div></div></section>`;
+}
+
+/** Smaller product tiles on the home page, under Nexus and PharmaSense. */
+export function homeProductTiles(products: Array<{ path: string; title: string; text: string; icon: number }>) {
+  if (!products.length) return '';
+  const tiles = products.map(({ path, title, text, icon: iconIndex }) =>
+    `<li class="pr-tile"><span class="pr-tile-icon">${icon(iconIndex)}</span><div class="pr-tile-copy"><h3 class="pr-tile-name">${escape(title)}</h3><p class="pr-tile-text">${escape(text)}</p></div><div class="pr-actions"><a class="pr-btn" href="/contact?interest=${path.split('/')[1]}" aria-label="Book a demo: ${escape(title)}">Book a demo</a><a class="pr-more" href="/${path}" aria-label="Learn more about ${escape(title)}"><span>Learn more</span><span class="pr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div></li>`).join('');
+  return `<ul class="pr-tiles${products.length === 1 ? ' pr-tiles-1' : ''}">${tiles}</ul>`;
+}

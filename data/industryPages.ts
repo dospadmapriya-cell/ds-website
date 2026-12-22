@@ -128,7 +128,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'From a business need',
         accent: 'to a working solution.',
         text: 'Explore the scope of our work and the services that came together for the project.',
-        button: { label: 'See the KLP Residency project', href: '/work/klp-residency' },
+        button: { label: 'Read the case study', href: '/work/klp-residency' },
       }),
       faqBlock([
         { question: 'How can a hotel or homestay get more direct bookings?', answer: 'Make booking direct easier than booking elsewhere. Docking Station Technologies builds clear room pages with photos and prices, adds WhatsApp enquiries, keeps your Google profile and reviews strong, and works on AI search so guests asking for stays nearby are pointed to you.' },

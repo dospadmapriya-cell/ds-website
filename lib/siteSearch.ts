@@ -79,7 +79,7 @@ async function loadIndex(): Promise<SearchEntry[]> {
       .map(element => element.textContent?.replace(/\s+/g, ' ').trim() ?? '').filter(Boolean);
     const hero = source.querySelector<HTMLImageElement>('img.full-hero-image, .hero img');
     const image = hero?.getAttribute('src');
-    const title = slug.startsWith('work/') || slug === 'terms'
+    const title = slug === 'terms'
       ? source.querySelector('h1')?.textContent?.trim() || page.title
       : page.title;
     return {

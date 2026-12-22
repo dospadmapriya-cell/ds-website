@@ -13,7 +13,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     group: 'services',
     body: [
       heroBlock({
-        image: { src: '/images/hero-service-digital-presence-unique.webp', alt: 'Laptop showing local search results with map pins beside a magnifying glass' },
+        image: { src: '/images/ds-service-digital-presence-hero.webp', alt: 'Street of lit shopfronts and palm trees at dusk' },
         title: 'Be the business people find, on Google and in AI answers.',
         lead: 'Customers now ask Google, maps and AI assistants like ChatGPT which clinic, shop or studio to choose. We make sure your details are right everywhere, your reviews are answered, and the answers they get point to you.',
       }),
@@ -95,7 +95,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     group: 'services',
     body: [
       heroBlock({
-        image: { src: '/images/hero-tech-bright.webp', alt: 'Desktop monitor showing a company website on a bright office desk' },
+        image: { src: '/images/ds-service-websites-portals-hero.webp', alt: 'Open glass doors leading into a bright office lobby' },
         title: 'A better front door to your business.',
         lead: 'Your website is often the first thing a customer sees. We build sites that answer their questions, work well on a phone, and make it easy to call, book or ask for a quote, in English, Malayalam or any language your customers use.',
       }),
@@ -125,6 +125,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { question: 'What is a customer or partner portal?', answer: 'A portal is a private area of your website where customers, dealers or partners sign in to see their own orders, documents, bookings or status updates. Docking Station Technologies builds portals that connect to your business software, so the information is always current without your staff sending it by hand.' },
         { question: 'Will our new website work well on phones?', answer: 'Yes. Most of your visitors arrive on a phone, so Docking Station Technologies designs every page for small screens first. Pages load quickly, buttons are easy to tap, and calling, messaging on WhatsApp or asking for a quote takes one or two taps.' },
         { question: 'Can we update our website ourselves after launch?', answer: 'Yes, where you need to. Docking Station Technologies can include an admin panel to add products, prices, offers or news yourself. If you would rather not, our team makes the changes for you as part of looking after the site.' },
+        { question: 'Does Docking Station handle hosting and domains?', answer: 'Yes. Tell Docking Station Technologies what you already use and what you need. We can set up hosting and your domain, or work with the ones you have, and we agree who is responsible for what as part of the project scope.' },
       ]),
     ].join(''),
   },
@@ -171,7 +172,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     group: 'services',
     body: [
       heroBlock({
-        image: { src: '/images/hero-tech-mobile.webp', alt: 'Two phones showing an online store and an appointment booking calendar' },
+        image: { src: '/images/ds-service-booking-commerce-hero.webp', alt: 'Reception counter with a tablet, card payment terminal and service bell' },
         title: 'Make the next booking or purchase easier.',
         lead: 'Customers want to book a slot, reserve a seat or place an order the moment they decide, even at midnight. We build the path from “I want this” to “confirmed”, and send the details straight to your team.',
       }),
@@ -211,7 +212,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     group: 'services',
     body: [
       heroBlock({
-        image: { src: '/images/hero-service-customer-engagement-unique.webp', alt: 'Phone showing customer messages and notifications beside a smart speaker and loyalty cards' },
+        image: { src: '/images/ds-service-customer-engagement-hero.webp', alt: 'Café with outdoor tables and warm lights in the evening' },
         title: 'Reply on time, every time, on the app your customers already use.',
         lead: 'Most customers would rather send a WhatsApp message than call. We connect WhatsApp to your business so bookings are confirmed, reminders go out and reviews are requested, without anyone typing the same message all day.',
       }),
@@ -245,7 +246,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     group: 'services',
     body: [
       heroBlock({
-        image: { src: '/images/hero-automation-server-unique.webp', alt: 'Laptop showing an automated workflow diagram next to a server rack' },
+        image: { src: '/images/ds-service-business-software-hero.webp', alt: 'Stockroom desk with a computer, barcode scanner and parcels' },
         title: 'Software shaped around the way you work.',
         lead: 'If your team copies the same details into three places, or the owner learns the day’s numbers only at month end, software can help. We build tools around how your business already works, then keep improving them as you grow.',
       }),
@@ -365,4 +366,5 @@ export const SERVICES_FAQ = faqBlock([
   { question: 'Can one team handle our website, marketing and software together?', answer: 'Yes. Docking Station Technologies plans websites, marketing, videos and software together, so they work as one system. Enquiries from your website reach your software, your WhatsApp messages use the same customer details, and one team answers for all of it.' },
   { question: 'Does Docking Station look after projects after launch?', answer: 'Yes. The Docking Station Technologies team that builds your project stays on to look after it, with updates, fixes and new features when you need them. Many clients also have us run monthly search, content and social media work after launch.' },
   { question: 'How does Docking Station price a project?', answer: 'Docking Station Technologies prices each project on what it needs to do: the pages, features, integrations and any monthly work. After a short conversation we send a clear written quote, so you know the full scope and cost before anything starts.' },
+  { question: 'How long does a Docking Station project take?', answer: 'It depends on the scope, the content and the systems it connects to. Docking Station Technologies agrees the milestones with you before development begins, so you know what will be ready and when, and what we need from you at each stage.' },
 ]);
