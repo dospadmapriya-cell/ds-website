@@ -1,6 +1,7 @@
 // Home page (content plan, version 2, phase 6). No client names here: they live in Our work.
 // Services, products and their count follow the published pages, so they update by themselves.
 import { faqBlock, homeProductTiles } from '@/lib/blocks';
+import { WHATSAPP_NUMBER } from '@/lib/company';
 import { PRODUCT_PAGES } from './productPages';
 import { SERVICE_CARDS } from './servicePages';
 
@@ -138,7 +139,7 @@ const FAQ = faqBlock([
       ? 'Yes. Docking Station Technologies builds and runs eight products of its own, including Nexus clinic and hospital management, PharmaSense pharmacy management, a laboratory management system, a store management system and billing software with AI-powered analytics. Several of them run real businesses every day.'
       : 'Yes. Docking Station Technologies builds and runs software products of its own, including Nexus clinic and hospital management, PharmaSense pharmacy management and a store management system. Nexus has run a multi-specialty clinic in Thiruvananthapuram every day since December 2026.',
   },
-  { question: 'How do we start working with Docking Station?', answer: 'Most businesses start with the free Digital Audit, which shows how customers find you online, with a first report within one working hour. You can also call, message us on WhatsApp or fill in the contact form, and we’ll set up a short conversation about what you need.' },
+  { question: 'How do we start working with Docking Station?', answer: `Most businesses start with the free Digital Audit, which shows how customers find you online, with a first report within one working hour. You can also call${WHATSAPP_NUMBER ? ', message us on WhatsApp' : ''} or fill in the contact form, and we’ll set up a short conversation about what you need.` },
 ]);
 
 export const HOME_BODY = [HERO, WHY, SERVICES, INDUSTRIES, WORK_BAND, PRODUCTS, PROCESS, AUDIT, FAQ].join('');

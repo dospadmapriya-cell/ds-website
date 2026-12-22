@@ -18,6 +18,8 @@
     { "source": "/work-medayil", "destination": "/work/medayil", "statusCode": 301 },
     { "source": "/work-drona", "destination": "/work", "statusCode": 301 },
     { "source": "/work-city-hardware", "destination": "/work", "statusCode": 301 },
-    { "source": "/gallery", "destination": "/about", "statusCode": 301 }
+    { "source": "/gallery", "destination": "/about", "statusCode": 301 },
+    { "source": "/privacy-policy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/terms-of-service", "destination": "/terms", "statusCode": 301 }
   ]
 }

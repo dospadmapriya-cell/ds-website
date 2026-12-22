@@ -153,7 +153,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     group: 'products',
     body: [
       heroBlock({
-        image: { src: '/images/ds-storesense-hero.webp', alt: 'Hardware store counter with a computer, barcode scanner and receipt printer' },
+        image: { src: '/images/ds-store-management-hero.webp', alt: 'Hardware store counter with a computer, barcode scanner and receipt printer' },
         title: 'A store management system that tells you what to reorder.',
         lead: 'Know what is on your shelves, what is selling, what is running low and which supplier to call, without counting by hand. Built first for hardware and building-material stores, now used for shops of every kind.',
         actions: ctaButtons(demo('store-management')),

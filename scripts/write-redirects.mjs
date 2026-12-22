@@ -1,7 +1,7 @@
 // Runs after "next build" (npm postbuild). A static export has no server to send 301s, so
 // each old address in vercel.json also gets a small forwarding page in out/. Hosts that
 // read vercel.json send the real 301; GitHub Pages and others serve these pages instead.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
@@ -22,3 +22,6 @@ for (const { source, destination } of redirects) {
 `);
 }
 console.log(`Wrote ${redirects.length} forwarding pages.`);
+
+// Build-time list of image sizes. Visitors don't need it, and it names photos of held clients.
+rmSync('out/images/responsive/widths.json', { force: true });

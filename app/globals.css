@@ -4665,7 +4665,6 @@ html body header.site-header .nav-trigger::before{content:"";position:absolute;t
 html body header.site-header .nav-trigger[aria-expanded=true]::before{opacity:1;visibility:visible}
 }
 @media(min-width:1200px) and (prefers-reduced-motion:reduce){html body header.site-header :is(.mega-links>a,.mega-links>a::before,.nav-trigger::before){transition:none}html body header.site-header .mega-links>a:hover::before{transform:none}}
-@media(min-width:1600px){html body header.site-header .mega-links>a{white-space:nowrap}}
 
 /* Header CTA: Figma "Rectangle 1" 260×53 flat #0dafdf r5, "FREE DIGITAL AUDIT" Inter Bold 16 ls1 uppercase white.
    Overrides the shared ds-lux gloss (gradient rim, glow, 16px radius) for this one button. */

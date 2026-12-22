@@ -41,7 +41,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         ],
       }),
       relevantExperience({
-        image: { src: '/images/media-1e8092980e19d0.webp', alt: 'Clinic, laboratory and pharmacy storefront in Kazhakkoottam', width: 1338, height: 1176 },
+        image: { src: '/images/industry-healthcare-desk.webp', alt: 'Tablet showing a clinic schedule beside a stethoscope', width: 853, height: 640 },
         title: 'From a business need',
         accent: 'to a working solution.',
         text: 'We run our own clinic, pharmacy and lab software in a multi-specialty clinic in Thiruvananthapuram every day, and handle its website and marketing too.',
@@ -124,7 +124,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         ],
       }),
       relevantExperience({
-        image: { src: '/images/client-klp-residency.webp', alt: 'Street view of corporate accommodation and its gated entrance near Technopark', width: 1920, height: 1440 },
+        image: { src: '/images/industry-hospitality-desk.webp', alt: 'Hotel reception desk with a brass bell and booking tablet beside a Kerala backwater resort', width: 853, height: 640 },
         title: 'From a business need',
         accent: 'to a working solution.',
         text: 'Explore the scope of our work and the services that came together for the project.',
