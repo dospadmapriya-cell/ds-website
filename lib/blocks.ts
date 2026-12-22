@@ -28,14 +28,15 @@ function icon(index: number) {
   return `<span class="png-icon" data-icon="${index}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
 }
 
-/** Page header: photo, H1 and, where the page has them, a short intro and a button. */
-export function heroBlock({ image, title, lead, button }: {
+/** Page header: photo, H1 and, where the page has them, a short intro and a button (or a ctaButtons row). */
+export function heroBlock({ image, title, lead, button, actions = '' }: {
   image: { src: string; alt: string };
   title: string;
   lead?: string;
   button?: { label: string; href: string };
+  actions?: string;
 }) {
-  return `<section class="sp-hero" aria-labelledby="sp-hero-title"><img class="full-hero-image sp-hero-img" src="${image.src}" alt="${escape(image.alt)}" width="1920" height="640" fetchpriority="high" decoding="async"><div class="sp-hero-shade" aria-hidden="true"></div><div class="sp-wrap sp-hero-inner"><h1 id="sp-hero-title" class="sp-hero-title" tabindex="-1">${escape(title)}</h1>${lead ? `<p class="sp-hero-lead">${escape(lead)}</p>` : ''}${button ? `<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>` : ''}</div></section>`;
+  return `<section class="sp-hero" aria-labelledby="sp-hero-title"><img class="full-hero-image sp-hero-img" src="${image.src}" alt="${escape(image.alt)}" width="1920" height="640" fetchpriority="high" decoding="async"><div class="sp-hero-shade" aria-hidden="true"></div><div class="sp-wrap sp-hero-inner"><h1 id="sp-hero-title" class="sp-hero-title" tabindex="-1">${escape(title)}</h1>${lead ? `<p class="sp-hero-lead">${escape(lead)}</p>` : ''}${button ? `<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>` : ''}${actions}</div></section>`;
 }
 
 /** Numbered picture cards on the Services hub. */
@@ -120,4 +121,28 @@ export function ctaButtons({ label, href, whatsapp = true }: { label: string; hr
 export function whatsappContact() {
   if (!WHATSAPP_HREF) return '';
   return `<div class="contact-method"><span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="eyebrow">WhatsApp</span><p>Message us any time, day or night.</p><a href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>`;
+}
+
+/** Product introduction beside a panel with the product's name. */
+export function productIntro({ lead, actions, name, icon: iconIndex, ...heading }: Heading & { lead: string; actions: string; name: string; icon: number }) {
+  return `<section class="sp-what ss-split-sec" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split"><div class="ss-split-copy">${head(heading).replace(/<\/div>$/, `<p class="ss-lead">${escape(lead)}</p></div>`)}${actions}</div><div class="ss-feature ss-product-panel"><div class="ss-feature-media sp-tint-1"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><p class="ss-product-name">${escape(name)}</p></div></div></div></div></section>`;
+}
+
+/** Where the product is in use, with the case study link once that client is in LINKED_CASE_STUDIES. */
+export function proofBand({ text, href, ...heading }: Heading & { text: string[]; href: string }) {
+  const link = LINKED_CASE_STUDIES.has(href)
+    ? `<a class="ss-all" href="${href}">Read the case study${arrow}</a>` : '';
+  return `<section class="sp-cta ss-proof" aria-labelledby="${heading.id}"><div class="sp-wrap sp-cta-inner"><div class="sp-cta-copy"><h2 id="${heading.id}" class="sp-title">${escape(heading.title)} <span class="sp-c-leaf">${escape(heading.accent ?? '')}</span></h2>${text.map((line) => `<p>${escape(line)}</p>`).join('')}</div>${link}</div></section>`;
+}
+
+/** Three short points on a white band: who a product is for, or what to bring to a demo. */
+export function demoChecklist(heading: Heading, points: Array<{ title: string; text: string }>) {
+  return howWeStart(points, heading).replace('ss-clarity"', 'ss-clarity ss-white"');
+}
+
+/** Product cards on the Products hub, one group per call. */
+export function productCards({ grey, ...heading }: Heading & { grey?: boolean }, products: Array<{ path: string; title: string; kind?: string; text: string; icon: number }>) {
+  const cards = products.map(({ path, title, kind, text, icon: iconIndex }, index) =>
+    `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: 'Book a demo', href: `/contact?interest=${path.split('/')[1]}` })}<a class="sp-explore" href="/${path}" aria-label="Learn more about ${escape(title)}">Learn more${arrow}</a></div></div></article>`);
+  return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${Math.min(cards.length, 3)}">${cards.join('')}</div></div></section>`;
 }

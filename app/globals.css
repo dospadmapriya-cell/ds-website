@@ -4974,3 +4974,10 @@ html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-title{max-width:15em;
 .draft-note{margin:0;padding:10px 20px;background:#fff3cd;color:#5c4300;font-size:15px;text-align:center}
 html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.8) 45%,rgba(11,39,59,0) 85%)}
 @media(max-width:1000px){html body main section.sp-hero:has(.sp-hero-lead) .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.84) 70%,rgba(11,39,59,.6) 100%)}}
+
+/* Phase 4: products */
+html body main section.sp-hero .ds-cta-chat{color:#fff}
+html body main .ss-product .ss-product-title{font-size:clamp(22px,1.8vw,34px)!important}
+html body main .ss-product .ss-product-text{margin-bottom:auto!important}
+@media(min-width:1101px){html body main .ss-product-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){html body main .ss-product-grid-1{grid-template-columns:minmax(0,1fr)}html body main .ss-product-grid-1 .ss-product{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,.97vw,18px)}html body main .ss-product-grid-1 .ss-feature-media{height:100%;min-height:clamp(220px,18vw,320px)}html body main .ss-product-grid-1 .ss-feature-body{margin-top:0;justify-content:center}html body main .ss-product-grid-1 .ss-product-text{margin-bottom:0!important}}
