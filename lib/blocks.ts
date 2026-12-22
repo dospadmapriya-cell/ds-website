@@ -54,13 +54,15 @@ export interface Feature {
   title: string;
   text: string;
   icon: number;
+  /** Optional link; name is the accessible name when the label alone is not clear. */
+  link?: { href: string; label: string; name?: string };
 }
 
-/** Grid of icon tiles: service capabilities, product features. */
+/** Grid of icon tiles: service capabilities, product features, sectors. */
 export function featureGrid({ items, grey, ...heading }: Heading & { items: Feature[]; grey?: boolean }) {
   const tiles = items.map((item, index) =>
-    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(item.icon)}</span></div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p></div></article>`);
-  return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid">${tiles.join('')}</div></div></section>`;
+    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(item.icon)}</span></div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.link ? `<a class="sp-explore" href="${item.link.href}"${item.link.name ? ` aria-label="${escape(item.link.name)}"` : ''}><span>${escape(item.link.label)}</span>${arrow}</a>` : ''}</div></article>`);
+  return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid${items.length === 4 ? ' ss-feature-grid-4' : ''}">${tiles.join('')}</div></div></section>`;
 }
 
 /** "How we start": the three steps for one service. */
@@ -145,4 +147,15 @@ export function productCards({ grey, ...heading }: Heading & { grey?: boolean },
   const cards = products.map(({ path, title, kind, text, icon: iconIndex }, index) =>
     `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: 'Book a demo', href: `/contact?interest=${path.split('/')[1]}` })}<a class="sp-explore" href="/${path}" aria-label="Learn more about ${escape(title)}">Learn more${arrow}</a></div></div></article>`);
   return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${Math.min(cards.length, 3)}">${cards.join('')}</div></div></section>`;
+}
+
+/** Photo beside a short text and a link to the related case study. */
+export function relevantExperience({ image, text, button, ...heading }: Omit<Heading, 'id'> & {
+  image: { src: string; alt: string; width: number; height: number };
+  text: string;
+  button: { label: string; href: string };
+}) {
+  const copy = head({ id: 'relevant-experience', eyebrow: 'Relevant experience', ...heading })
+    .replace(/<\/div>$/, `<p class="ss-lead">${escape(text)}</p></div>`);
+  return `<section class="sp-what ss-split-sec" aria-labelledby="relevant-experience"><div class="sp-wrap sp-stack"><div class="ss-split"><figure class="ss-split-photo"><img src="${image.src}" alt="${escape(image.alt)}" loading="lazy" width="${image.width}" height="${image.height}" decoding="async"></figure><div class="ss-split-copy">${copy}<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a></div></div></div></section>`;
 }

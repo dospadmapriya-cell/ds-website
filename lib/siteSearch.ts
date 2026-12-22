@@ -1,5 +1,5 @@
-import { PAGES } from '@/data/pages';
-import { imagePath } from './htmlPaths';
+import type { PageData } from '@/data/pages';
+import { BASE_PATH, imagePath } from './htmlPaths';
 
 export interface SearchResult {
   href: string;
@@ -23,7 +23,9 @@ const keywords: Record<string, string> = {
   'products/whatsapp-automation': 'whatsapp business api reminders notifications',
   'products/store-management': 'store management retail hardware billing stock inventory point of sale pos',
   'industries/healthcare': 'medical hospitals clinics pharmacy dental',
-  'industries/hospitality': 'hospitality hotels accommodation tourism',
+  'industries/retail': 'shops hardware optical print signage store',
+  'industries/hospitality': 'hospitality hotels accommodation tourism resorts restaurants cafes tour operators',
+  'industries/professional-services': 'construction interiors architecture finance gold loan fire safety builders',
   'products/nexus': 'clinic management software emr ehr electronic medical records hospital patient records',
   'products/pharmasense': 'pharma sense pharmacy billing software stock inventory medical store',
   'work/city-hardwares': 'cityhardware store management stock management inventory pos point of sale',
@@ -51,12 +53,23 @@ type SearchEntry = SearchResult & {
   passages: string[];
 };
 
-let index: SearchEntry[] | undefined;
+let index: Promise<SearchEntry[]> | undefined;
 
+/** Loads the published pages once. A failed load is not kept, so the next search tries again. */
 function getIndex() {
-  if (index) return index;
+  index ??= loadIndex().catch((error) => {
+    index = undefined;
+    throw error;
+  });
+  return index;
+}
 
-  index = Object.entries(PAGES).map(([slug, page]) => {
+async function loadIndex(): Promise<SearchEntry[]> {
+  const response = await fetch(`${BASE_PATH}/search-index.json`);
+  if (!response.ok) throw new Error(`Search index: ${response.status}`);
+  const pages: Record<string, Pick<PageData, 'title' | 'description' | 'body'>> = await response.json();
+
+  return Object.entries(pages).map(([slug, page]) => {
     const source = new DOMParser().parseFromString(page.body, 'text/html');
     source.querySelectorAll('script, style, svg, [hidden], [aria-hidden="true"]').forEach(element => element.remove());
     const walker = source.createTreeWalker(source.body, NodeFilter.SHOW_TEXT);
@@ -82,8 +95,6 @@ function getIndex() {
       passages,
     };
   });
-
-  return index;
 }
 
 function wordScore(field: string, term: string) {
@@ -93,11 +104,11 @@ function wordScore(field: string, term: string) {
   return term.length > 2 && field.includes(term) ? 1 : 0;
 }
 
-export function searchSite(query: string): SearchResult[] {
+export async function searchSite(query: string): Promise<SearchResult[]> {
   const phrase = normalize(query);
   if (!phrase) return [];
   const words = [...new Set(phrase.split(' '))];
-  return getIndex().flatMap(entry => {
+  return (await getIndex()).flatMap(entry => {
     const scores = words.map(word => Math.max(
       wordScore(entry.names, word) * 10,
       wordScore(entry.terms, word) * 5,

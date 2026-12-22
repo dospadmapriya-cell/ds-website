@@ -15,8 +15,9 @@ export function useSiteSearch(input: string) {
     if (!query) return;
     let active = true;
     import('./siteSearch')
-      .then(({ searchSite }) => {
-        if (active) setResponse({ query, results: searchSite(query) });
+      .then(({ searchSite }) => searchSite(query))
+      .then((results) => {
+        if (active) setResponse({ query, results });
       })
       .catch(() => {
         if (active) setResponse({ query, results: [], failed: true });
