@@ -38,6 +38,7 @@ export function GET() {
 - Phone: +91 94964 68961
 - Email: info@dockingstation.co.in
 - Free Digital Audit: ${absoluteUrl('/audit')}
+- Full site text: ${absoluteUrl('/llms-full.txt')}
 
 ${sections.join('\n\n')}
 `;

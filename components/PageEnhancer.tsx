@@ -22,6 +22,16 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
   const [lightboxSrc, setLightboxSrc] = useState('');
   const [lightboxAlt, setLightboxAlt] = useState('');
 
+  // Home paints its first screen before the browser lays out the sections below it (see
+  // "first paint" in globals.css). Once that is on screen, switch the whole page to normal rendering.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => { document.documentElement.dataset.painted = ''; }, 0);
+    });
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+  }, []);
+
   // Support legacy #/slug hash routes
   useEffect(() => {
     const handleHash = () => {

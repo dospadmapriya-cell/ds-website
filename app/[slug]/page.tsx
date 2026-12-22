@@ -6,7 +6,8 @@ import PageEnhancer from '@/components/PageEnhancer';
 import { pageBreadcrumbs, pageSocialPreview } from '@/lib/siteMetadata';
 import { preparePageMarkup } from '@/lib/v2Markup';
 import { absoluteUrl } from '@/lib/site';
-import { faqSchema, jsonLd, serviceSchema } from '@/lib/structuredData';
+import { faqSchema, jsonLd } from '@/lib/structuredData';
+import { pageSchema } from '@/lib/pageSchema';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -58,8 +59,6 @@ export default async function SubPage({ params }: PageProps) {
     notFound();
   }
   const faq = faqSchema(page.body);
-  const service = page.group === 'services' && slug !== 'services'
-    ? serviceSchema(slug, page.title, page.description) : null;
 
   return (
     <>
@@ -69,24 +68,7 @@ export default async function SubPage({ params }: PageProps) {
           __html: JSON.stringify(pageBreadcrumbs(slug, page.title, page.group)).replace(/</g, '\\u003c'),
         }}
       />
-      {(slug === 'nexus' || slug === 'pharmasense' || slug === 'storesense') && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'SoftwareApplication',
-              name: slug === 'nexus' ? 'Nexus' : slug === 'pharmasense' ? 'PharmaSense' : 'StoreSense',
-              applicationCategory: 'BusinessApplication',
-              operatingSystem: 'Web',
-              description: page.description,
-              url: absoluteUrl(`/${slug}`),
-              provider: { '@id': `${absoluteUrl('/')}#organization` },
-            }),
-          }}
-        />
-      )}
-      {service && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(service) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema(slug)) }} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faq) }} />}
       <main
         id="main-content"

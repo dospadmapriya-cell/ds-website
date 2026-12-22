@@ -3,13 +3,18 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { PAGES } from '@/data/pages';
 import { socialPreview } from '@/lib/siteMetadata';
 import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
 import { jsonLd, organizationSchema, websiteSchema } from '@/lib/structuredData';
 
 // Inter is the site typeface (Figma "Docking Station"). Loaded as the variable font so
 // every weight the stylesheet uses is real; globals.css reads it through --head/--body.
-const inter = Inter({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-inter', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// Same family, so italic text uses it. Only the testimonials and footer tagline need it: not preloaded.
+const interItalic = Inter({ subsets: ['latin'], style: 'italic', variable: '--font-inter-italic', display: 'swap', preload: false });
+
+const pageGroups = Object.fromEntries(Object.entries(PAGES).map(([slug, page]) => [slug, page.group]));
 
 const description =
   'Docking Station Technologies builds websites, booking and business software, and digital growth systems for businesses in India, the USA and Europe.';
@@ -47,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${interItalic.variable}`}>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -56,7 +61,7 @@ export default function RootLayout({
         <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <Header />
+        <Header pageGroups={pageGroups} />
         {children}
         <Footer />
       </body>
