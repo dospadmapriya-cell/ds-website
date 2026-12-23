@@ -5,6 +5,12 @@ import { redirects } from './vercel.json';
 // The public origin comes from NEXT_PUBLIC_SITE_URL and the base path from
 // NEXT_PUBLIC_BASE_PATH (see lib/site.ts and .env.example). A production build
 // without the origin would publish localhost canonical and sitemap URLs, so refuse.
+// On Vercel the origin falls back to the project's production domain (dockingstation.co.in),
+// so preview and production builds there need no extra setting. Previews still use the
+// production origin for canonical URLs, which keeps search engines pointed at the real site.
+if (!process.env.NEXT_PUBLIC_SITE_URL && process.env.VERCEL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.NEXT_PUBLIC_SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+}
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 if (process.env.NODE_ENV === 'production') {
   if (!siteUrl) {
@@ -27,7 +33,7 @@ const isDev = process.env.NODE_ENV === 'development';
 const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? (process.env.VERCEL ? '/api/send-mail' : '');
 
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_FORM_ENDPOINT: formEndpoint },
+  env: { NEXT_PUBLIC_FORM_ENDPOINT: formEndpoint, NEXT_PUBLIC_SITE_URL: siteUrl ?? '' },
   ...(isDev
     ? { redirects: async () => redirects.map(({ source, destination }) => ({ source, destination, permanent: false })) }
     : { output: 'export' as const }),
