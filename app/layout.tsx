@@ -50,7 +50,8 @@ export const metadata: Metadata = {
   verification: {
     google: '4T87brr6NRbNjPkRfx_wbWwMtDJlYIdcFNeB-DuNqUw',
     other: {
-      'msvalidate.01': '1F6CB255487605B28A6FC167F5AFF451',
+      // Two Bing accounts: the original owner's tag and the dsproducts2026 account added on 23 Dec 2026.
+      'msvalidate.01': ['1F6CB255487605B28A6FC167F5AFF451', 'CE606224E4AF9647CBD73F73CC305597'],
       'facebook-domain-verification': 'ijcxh2cipt5n1n3bqhz9w1iguyp8a7',
     },
   },
