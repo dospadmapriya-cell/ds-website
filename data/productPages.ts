@@ -356,7 +356,7 @@ const live = <Card extends { path: string }>(cards: Card[]) => cards.filter(({ p
 
 export const PRODUCTS_HUB: PageData = {
   title: 'Products',
-  metaTitle: 'Clinic, Pharmacy, Lab, Store and Billing Software | Docking Station',
+  metaTitle: 'Clinic, Pharmacy, Lab and Billing Software | Docking Station',
   description: 'Software for clinics, hospitals, pharmacies and stores, built and supported by Docking Station in Technopark, Kerala. See the products and book a demo.',
   group: 'products',
   body: [

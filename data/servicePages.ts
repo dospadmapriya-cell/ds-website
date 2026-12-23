@@ -281,7 +281,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
   },
   'services/feasibility': {
     title: 'Product feasibility and planning',
-    metaTitle: 'Product Feasibility Studies and Technical Planning | Docking Station',
+    metaTitle: 'Product Feasibility Studies and Planning | Docking Station',
     description: 'Check a new product, branch or venture before you invest: market, setup, approvals, numbers and the software it needs, in a plain report.',
     group: 'services',
     body: [
