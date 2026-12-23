@@ -4,6 +4,7 @@
 // Nothing loads on the noindex staging build, so test visits never reach the reports.
 import { SITE_NOINDEX } from '@/lib/site';
 
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
+// GA4 property "dockingstation.co.in" in the Docking Station Technologies account (dsproducts2026).
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? 'G-0GQG07M9KD';
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? '';
 export const ANALYTICS_ON = !SITE_NOINDEX && process.env.NODE_ENV === 'production';
