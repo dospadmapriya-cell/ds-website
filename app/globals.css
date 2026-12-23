@@ -4089,3 +4089,6 @@ html body main .wb-block .wb-btn:focus-visible{outline:3px solid #fff;outline-of
 html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card,html body main form.form-card.enquiry-form[data-kind=audit]{grid-template-columns:minmax(0,1fr)!important}
 html body main form.form-card.enquiry-form[data-kind=audit]>*{grid-column:1/-1}
 html body a.contact-value[href^="tel:"]{min-height:24px!important;align-items:center!important;padding-block:2px!important}
+
+/* Enquiry sent: green outline around the thank-you message, on every form */
+html body main .enquiry-form .form-status[data-state=success]{margin:16px 0!important;padding:12px 16px;border:1px solid #8cc63e;border-radius:10px}

@@ -22,7 +22,7 @@ function track(name: string, params: Record<string, string> = {}) {
   window.clarity?.('event', name);
 }
 
-const CTA_PATHS = /\/(contact|digital-audit|free-digital-audit)(\/|$|#|\?)/;
+const CTA_PATHS = /\/(contact|audit|digital-audit|free-digital-audit)(\/|$|#|\?)/;
 
 function clickName(link: HTMLAnchorElement): string | null {
   const href = link.getAttribute('href') ?? '';
