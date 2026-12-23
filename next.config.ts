@@ -22,7 +22,12 @@ if (process.env.NODE_ENV === 'production') {
 // apply here in local dev only; scripts/write-redirects.mjs covers the exported site.
 const isDev = process.env.NODE_ENV === 'development';
 
+// On Vercel the site's own /api/send-mail function takes the enquiry forms.
+// GitHub Pages has no functions, so staging builds leave this empty.
+const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? (process.env.VERCEL ? '/api/send-mail' : '');
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_FORM_ENDPOINT: formEndpoint },
   ...(isDev
     ? { redirects: async () => redirects.map(({ source, destination }) => ({ source, destination, permanent: false })) }
     : { output: 'export' as const }),

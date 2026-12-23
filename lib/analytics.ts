@@ -1,0 +1,9 @@
+// Website analytics for dockingstation.co.in: Google Analytics 4 and Microsoft Clarity.
+// Both IDs are public (they are visible in every page's source), so they can live here.
+// NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_CLARITY_ID override them at build time.
+// Nothing loads on the noindex staging build, so test visits never reach the reports.
+import { SITE_NOINDEX } from '@/lib/site';
+
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
+export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? '';
+export const ANALYTICS_ON = !SITE_NOINDEX && process.env.NODE_ENV === 'production';

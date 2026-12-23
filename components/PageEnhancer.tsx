@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
 import { BASE_PATH } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
-import { FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
+import { FORM_ENDPOINT, FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
 
 interface PageEnhancerProps {
   page: string;
@@ -353,25 +353,43 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         form.setAttribute('aria-busy', 'true');
         setStatus('Sending your request…', 'sending');
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-        const payload = {
-          access_key: WEB3FORMS_KEY,
-          subject,
-          from_name: company ? `${company} (website form)` : 'Docking Station website',
-          ...(isEmail && { email: contact }),
-          form: audit ? 'Free Digital Audit' : 'Contact enquiry',
-          page: window.location.href,
-          details: body,
-          botcheck: false,
-        };
-        fetch(WEB3FORMS_ENDPOINT, {
+        const interest = form.querySelector('select')?.value ? form.querySelector('select')?.selectedOptions[0]?.textContent ?? '' : '';
+        const request = FORM_ENDPOINT
+          ? {
+              url: FORM_ENDPOINT,
+              payload: {
+                form: audit ? 'Free Digital Audit' : 'Website enquiry',
+                company: company ?? '',
+                site: String(data.get('site') ?? '').trim(),
+                contact,
+                interest,
+                message: company ? String(data.get('message') ?? '').trim() : body,
+                page: window.location.href,
+                botcheck: false,
+              },
+            }
+          : {
+              url: WEB3FORMS_ENDPOINT,
+              payload: {
+                access_key: WEB3FORMS_KEY,
+                subject,
+                from_name: company ? `${company} (website form)` : 'Docking Station website',
+                ...(isEmail && { email: contact }),
+                form: audit ? 'Free Digital Audit' : 'Contact enquiry',
+                page: window.location.href,
+                details: body,
+                botcheck: false,
+              },
+            };
+        fetch(request.url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(request.payload),
           signal,
         })
           .then(async (response) => {
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+            if (!response.ok || !(result.success || result.ok)) throw new Error(result.message || result.error || `HTTP ${response.status}`);
             form.reset();
             setStatus(thanks, 'success');
             window.dispatchEvent(new CustomEvent('ds:lead', { detail: { form: audit ? 'audit' : 'contact' } }));

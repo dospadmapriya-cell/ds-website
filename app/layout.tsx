@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import Analytics from '@/components/Analytics';
 import { NAV_SECTIONS } from '@/lib/navigation';
 import { PAGES } from '@/data/pages';
 import { socialPreview } from '@/lib/siteMetadata';
@@ -77,6 +78,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );

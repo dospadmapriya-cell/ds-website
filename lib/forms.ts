@@ -1,16 +1,18 @@
 // Enquiry form delivery (FUN-001).
 //
-// Forms post to Web3Forms, which emails each submission to the inbox the
-// access key was created for. The key is public by design (it only allows
-// sending to that inbox), but it lives in NEXT_PUBLIC_WEB3FORMS_KEY so each
-// environment can use its own. Without a key the forms keep the older
-// behaviour: they open a draft in the visitor's email app.
+// On Vercel the forms post to the site's own /api/send-mail function, which saves
+// each enquiry to the database and emails it to the team (see api/send-mail.js).
+// NEXT_PUBLIC_FORM_ENDPOINT is set in next.config.ts for Vercel builds.
+// Elsewhere (GitHub Pages staging) a Web3Forms key in NEXT_PUBLIC_WEB3FORMS_KEY
+// can be used instead. With neither, the forms open a draft in the visitor's
+// email app.
 
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from './company';
 
 export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '';
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-export const FORMS_SEND_DIRECTLY = Boolean(WEB3FORMS_KEY);
+export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? '';
+export const FORMS_SEND_DIRECTLY = Boolean(FORM_ENDPOINT || WEB3FORMS_KEY);
 
 const MAILTO_NOTE = 'Opens a draft in your email app. Review and send it to complete your request. ';
 const FORM_LINE =
