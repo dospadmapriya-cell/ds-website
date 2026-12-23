@@ -49,7 +49,7 @@ function addResponsiveImage(tag: string) {
   else if (tag.includes('project-case-photo')) sizes = '(max-width: 1440px) 90vw, 1296px';
   else if (tag.includes('service-card-photo')) sizes = '(max-width: 600px) 320px, (max-width: 1200px) 30vw, 260px';
   else if (name.startsWith('why-sculpture-')) sizes = '240px';
-  else if (tag.includes('fq-art-photo')) sizes = '(max-width: 1100px) 50vw, 38vw';
+  else if (tag.includes('fq-call-art')) sizes = '280px';
   else if (isHero) sizes = '(max-width: 1000px) 90vw, 48vw';
 
   return attributes.replace('<img ', `<img srcset="${candidates.join(', ')}" sizes="${sizes}" `);

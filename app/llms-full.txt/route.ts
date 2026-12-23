@@ -1,6 +1,7 @@
 // /llms-full.txt: the full visible text of every page in one plain-text file,
 // so AI assistants and answer engines can quote the site accurately.
 import { PAGES } from '@/data/pages';
+import { withoutCallCard } from '@/lib/blocks';
 import { absoluteUrl } from '@/lib/site';
 import { plainText } from '@/lib/structuredData';
 
@@ -21,7 +22,7 @@ function toText(body: string) {
 export function GET() {
   const pages = Object.entries(PAGES).map(([slug, page]) =>
     [`## ${page.metaTitle ?? page.title}`, `URL: ${absoluteUrl(slug === 'index' ? '/' : `/${slug}`)}`,
-      page.description, toText(page.body)].filter(Boolean).join('\n\n'));
+      page.description, toText(withoutCallCard(page.body))].filter(Boolean).join('\n\n'));
   return new Response(`# Docking Station Technologies: full site text\n\n${pages.join('\n\n---\n\n')}\n`, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });

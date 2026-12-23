@@ -163,7 +163,9 @@ function addCardDetails(main: HTMLElement, signal: AbortSignal) {
     }, { signal });
   });
 
+  // FAQ questions already have their button in the page markup
   main.querySelectorAll('details summary').forEach(summary => {
+    if (summary.querySelector('.ds-faq-x')) return;
     summary.insertAdjacentHTML('beforeend', '<span class="ds-faq-x" aria-hidden="true"></span>');
   });
   main.querySelectorAll('.service-card a.card-text-link').forEach(link => {

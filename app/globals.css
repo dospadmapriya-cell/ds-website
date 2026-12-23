@@ -3947,10 +3947,10 @@ html body main .ss-feature-grid .ss-feature-body h3{color:#0d3a5c!important}
 html body main .ss-feature-grid .ss-feature-body p{color:#000!important}
 html body main .ss-feature-grid .ss-feature-body a.sp-explore{color:#0d3a5c!important}
 
-/* ===== Home page: the same space above and below every section (180px desktop, 96px tablet, 72px mobile) ===== */
+/* ===== Home page: the same space above and below every section (120px desktop, 96px tablet, 72px mobile) ===== */
 :root{--home-gap:72px}
 @media(min-width:700px){:root{--home-gap:96px}}
-@media(min-width:1200px){:root{--home-gap:180px}}
+@media(min-width:1200px){:root{--home-gap:120px}}
 html body main[data-page="index"]>section:is(#why,#services,#industries,#work,#testimonials,#products,#process,#audit,#faq),html body main[data-page="index"]~section.closing{--section-start-gap:var(--home-gap)!important;--section-end-gap:var(--home-gap)!important}
 /* the product cards leave 10px of clear space under their last line */
 html body main[data-page="index"]>section#products{--section-end-gap:calc(var(--home-gap) - 10px)!important}
@@ -4093,23 +4093,56 @@ html body a.contact-value[href^="tel:"]{min-height:24px!important;align-items:ce
 /* Enquiry sent: green outline around the thank-you message, on every form */
 html body main .enquiry-form .form-status[data-state=success]{margin:16px 0!important;padding:12px 16px;border:1px solid #8cc63e;border-radius:10px}
 
-/* FAQ photo: takes the height the shorter column has left, and stays hidden when there is no real gap */
-#faq.fq-block .fq-art{display:none}
+/* FAQ call card: takes the height the shorter column has left. A row when that is short, a card with artwork when it is tall */
+#faq.fq-block .fq-call{display:none}
 @media(min-width:901px){
 #faq.fq-block .fq-list{align-items:stretch}
 #faq.fq-block .fq-col{display:flex;flex-direction:column}
-#faq.fq-block .fq-item{flex:none}
-#faq.fq-block .fq-art{position:relative;display:block;flex:1 1 0;min-height:0;margin-top:-14px;container-type:size}
-#faq.fq-block .fq-art-in{display:none}
-#faq.fq-block .fq-art-photo{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 47%}
+#faq.fq-block .fq-call{position:relative;display:block;flex:1 1 0;min-height:0;margin-top:-14px;container-type:size}
+/* beside an open question the card always shows, even when the answer leaves less than one row of space */
+#faq.fq-block .fq-list:has(.fq-item[open]) .fq-col:not(:has(.fq-item[open])) .fq-call{min-height:74px}
+#faq.fq-block .fq-call-in{display:none}
+#faq.fq-block .fq-call-title{max-width:none;margin:0;font-size:clamp(16px,.97vw,18.5px);font-weight:500;line-height:1.35;color:#0e2536}
+#faq.fq-block .fq-call-hours{display:none;max-width:none;margin:3px 0 0;font-size:15px;line-height:1.4;color:#5b6b77}
+#faq.fq-block .fq-call-link{display:inline-flex;align-items:center;gap:18px;border-radius:24px;color:#0b6f8f;text-decoration:none}
+#faq.fq-block .fq-call-num{font-size:clamp(16px,.97vw,18.5px);font-weight:600;line-height:1.2;white-space:nowrap}
+#faq.fq-block .fq-call-link:hover .fq-call-num{text-decoration:underline;text-underline-offset:3px}
+#faq.fq-block .fq-call-link:focus-visible{outline:3px solid #0dafdf;outline-offset:3px}
+#faq.fq-block .fq-call-icon{display:grid;flex:none;place-items:center;width:40.4px;height:40.4px;border-radius:50%;background:#8cc63e;box-shadow:0 6px 16px rgba(140,198,62,.35);color:#fff}
+#faq.fq-block .fq-call-icon svg{width:19px;height:19px}
+#faq.fq-block .fq-call-art{display:none}
 @container (min-height:58px){
-#faq.fq-block .fq-art-in{position:absolute;inset:14px 0 0;display:block;overflow:hidden;border-radius:16px;background:#e4f1f6}
+#faq.fq-block .fq-call-in{position:absolute;inset:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 20px 0 28px;overflow:hidden;border:1px solid #dce8ee;border-radius:16px;background:linear-gradient(100deg,#fff 0%,#f1f9fd 60%,#eef7e2 100%)}
 }
-/* Tall enough for the whole logo; a shorter strip shows the plants and the wave instead of a cut logo */
-@container (min-height:170px){
-#faq.fq-block .fq-art-photo{object-position:50% 20%}
+@container (min-height:80px){#faq.fq-block .fq-call-hours{display:block}}
+@container (min-height:190px){
+#faq.fq-block .fq-call-in{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 32px}
+#faq.fq-block .fq-call-title{font-size:clamp(22px,1.36vw,26px);font-weight:600;line-height:1.25}
+#faq.fq-block .fq-call-hours{margin-top:8px;font-size:16px}
+#faq.fq-block .fq-call-link{flex-direction:row-reverse;gap:16px}
+#faq.fq-block .fq-call-num{font-size:clamp(19px,1.15vw,22px)}
+#faq.fq-block .fq-call-art{position:absolute;top:50%;right:20px;display:block;width:min(100cqw - 356px,270px);height:min(80cqh,250px);object-fit:contain;transform:translateY(-50%)}
 }
 }
 
 /* Long place names in a page heading stay inside the screen on phones */
 @media(max-width:480px){html body main section.sp-hero.sp-hero-long:has(.sp-hero-title) .sp-hero-title.sp-hero-title{font-size:min(6.6vw,28px)!important}}
+
+/* Footer top row on desktop: logo, headline and company text across the full width, with no empty space between */
+@media(min-width:961px){
+footer.ft-block .ft-top{align-items:center;gap:clamp(32px,2.92vw,56px)}
+footer.ft-block .ft-intro{display:grid;flex:1;grid-template-columns:auto minmax(0,560px);align-items:center;justify-content:space-between;column-gap:clamp(32px,2.92vw,56px);max-width:none}
+footer.ft-block .ft-tagline{margin:0;white-space:nowrap}
+footer.ft-block .ft-company{margin:0;padding-left:clamp(24px,2.08vw,40px);border-left:1px solid rgba(255,255,255,.25)}
+}
+
+/* Inner pages on desktop: the same 120px section spacing as Home. When two sections in a row share a background,
+   the first gives up its bottom space, so there is one 120px space between them and not two */
+@media(min-width:1200px){
+html body main:not([data-page="index"])>section:is(.sp-what,.sp-approach,.sp-cta,#faq):not(.ss-utility),html body main:not([data-page="index"])~section.closing{--section-start-gap:var(--home-gap)!important;--section-end-gap:var(--home-gap)!important}
+html body main:not([data-page="index"])>section#audit:not(.au-block).audit{padding-block:var(--home-gap)!important}
+html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)):not(#ds-a):has(+ :is(.ss-grey,.sp-cta:not(.ss-white))),html body main:not([data-page="index"])>section:is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white):not(#ds-a):has(+ :is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white)){--section-end-gap:0px!important}
+/* the FAQ has its own tinted background, so that 120px is shared equally on both sides of its edge */
+html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)):not(#ds-a):has(+ #faq){--section-end-gap:calc(var(--home-gap) / 2)!important}
+html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)) + section#faq.fq-block{--section-start-gap:calc(var(--home-gap) / 2)!important}
+}

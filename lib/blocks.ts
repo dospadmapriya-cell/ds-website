@@ -1,6 +1,6 @@
 // Shared page blocks for data/pages.ts. Each one returns the same markup the current
 // pages use, so new pages pick up the existing design. Text is plain text, not HTML.
-import { WHATSAPP_HREF } from './company';
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from './company';
 
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -102,18 +102,21 @@ export function projectsLikeThis(projects: Project[], heading: Heading = { id: '
   return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid ss-work-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
-/** Decorative office photo. It fills whatever height the shorter FAQ column has left (desktop only). */
-const faqArt = '<div class="fq-art" aria-hidden="true"><div class="fq-art-in"><img class="fq-art-photo" src="/images/hero-banner-office.webp" alt="" width="1315" height="1197" loading="lazy" decoding="async"></div></div>';
+/** "Prefer to talk?" card. Each FAQ column has one, and only the shorter column has room to show it (desktop only). */
+const faqCall = `<div class="fq-call"><div class="fq-call-in"><div class="fq-call-copy"><p class="fq-call-title">Prefer to talk?</p><p class="fq-call-hours">Monday to Friday, 9:30 AM to 6:30 PM</p></div><a class="fq-call-link" href="${PHONE_HREF}"><span class="fq-call-num">${PHONE_DISPLAY}</span><span class="fq-call-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span></a><img class="fq-call-art" src="/images/service-icon-engagement.webp" alt="" loading="lazy" decoding="async"></div></div>`;
+
+/** Page body without the repeated call card, for site search and llms-full.txt. */
+export const withoutCallCard = (body: string) => body.replaceAll(faqCall, '');
 
 /** Page FAQ. The page template turns it into FAQPage structured data, and llms-full.txt includes it.
  * Rules: buyer's words, first sentence answers on its own, 40 to 60 words, company or product
  * name in every answer, and no question on more than one page. */
 export function faqBlock(items: Array<{ question: string; answer: string }>) {
   const entries = items.map(({ question, answer }, index) =>
-    `<details class="fq-item" name="docking-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`);
+    `<details class="fq-item" name="docking-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}<span class="ds-faq-x" aria-hidden="true"></span></summary><p>${escape(answer)}</p></details>`);
   const half = Math.ceil(entries.length / 2);
   const columns = [entries.slice(0, half), entries.slice(half)].filter((column) => column.length)
-    .map((column) => `<div class="fq-col">${column.join('')}${faqArt}</div>`).join('');
+    .map((column) => `<div class="fq-col">${column.join('')}${faqCall}</div>`).join('');
   return `<section class="fq-block" id="faq" aria-labelledby="faq-title"><div class="fq-inner"><div class="fq-top"><div class="fq-head"><p class="fq-eyebrow">FAQ</p><h2 id="faq-title" class="fq-title">Questions we <span class="fq-accent">hear often.</span></h2></div><div class="fq-card"><p class="fq-card-title">Still have a question?</p><a class="fq-card-link" href="mailto:info@dockingstation.co.in"><span>info@dockingstation.co.in</span><span class="fq-card-arrow" aria-hidden="true">↗</span></a></div></div><div class="fq-list">${columns}</div></div></section>`;
 }
 
