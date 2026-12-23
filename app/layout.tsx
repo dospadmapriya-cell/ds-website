@@ -44,6 +44,15 @@ export const metadata: Metadata = {
     description,
     images: [socialPreview.url],
   },
+  // Site ownership checks carried over from the current live site (Google Search Console,
+  // Bing Webmaster Tools, Meta Business). Removing any of these drops that verification.
+  verification: {
+    google: '4T87brr6NRbNjPkRfx_wbWwMtDJlYIdcFNeB-DuNqUw',
+    other: {
+      'msvalidate.01': '1F6CB255487605B28A6FC167F5AFF451',
+      'facebook-domain-verification': 'ijcxh2cipt5n1n3bqhz9w1iguyp8a7',
+    },
+  },
   ...(SITE_NOINDEX && {
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   }),
