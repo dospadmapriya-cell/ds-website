@@ -14,8 +14,8 @@ const DEMO_STEPS = [
 export const PRODUCT_PAGES: Record<string, PageData> = {
   'products/nexus': {
     title: 'Nexus',
-    metaTitle: 'Nexus Clinic and Hospital Management System | Docking Station',
-    description: 'Nexus clinic and hospital management system: front desk, doctors, pharmacy, laboratory and home care in one place, with daily figures for the owners.',
+    metaTitle: 'Nexus Clinic and Hospital Management by Docking Station',
+    description: 'Nexus clinic and hospital management by Docking Station: front desk, doctors, pharmacy, laboratory and home care in one place, with daily owner figures.',
     group: 'products',
     body: [
       heroBlock({
@@ -24,10 +24,10 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       }),
       productIntro({
         id: 'intro',
-        eyebrow: 'Nexus clinic and hospital management system',
+        eyebrow: 'Nexus clinic and hospital management by Docking Station',
         title: 'One system for the whole clinic or hospital,',
         accent: 'from the front desk to the doctor’s room.',
-        lead: 'Nexus brings registration, consultations, the pharmacy, the laboratory and home care into one place. Staff see only what their role needs, and the owners see the day’s figures as they happen.',
+        lead: 'Nexus by Docking Station brings registration, consultations, the pharmacy, the laboratory and home care into one place. Staff see only what their role needs, and the owners see the day’s figures as they happen.',
         actions: ctaButtons(demo('nexus')),
         name: 'Nexus',
         icon: 7,
@@ -169,7 +169,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
           { title: 'Reorder suggestions', text: 'Items running low flagged before you run out.', icon: 3 },
           { title: 'Customer view', text: 'Who buys what, who hasn’t come back, and whom to call.', icon: 17 },
           { title: 'Staff sign-in', text: 'A simple sign-in for every person at the counter.', icon: 21 },
-          { title: 'Works with our billing software', text: 'Bills reduce stock automatically.', icon: 20 },
+          { title: 'Works with counter billing', text: 'Bills reduce stock automatically.', icon: 20 },
         ],
       }),
       featureGrid({
@@ -193,7 +193,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         { question: 'What is the Docking Station store management system?', answer: 'The store management system from Docking Station Technologies keeps track of stock, purchases, suppliers and customers for shops and stores. It updates stock with every sale and purchase, flags items running low, and shows owners what sells and what sits on the shelf.' },
         { question: 'Which kinds of stores is the store management system for?', answer: 'It was built first for hardware and building-material stores, which handle thousands of items and bulk orders. Docking Station Technologies now sets it up for optical shops, print shops, general retail and any store that needs stock and supplier records.' },
         { question: 'Does the store management system suggest what to reorder?', answer: 'Yes. The Docking Station Technologies store system watches how fast each item sells and flags it before it runs out, so you reorder on time instead of finding an empty shelf. It also shows items that haven’t moved, so you stop buying them.' },
-        { question: 'Does the store system work with billing at the counter?', answer: 'Yes. It works with the Docking Station Technologies billing software, so every bill reduces stock automatically and every purchase adds to it. Your stock, sales and reorder list always match what really happened at the counter.' },
+        { question: 'Does the store system work with billing at the counter?', answer: 'Yes. The Docking Station Technologies store management system works with billing at the counter, so every bill reduces stock automatically and every purchase adds to it. Your stock, sales and reorder list always match what really happened at the counter.' },
       ]),
     ].join(''),
   },
@@ -341,7 +341,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
 
 /** Cards on the Products hub. A card shows once its page is no longer a draft. */
 const HEALTHCARE = [
-  { path: 'products/nexus', title: 'Nexus', kind: 'Clinic and hospital management system', text: 'Front desk, doctors, pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
+  { path: 'products/nexus', title: 'Nexus', kind: 'Clinic and hospital management by Docking Station', text: 'Front desk, doctors, pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
   { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8 },
   { path: 'products/laboratory-management', title: 'Laboratory management system', text: 'Walk-ins with tokens, home collection, results and branded reports.', icon: 9 },
 ];
@@ -356,7 +356,7 @@ const live = <Card extends { path: string }>(cards: Card[]) => cards.filter(({ p
 
 export const PRODUCTS_HUB: PageData = {
   title: 'Products',
-  metaTitle: 'Clinic, Pharmacy, Lab and Billing Software | Docking Station',
+  metaTitle: 'Clinic, Pharmacy and Store Software | Docking Station',
   description: 'Software for clinics, hospitals, pharmacies and stores, built and supported by Docking Station in Technopark, Kerala. See the products and book a demo.',
   group: 'products',
   body: [
@@ -368,9 +368,9 @@ export const PRODUCTS_HUB: PageData = {
     productCards({ id: 'healthcare', title: 'For', accent: 'healthcare.' }, live(HEALTHCARE)),
     productCards({ id: 'every-business', title: 'For', accent: 'every business.', grey: true }, live(EVERY_BUSINESS)),
     faqBlock([
-      { question: 'Which Docking Station product fits my business?', answer: 'Clinics and hospitals use Nexus, pharmacies use PharmaSense, and labs use our laboratory management system. Shops and stores use the store management system and billing software, print shops use the print shop system, and any business can add WhatsApp shop management or WhatsApp automation. Docking Station Technologies helps you choose on a short call.' },
+      { question: 'Which Docking Station product fits my business?', answer: 'Clinics and hospitals use Nexus by Docking Station, pharmacies use PharmaSense, and shops use our store management system for stock, purchases and suppliers. If your work needs something different, Docking Station Technologies builds custom software around it. Tell us how your day runs and we’ll help you choose on a short call.' },
       { question: 'Can we see a Docking Station product before we decide?', answer: 'Yes. Docking Station Technologies gives a guided demo of every product, using your own workflow as the example. Bring your current setup and your questions, and we’ll show how the product would handle a normal day at your counter before you commit to anything.' },
-      { question: 'Do Docking Station products work together?', answer: 'Yes. Docking Station Technologies products are built to connect: Nexus includes its own pharmacy and lab modules, the billing software works with the store management system, and WhatsApp automation works with all of them and with your website, so details are entered once.' },
+      { question: 'Do Docking Station products work together?', answer: 'Yes. Docking Station Technologies products are built to connect. Nexus includes its own pharmacy and laboratory modules, so a clinic works in one system, and our products can connect to your website, so details are entered once. Tell us what you already use and we’ll confirm what can be connected.' },
       { question: 'How are Docking Station products priced?', answer: 'Pricing depends on the product, the number of outlets and users, and the modules you need. Docking Station Technologies shares a clear written price after the demo, once we know your setup, so you pay for what your business actually uses.' },
     ]),
   ].join(''),

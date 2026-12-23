@@ -4092,3 +4092,24 @@ html body a.contact-value[href^="tel:"]{min-height:24px!important;align-items:ce
 
 /* Enquiry sent: green outline around the thank-you message, on every form */
 html body main .enquiry-form .form-status[data-state=success]{margin:16px 0!important;padding:12px 16px;border:1px solid #8cc63e;border-radius:10px}
+
+/* FAQ photo: takes the height the shorter column has left, and stays hidden when there is no real gap */
+#faq.fq-block .fq-art{display:none}
+@media(min-width:901px){
+#faq.fq-block .fq-list{align-items:stretch}
+#faq.fq-block .fq-col{display:flex;flex-direction:column}
+#faq.fq-block .fq-item{flex:none}
+#faq.fq-block .fq-art{position:relative;display:block;flex:1 1 0;min-height:0;margin-top:-14px;container-type:size}
+#faq.fq-block .fq-art-in{display:none}
+#faq.fq-block .fq-art-photo{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 47%}
+@container (min-height:58px){
+#faq.fq-block .fq-art-in{position:absolute;inset:14px 0 0;display:block;overflow:hidden;border-radius:16px;background:#e4f1f6}
+}
+/* Tall enough for the whole logo; a shorter strip shows the plants and the wave instead of a cut logo */
+@container (min-height:170px){
+#faq.fq-block .fq-art-photo{object-position:50% 20%}
+}
+}
+
+/* Long place names in a page heading stay inside the screen on phones */
+@media(max-width:480px){html body main section.sp-hero.sp-hero-long:has(.sp-hero-title) .sp-hero-title.sp-hero-title{font-size:min(6.6vw,28px)!important}}

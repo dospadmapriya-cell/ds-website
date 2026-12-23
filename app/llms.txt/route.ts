@@ -32,7 +32,7 @@ export function GET() {
   });
 
   const services = NAV_SECTIONS.find(({ id }) => id === 'services')?.links.map(({ label }) => label) ?? [];
-  const products = NAV_SECTIONS.find(({ id }) => id === 'products')?.links.map(({ label }) => label.replace(' · ', ' (').replace(/( \(.*)$/, '$1)')) ?? [];
+  const products = NAV_SECTIONS.find(({ id }) => id === 'products')?.links.map(({ label }) => label.replace(' · ', ' (').replace(/( \(.*)$/, '$1)').replace(/^Nexus /, 'Nexus by Docking Station ')) ?? [];
 
   const body = `# Docking Station Technologies
 

@@ -58,14 +58,14 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
   },
   'industries/retail': {
     title: 'Retail and trade',
-    metaTitle: 'Websites and Billing Software for Shops | Docking Station',
-    description: 'Online catalogues, Google visibility, billing and store software for hardware, optical, print and signage shops, built by Docking Station in Kerala.',
+    metaTitle: 'Websites and Store Software for Shops | Docking Station',
+    description: 'Online catalogues, Google visibility and store management software for hardware, optical, print and signage shops, built by Docking Station in Kerala.',
     group: 'industries',
     body: [
       heroBlock({
         image: { src: '/images/ds-industry-other-industries-hero.webp', alt: 'Row of glass-fronted shops lit up in the evening' },
         title: 'Get more customers through the door, and know what to stock when they arrive.',
-        lead: 'Shoppers check online before they visit. We put your range online, make it easy to ask for a quote, and give your counter billing and store software that tells you what to reorder.',
+        lead: 'Shoppers check online before they visit. We put your range online, make it easy to ask for a quote, and give you store software that tells you what to reorder.',
       }),
       featureGrid({
         id: 'who-we-work-with',
@@ -75,13 +75,13 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         items: [
           { title: 'Hardware and building materials', text: 'Online catalogues, quote lists and the store management system at the counter.', icon: 15, link: linkTo('products/store-management') },
           { title: 'Optical shops', text: 'Brand, website and Google visibility from opening day.', icon: 9, link: linkTo('services/search-ai-visibility') },
-          { title: 'Print and signage', text: 'Online storefronts and the print shop management system.', icon: 10, link: linkTo('products/print-shop-management') },
-          { title: 'Other shops', text: 'Billing software, WhatsApp shop management and stock for any counter.', icon: 2, link: linkTo('products/billing-software') },
+          { title: 'Print and signage', text: 'Online storefronts, with stock and supplier records in one system.', icon: 10, link: linkTo('products/store-management') },
+          { title: 'Other shops', text: 'Stock, purchases, suppliers and reorders for any counter.', icon: 2, link: linkTo('products/store-management') },
         ],
       }),
       faqBlock([
         { question: 'Can Docking Station put our product range online?', answer: 'Yes. Docking Station Technologies builds online catalogues for shops with hundreds or thousands of items, organised by category and brand, in English and Malayalam if needed. Customers can browse, build a quote list and send it on WhatsApp before they visit.' },
-        { question: 'Does Docking Station have software for hardware stores?', answer: 'Yes. Our store management system and billing software were first built for hardware and building-material stores. They handle large ranges, bulk orders and quotations, and show the owner what sells, what to reorder and which customers to follow up.' },
+        { question: 'Does Docking Station have software for hardware stores?', answer: 'Yes. Our store management system was first built for hardware and building-material stores. It handles large ranges, bulk orders and quotations, and show the owner what sells, what to reorder and which customers to follow up.' },
         { question: 'Can Docking Station help a new shop before it opens?', answer: 'Yes. For new shops Docking Station Technologies designs the logo and brand kit, sets up the Google Business Profile, builds the website and plans the first posts, so customers can find the shop from the day the shutters open.' },
       ]),
     ].join(''),
@@ -194,7 +194,7 @@ export const INDUSTRIES_HUB: PageData = {
     }),
     faqBlock([
       { question: 'Which industries does Docking Station work with?', answer: 'Docking Station Technologies works mainly with healthcare (hospitals, clinics, labs and pharmacies), retail and trade, hospitality, food and travel, and professional services such as construction, architecture and finance. We also take on other sectors when the problem is one we know how to solve.' },
-      { question: 'Does Docking Station only work with healthcare businesses?', answer: 'No. Healthcare is our deepest area because we build and run our own clinic, pharmacy and lab software, but Docking Station Technologies also works with hardware and optical shops, print studios, cafés, stays, tour operators, architects, builders and service companies in India and abroad.' },
+      { question: 'Does Docking Station only work with healthcare businesses?', answer: 'No. Healthcare is our deepest area because we build and run our own clinic and pharmacy software, but Docking Station Technologies also works with hardware and optical shops, print studios, cafés, stays, tour operators, architects, builders and service companies in India and abroad.' },
       { question: 'Can Docking Station help a business in a sector not listed here?', answer: 'Usually, yes. The problems are often the same: customers can’t find you, enquiries get lost, or the team does too much by hand. Docking Station Technologies starts with a free Digital Audit or a short call, then tells you honestly whether we are the right fit.' },
     ]),
   ].join(''),

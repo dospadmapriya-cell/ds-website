@@ -71,7 +71,7 @@ export const WORK_PAGES: Record<string, PageData> = {
   'work/doctorverse': {
     title: 'DoctorVerse Health',
     metaTitle: 'DoctorVerse Health Case Study | Docking Station',
-    description: 'One partner for DoctorVerse Health’s website, search and social media, and Nexus, the system that runs the clinic, pharmacy, laboratory and home care.',
+    description: 'One partner for DoctorVerse Health’s website, search and social media, and Nexus by Docking Station, the system that runs the clinic, pharmacy, laboratory and home care.',
     group: 'work',
     body: [
       heroBlock({

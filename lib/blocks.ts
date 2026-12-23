@@ -36,7 +36,9 @@ export function heroBlock({ image, title, lead, button, actions = '' }: {
   button?: { label: string; href: string };
   actions?: string;
 }) {
-  return `<section class="sp-hero" aria-labelledby="sp-hero-title"><img class="full-hero-image sp-hero-img" src="${image.src}" alt="${escape(image.alt)}" width="1920" height="640" fetchpriority="high" decoding="async"><div class="sp-hero-shade" aria-hidden="true"></div><div class="sp-wrap sp-hero-inner"><h1 id="sp-hero-title" class="sp-hero-title" tabindex="-1">${escape(title)}</h1>${lead ? `<p class="sp-hero-lead">${escape(lead)}</p>` : ''}${button ? `<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>` : ''}${actions}</div></section>`;
+  // Place names such as Thiruvananthapuram need a smaller heading to fit a phone.
+  const long = title.split(/\s+/).some((word) => word.length > 15) ? ' sp-hero-long' : '';
+  return `<section class="sp-hero${long}" aria-labelledby="sp-hero-title"><img class="full-hero-image sp-hero-img" src="${image.src}" alt="${escape(image.alt)}" width="1920" height="640" fetchpriority="high" decoding="async"><div class="sp-hero-shade" aria-hidden="true"></div><div class="sp-wrap sp-hero-inner"><h1 id="sp-hero-title" class="sp-hero-title" tabindex="-1">${escape(title)}</h1>${lead ? `<p class="sp-hero-lead">${escape(lead)}</p>` : ''}${button ? `<a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>` : ''}${actions}</div></section>`;
 }
 
 /** Numbered picture cards on the Services hub. */
@@ -100,6 +102,9 @@ export function projectsLikeThis(projects: Project[], heading: Heading = { id: '
   return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid ss-work-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
+/** Decorative office photo. It fills whatever height the shorter FAQ column has left (desktop only). */
+const faqArt = '<div class="fq-art" aria-hidden="true"><div class="fq-art-in"><img class="fq-art-photo" src="/images/hero-banner-office.webp" alt="" width="1315" height="1197" loading="lazy" decoding="async"></div></div>';
+
 /** Page FAQ. The page template turns it into FAQPage structured data, and llms-full.txt includes it.
  * Rules: buyer's words, first sentence answers on its own, 40 to 60 words, company or product
  * name in every answer, and no question on more than one page. */
@@ -108,7 +113,7 @@ export function faqBlock(items: Array<{ question: string; answer: string }>) {
     `<details class="fq-item" name="docking-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`);
   const half = Math.ceil(entries.length / 2);
   const columns = [entries.slice(0, half), entries.slice(half)].filter((column) => column.length)
-    .map((column) => `<div class="fq-col">${column.join('')}</div>`).join('');
+    .map((column) => `<div class="fq-col">${column.join('')}${faqArt}</div>`).join('');
   return `<section class="fq-block" id="faq" aria-labelledby="faq-title"><div class="fq-inner"><div class="fq-top"><div class="fq-head"><p class="fq-eyebrow">FAQ</p><h2 id="faq-title" class="fq-title">Questions we <span class="fq-accent">hear often.</span></h2></div><div class="fq-card"><p class="fq-card-title">Still have a question?</p><a class="fq-card-link" href="mailto:info@dockingstation.co.in"><span>info@dockingstation.co.in</span><span class="fq-card-arrow" aria-hidden="true">↗</span></a></div></div><div class="fq-list">${columns}</div></div></section>`;
 }
 

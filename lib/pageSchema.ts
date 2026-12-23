@@ -95,6 +95,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
       '@type': 'SoftwareApplication',
       '@id': `${url}#software`,
       name: page.title.split(' | ')[0],
+      alternateName: `${page.title.split(' | ')[0]} by Docking Station`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       description,
