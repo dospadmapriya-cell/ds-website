@@ -238,7 +238,7 @@ export const WORK_HUB: PageData = {
       .map(([path, client]) => ({ path, ...client }))),
     faqBlock([
       { question: 'Who are Docking Station Technologies’ clients?', answer: 'Docking Station Technologies works with clinics, hospitals, pharmacies, hardware and optical shops, print studios, cafés, stays, tour operators, architects, builders and service companies. Most are in Kerala, with clients in the UAE, the USA, Ireland and across Europe. Our work page lists the clients who have agreed to be named.' },
-      { question: 'Does Docking Station work with clients outside Kerala and India?', answer: 'Yes. Alongside clients across Kerala, Docking Station Technologies works with businesses in the UAE, the USA, Ireland and across Europe, including software for a fire and safety company in Dubai and a tour company website. Projects run over video calls and shared progress updates.' },
+      { question: 'Does Docking Station work with clients outside Kerala and India?', answer: 'Yes. Alongside clients across Kerala, Docking Station Technologies works with businesses in the UAE, the USA, Ireland and across Europe, including a tour company website. Projects run over video calls and shared progress updates.' },
       { question: 'What kind of projects has Docking Station delivered?', answer: 'Websites, online stores and booking systems, clinic and pharmacy software, billing and stock systems, WhatsApp automation, videos and social media, brand kits, AI search visibility work and feasibility reports. Each case study on this page shows what the client needed and what we built.' },
     ]),
   ].join(''),

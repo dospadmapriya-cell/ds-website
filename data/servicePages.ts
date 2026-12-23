@@ -267,7 +267,6 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Grow it with you', text: 'New features as the business changes.' },
       ]),
       projectsLikeThis([
-        { title: 'Fire and safety company, Dubai', text: 'AMC visits every three months with reminders, quotations from site findings, and invoices built from a master price list.', icon: 16 },
         { title: 'Multi-specialty clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, href: '/work/doctorverse' },
         { title: 'Print and signage studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, href: '/work/drona' },
       ]),

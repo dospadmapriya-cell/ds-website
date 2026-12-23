@@ -162,7 +162,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
       }),
       faqBlock([
         { question: 'Can Docking Station build a portfolio website for our projects?', answer: 'Yes. Docking Station Technologies builds project portfolio sites for builders, interior designers and architects, with galleries, project details and enquiry forms, and structures them so Google and AI assistants describe your firm and specialities correctly.' },
-        { question: 'Does Docking Station build service software for companies in the UAE?', answer: 'Yes. Docking Station Technologies builds service software for companies in the UAE, including AMC scheduling, quotations and automatic invoicing for a fire and safety company in Dubai. We work over video calls and shared updates, with the same team throughout.' },
+        { question: 'Does Docking Station build service software for companies in the UAE?', answer: 'Yes. Docking Station Technologies builds service software for companies in the UAE, such as AMC scheduling, quotations and automatic invoicing. We work over video calls and shared updates, with the same team throughout.' },
         { question: 'Can Docking Station build gold rate boards and loan calculators?', answer: 'Yes. Docking Station Technologies builds finance websites with a daily gold rate, a gold loan calculator, a branch finder and clear explanations of the process, so customers can plan before visiting a branch. We have built exactly this for a gold loan company in Kerala, with the rate updated by the team each day.' },
       ]),
     ].join(''),
@@ -193,7 +193,7 @@ export const INDUSTRIES_HUB: PageData = {
       ],
     }),
     faqBlock([
-      { question: 'Which industries does Docking Station work with?', answer: 'Docking Station Technologies works mainly with healthcare (hospitals, clinics, labs and pharmacies), retail and trade, hospitality, food and travel, and professional services such as construction, architecture, finance and fire and safety. We also take on other sectors when the problem is one we know how to solve.' },
+      { question: 'Which industries does Docking Station work with?', answer: 'Docking Station Technologies works mainly with healthcare (hospitals, clinics, labs and pharmacies), retail and trade, hospitality, food and travel, and professional services such as construction, architecture and finance. We also take on other sectors when the problem is one we know how to solve.' },
       { question: 'Does Docking Station only work with healthcare businesses?', answer: 'No. Healthcare is our deepest area because we build and run our own clinic, pharmacy and lab software, but Docking Station Technologies also works with hardware and optical shops, print studios, cafés, stays, tour operators, architects, builders and service companies in India and abroad.' },
       { question: 'Can Docking Station help a business in a sector not listed here?', answer: 'Usually, yes. The problems are often the same: customers can’t find you, enquiries get lost, or the team does too much by hand. Docking Station Technologies starts with a free Digital Audit or a short call, then tells you honestly whether we are the right fit.' },
     ]),
