@@ -14,10 +14,10 @@ export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? '';
 export const FORMS_SEND_DIRECTLY = Boolean(FORM_ENDPOINT || WEB3FORMS_KEY);
 
-const MAILTO_NOTE = 'Opens a draft in your email app. Review and send it to complete your request. ';
 const FORM_LINE =
-  `We’ll reply on the phone number or email you give us. Prefer to talk? Call <a href="${PHONE_HREF}">${PHONE_DISPLAY}</a>` +
-  (WHATSAPP_HREF ? ` or <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.` : '.');
+  `We’ll reply on the phone number or email you give us. <span class="note-call">Prefer to talk? Call <a href="${PHONE_HREF}">${PHONE_DISPLAY}</a>` +
+  (WHATSAPP_HREF ? ` or <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.` : '.') +
+  '</span>';
 
 // Hidden spam trap. People never see or tick it; bots that fill every field do.
 const HONEYPOT =
@@ -30,7 +30,7 @@ export function prepareFormMarkup(html: string): string {
   const page = FORMS_SEND_DIRECTLY ? html.replace('Prepare and send the email request with', 'Send the form with') : html;
   return page.replace(/<form class="form-card enquiry-form"[^>]*>[\s\S]*?<\/form>/g, (form) => {
     let updated = form.replace(/<button class="btn btn-primary[^"]*" type="submit">/, (button) => HONEYPOT + button)
-      .replace(/<p class="note">[\s\S]*?<\/p>/, () => `<p class="note">${FORMS_SEND_DIRECTLY ? '' : MAILTO_NOTE}${FORM_LINE}</p>`);
+      .replace(/<p class="note">[\s\S]*?<\/p>/, () => `<p class="note">${FORM_LINE}</p>`);
     if (FORMS_SEND_DIRECTLY) {
       updated = updated
         .replace('<span class="inner">Prepare audit request</span>', '<span class="inner">Send audit request</span>')

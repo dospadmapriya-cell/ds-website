@@ -23,6 +23,7 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const router = useRouter();
+  const onCareers = usePathname().split('/').includes('careers');
   const [submitting, startSearch] = React.useTransition();
   const { results, loading, failed } = useSiteSearch(searchOpen ? query : '');
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -217,8 +218,14 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
           <Link className="nav-link" href="/about" data-nav="about" aria-current={group === 'about' ? 'page' : undefined}>
             About
           </Link>
+          <Link className="nav-link nav-link-drawer" href="/careers" aria-current={onCareers ? 'page' : undefined}>
+            Careers
+          </Link>
+          <Link className="nav-link" href="/contact" data-nav="contact" aria-current={group === 'contact' ? 'page' : undefined}>
+            Contact
+          </Link>
           <div className="nav-mobile-cta">
-            <Link className="btn btn-primary ds-gloss unified-button ds-lux" href="/audit">
+            <Link className="btn btn-primary ds-gloss unified-button ds-lux" href="/audit#audit-form" scroll={false}>
               <span className="inner ds-lux-in">Free Digital Audit</span>
             </Link>
           </div>
@@ -243,7 +250,7 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
               <path d="m16 16 4.5 4.5" />
             </svg>
           </button>
-          <Link className="btn btn-primary header-cta ds-gloss unified-button" href="/audit" onClick={closeNavigation}>
+          <Link className="btn btn-primary header-cta ds-gloss unified-button" href="/audit#audit-form" scroll={false} onClick={closeNavigation}>
             <span className="inner">Free Digital Audit</span>
           </Link>
         </div>

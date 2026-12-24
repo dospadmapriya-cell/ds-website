@@ -1,20 +1,64 @@
 'use client';
 
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
 import { BASE_PATH } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
+import { PHONE_HREF } from '@/lib/company';
 import { FORM_ENDPOINT, FORMS_SEND_DIRECTLY, WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from '@/lib/forms';
 
 interface PageEnhancerProps {
   page: string;
 }
 
+/** An email address, or a phone number of 7 to 15 digits. api/send-mail.mjs checks the same. */
+function isReachable(value: string) {
+  const digits = value.replace(/\D/g, '');
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    || (/^[+()\d\s.-]+$/.test(value) && digits.length >= 7 && digits.length <= 15);
+}
+
+// The section a clicked link asked for, kept while its page opens
+let sectionToOpen = '';
+
+/** Glides the page to a section over about a second; any scroll, touch or key press from the visitor stops it. */
+function glideTo(section: HTMLElement) {
+  // Layout position, so the fade-in movement of a section that is still appearing does not shift the target
+  const target = () => {
+    let top = 0;
+    for (let node: HTMLElement | null = section; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+    const space = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+      + (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+    return Math.max(0, Math.min(top - space, document.documentElement.scrollHeight - window.innerHeight));
+  };
+  const moveTo = (top: number) => window.scrollTo({ top, behavior: 'instant' });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return moveTo(target());
+
+  const from = window.scrollY;
+  const duration = 1000;
+  const stop = new AbortController();
+  const options = { signal: stop.signal, passive: true };
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(name, () => stop.abort(), options);
+  let start = 0;
+  const step = (now: number) => {
+    if (stop.signal.aborted || !section.isConnected) return stop.abort();
+    start ||= now;
+    const time = Math.min(1, (now - start) / duration);
+    const eased = time < .5 ? 4 * time ** 3 : 1 - (2 - 2 * time) ** 3 / 2;
+    moveTo(from + (target() - from) * eased);
+    if (time < 1) requestAnimationFrame(step);
+    else stop.abort();
+  };
+  requestAnimationFrame(step);
+}
+
 export default function PageEnhancer({ page }: PageEnhancerProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [showBackTop, setShowBackTop] = useState(false);
+  const [formInView, setFormInView] = useState(false);
   const emailDialogRef = useRef<HTMLDialogElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const lightboxOpener = useRef<HTMLElement>(null);
@@ -49,6 +93,52 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
+
+  // Links to a section, such as Free Digital Audit, glide to it. On the same page the glide starts
+  // from where the visitor is; on another page it starts from the top once that page is open.
+  // These links use scroll={false}, so the router does not jump there first.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        || link.target || link.origin !== window.location.origin) return;
+      const id = link.hash.startsWith('#/') ? '' : link.hash.slice(1);
+      const samePage = link.pathname === window.location.pathname;
+      sectionToOpen = samePage ? '' : id;
+      const section = samePage && id && document.getElementById(id);
+      if (section) glideTo(section);
+    };
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  }, []);
+
+  useLayoutEffect(() => {
+    const section = sectionToOpen && document.getElementById(sectionToOpen);
+    if (!section) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const timer = setTimeout(() => {
+      sectionToOpen = '';
+      glideTo(section);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [page]);
+
+  // The phone action bar steps aside while a form is on screen, so it never covers the form or its button
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const watch = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      });
+      setFormInView(visible.size > 0);
+    }, { rootMargin: '-100px 0px -80px' });
+    document.querySelectorAll('#main-content .enquiry-form').forEach(form => watch.observe(form));
+    return () => {
+      watch.disconnect();
+      setFormInView(false);
+    };
+  }, [page]);
 
   // Back to top scroll listener
   useEffect(() => {
@@ -89,8 +179,9 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         const nextHref = href.startsWith(BASE_PATH)
           ? href.slice(BASE_PATH.length) || '/'
           : href;
-        router.push(nextHref);
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        const toSection = nextHref.includes('#');
+        router.push(nextHref, { scroll: !toSection });
+        if (!toSection) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       }
     };
     main.addEventListener('click', handleLinkClick);
@@ -116,68 +207,32 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
     main.querySelectorAll('.tabs').forEach(group => {
       const tabs = [...group.querySelectorAll<HTMLElement>('[role="tab"]')];
       if (!tabs.length) return;
-      const panelGroup = group.parentElement?.querySelector<HTMLElement>('.industry-panels');
       const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
       const industryLinks = main.querySelectorAll<HTMLElement>('[data-industry-panel]');
-      const mobile = matchMedia('(max-width: 760px)');
+      const phone = matchMedia('(max-width: 760px)');
       let selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
 
-      function selectTab(tab: HTMLElement, inline = !!panelGroup && mobile.matches) {
+      function selectTab(tab: HTMLElement) {
+        const changed = tab !== selected;
         selected = tab;
         tabs.forEach((item, index) => {
           const active = item === selected;
-          item.tabIndex = inline || active ? 0 : -1;
-          if (inline) item.setAttribute('aria-expanded', String(active));
-          else item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+          item.setAttribute('aria-selected', String(active));
           const panel = panels[index];
           if (panel) panel.hidden = !active;
           industryLinks.forEach(link => {
             if (link.dataset.industryPanel === panel?.id) link.hidden = !active;
           });
         });
-      }
-
-      function syncLayout(inline: boolean) {
-        if (!panelGroup) return;
-        if (inline) {
-          group.setAttribute('role', 'group');
-          group.removeAttribute('aria-orientation');
-        } else {
-          group.setAttribute('role', 'tablist');
-          group.setAttribute('aria-orientation', 'vertical');
+        // On phones the tabs stay in view while reading, so a new tab's content opens from its start
+        const browser = group.closest<HTMLElement>('.in-browser');
+        if (changed && browser && phone.matches && browser.getBoundingClientRect().top < parseFloat(getComputedStyle(group).top)) {
+          browser.scrollIntoView({ behavior: 'instant' });
         }
-        tabs.forEach((tab, index) => {
-          const panel = panels[index];
-          if (inline) {
-            tab.removeAttribute('role');
-            tab.removeAttribute('aria-selected');
-            if (panel) {
-              panel.setAttribute('role', 'region');
-              tab.after(panel);
-            }
-          } else {
-            tab.setAttribute('role', 'tab');
-            tab.removeAttribute('aria-expanded');
-            if (panel) {
-              panel.setAttribute('role', 'tabpanel');
-              panelGroup.append(panel);
-            }
-          }
-        });
-        panelGroup.hidden = inline;
       }
 
-      function updateLayout() {
-        syncLayout(mobile.matches);
-        selectTab(selected);
-      }
-
-      updateLayout();
-      mobile.addEventListener('change', updateLayout, { signal });
-      signal.addEventListener('abort', () => {
-        syncLayout(false);
-        selectTab(selected, false);
-      }, { once: true });
+      selectTab(selected);
       tabs.forEach((tab, index) => {
         let hoverTimer: ReturnType<typeof setTimeout>;
         tab.addEventListener('click', () => selectTab(tab), { signal });
@@ -301,8 +356,27 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         settleTimer = setTimeout(settle, 150);
       }
 
-      slider.querySelector('.ts-prev')?.addEventListener('click', () => go(-1), { signal });
-      slider.querySelector('.ts-next')?.addEventListener('click', () => go(1), { signal });
+      // On phones and touch screens a tap opens a card to show its text; its arrow button is the link.
+      // The row waits while a card is open.
+      const tapToOpen = matchMedia('(max-width: 640px), (hover: none)');
+      function openCard(opened?: HTMLElement) {
+        cards().forEach(card => {
+          const open = card === opened;
+          card.classList.toggle('is-open', open);
+          const button = card.querySelector<HTMLElement>('.sv-go');
+          if (!button) return;
+          button.tabIndex = open ? 0 : -1;
+          button.setAttribute('aria-hidden', String(!open));
+        });
+      }
+      viewport.addEventListener('click', event => {
+        const card = (event.target as Element).closest<HTMLElement>('.ts-card');
+        if (!tapToOpen.matches || !card || (event.target as Element).closest('a')) return;
+        openCard(card.classList.contains('is-open') ? undefined : card);
+      }, { signal });
+
+      slider.querySelector('.ts-prev')?.addEventListener('click', () => { openCard(); go(-1); }, { signal });
+      slider.querySelector('.ts-next')?.addEventListener('click', () => { openCard(); go(1); }, { signal });
       viewport.addEventListener('scroll', settleSoon, { signal, passive: true });
       viewport.addEventListener('touchstart', () => { touching = true; queued = 0; stopGlide(); }, { signal, passive: true });
       viewport.addEventListener('wheel', event => { if (event.deltaX) { queued = 0; stopGlide(); } }, { signal, passive: true });
@@ -318,7 +392,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       let autoTimer: ReturnType<typeof setTimeout>;
       const inUse = () => touching || document.hidden || reduced.matches
         || (matchMedia('(hover: hover)').matches && slider.matches(':hover'))
-        || !!slider.querySelector(':focus-visible');
+        || !!slider.querySelector(':focus-visible, .is-open');
       function autoPlay() {
         clearTimeout(autoTimer);
         if (!inView) return;
@@ -329,6 +403,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       }
       const watch = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
+        if (!inView) openCard();
         autoPlay();
       }, { threshold: 0.5 });
       watch.observe(slider);
@@ -384,6 +459,34 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
     const formHandlers: Array<{ el: HTMLFormElement; fn: (e: SubmitEvent) => void }> = [];
     forms.forEach((form) => {
       if (form.classList.contains('inline-search-bar')) return;
+
+      // The phone or email field shows its message right under it: on leaving the field, and on sending
+      const reachField = form.querySelector<HTMLInputElement>('[name="reach"]');
+      const reachError = document.createElement('p');
+      reachError.className = 'field-error';
+      reachError.id = `${reachField?.id}-error`;
+      reachError.setAttribute('role', 'alert');
+      const checkReach = () => {
+        if (!reachField) return true;
+        const valid = isReachable(reachField.value.trim());
+        reachError.textContent = valid ? '' : 'Enter a valid email address or phone number.';
+        if (valid) reachField.removeAttribute('aria-invalid');
+        else reachField.setAttribute('aria-invalid', 'true');
+        return valid;
+      };
+      if (reachField) {
+        reachField.closest('.field')?.append(reachError);
+        reachField.setAttribute('aria-describedby', reachError.id);
+        reachField.addEventListener('blur', () => { if (reachField.value.trim()) checkReach(); }, { signal });
+        reachField.addEventListener('input', () => {
+          if (reachError.textContent && (!reachField.value.trim() || isReachable(reachField.value.trim()))) {
+            reachError.textContent = '';
+            reachField.removeAttribute('aria-invalid');
+          }
+        }, { signal });
+        signal.addEventListener('abort', () => reachError.remove(), { once: true });
+      }
+
       const fn = (e: SubmitEvent) => {
         e.preventDefault();
         const status = form.querySelector('.form-status');
@@ -391,19 +494,16 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         const reach = form.querySelector<HTMLInputElement>('[name="reach"]');
         const data = new FormData(form);
         const contact = reach?.value.trim() ?? '';
-        const digits = contact.replace(/\D/g, '');
         if (business && !business.value.trim()) {
           if (status) status.textContent = 'Enter your business name.';
           business.focus();
           return;
         }
-        if (reach && !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || (/^[+()\d\s.-]+$/.test(contact) && digits.length >= 7 && digits.length <= 15))) {
-          if (status) status.textContent = 'Enter a valid email address or phone number.';
-          reach.setAttribute('aria-invalid', 'true');
-          reach.focus();
+        if (!checkReach()) {
+          if (status) status.textContent = '';
+          reach?.focus();
           return;
         }
-        reach?.removeAttribute('aria-invalid');
         if (status) status.textContent = '';
         const audit = form.dataset.kind === 'audit';
         const company = business?.value.trim();
@@ -606,6 +706,16 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </dialog>
+
+      <nav className={`action-bar${formInView ? ' is-away' : ''}`} aria-label="Quick actions">
+        <a className="action-bar-call" href={PHONE_HREF}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+          </svg>
+          Call
+        </a>
+        <Link className="action-bar-audit" href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>
+      </nav>
 
       <button
         className={`back-top${showBackTop ? ' visible' : ''}`}
