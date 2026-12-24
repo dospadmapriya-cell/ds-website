@@ -56,7 +56,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         image: { src: '/images/hero-careers-unique.webp', alt: 'Studio workbench with a drawing tablet, notebooks, headphones and electronics' },
         title: 'Look the part, and stay in front of your customers.',
         lead: 'A clear brand, regular videos and useful posts keep your business in people’s minds between visits. We plan, shoot, edit and post, so your team can focus on the work.',
-        button: { label: 'Plan your content with us', href: '/contact?interest=content' },
+        button: { label: 'Plan your content with us', href: '/contact?interest=content#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -140,7 +140,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         image: { src: '/images/hero-tech-mobile.webp', alt: 'Two phones showing an online store and an appointment booking calendar' },
         title: 'An app your customers keep, and your team actually uses.',
         lead: 'We build apps for booking, ordering, records and field work, and connect them to the systems you already run, so nothing has to be typed twice.',
-        button: { label: 'Discuss your app', href: '/contact?interest=mobile-app' },
+        button: { label: 'Discuss your app', href: '/contact?interest=mobile-app#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -288,7 +288,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         image: { src: '/images/hero-work-local-unique.webp', alt: 'Rugged tablet showing a checklist beside tools in a plant room' },
         title: 'Know it will work before you build it.',
         lead: 'A new product, branch or business is a big decision. We look at the idea from every side, the customers, the space, the rules, the numbers and the software, and give you a plain report you can act on.',
-        button: { label: 'Talk through your idea', href: '/contact?interest=feasibility' },
+        button: { label: 'Talk through your idea', href: '/contact?interest=feasibility#contact-form' },
       }),
       featureGrid({
         ...TILES,

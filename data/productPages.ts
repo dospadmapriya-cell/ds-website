@@ -3,7 +3,7 @@
 import type { PageData } from './pages';
 import { ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, productCards, productIntro, proofBand } from '@/lib/blocks';
 
-const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}` });
+const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}#contact-form` });
 
 const DEMO_STEPS = [
   { title: 'Your Current Setup', text: 'Existing tools, team size and the workflows you want to improve.' },

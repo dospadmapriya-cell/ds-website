@@ -14,7 +14,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
         title: 'Clinic management software in Thiruvananthapuram.',
         lead: 'Nexus by Docking Station is clinic and hospital management software built in Technopark. It runs registration, consultations, pharmacy, laboratory and home care in one system, and a multi-specialty clinic in the city has used it since December 2026.',
-        actions: ctaButtons({ label: 'Book a demo', href: '/contact?interest=nexus' }),
+        actions: ctaButtons({ label: 'Book a demo', href: '/contact?interest=nexus#contact-form' }),
       }),
       featureGrid({
         id: 'covers',
@@ -59,7 +59,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         image: { src: '/images/ds-pharmasense-hero.webp', alt: 'Pharmacy counter with a computer, barcode scanner and receipt printer' },
         title: 'Pharmacy billing software in Kerala.',
         lead: 'PharmaSense by Docking Station is pharmacy billing and stock software built in Kerala. It makes GST bills with the right HSN code and tax slab, tracks every batch and expiry date, and works for one outlet or a group.',
-        actions: ctaButtons({ label: 'Book a demo', href: '/contact?interest=pharmasense' }),
+        actions: ctaButtons({ label: 'Book a demo', href: '/contact?interest=pharmasense#contact-form' }),
       }),
       featureGrid({
         id: 'covers',

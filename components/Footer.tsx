@@ -31,7 +31,7 @@ export default function Footer() {
               <p>Call, write, or start with the free Digital Audit.</p>
             </div>
             <div className="actions">
-              <Link className="btn btn-green ds-gloss unified-button ds-lux" href="/audit">
+              <Link className="btn btn-green ds-gloss unified-button ds-lux" href="/audit#audit-form" scroll={false}>
                 <span className="inner ds-lux-in">Get your free audit</span>
               </Link>
               <a className="btn btn-light ds-gloss unified-button" href="tel:+919496468961">
@@ -152,7 +152,7 @@ export default function Footer() {
                   <Link href="/contact">Contact</Link>
                 </li>
                 <li>
-                  <Link href="/audit">Free Digital Audit</Link>
+                  <Link href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>
                 </li>
               </ul>
             </nav>
@@ -161,7 +161,7 @@ export default function Footer() {
               <ul className="ft-links">
                 <SectionLinks id="products" />
                 <li>
-                  <Link href="/contact?interest=nexus">Book a Demo</Link>
+                  <Link href="/contact?interest=nexus#contact-form" scroll={false}>Book a Demo</Link>
                 </li>
               </ul>
               <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
