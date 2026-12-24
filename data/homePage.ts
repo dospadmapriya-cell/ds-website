@@ -45,7 +45,7 @@ const serviceTiles = SERVICE_CARDS.map(({ path, title, text, image }) =>
 const SERVICES = `<section class="sv-block" id="services" aria-labelledby="services-title"><div class="sv-inner">
 <div class="sv-head"><p class="sv-eyebrow">Services</p><div class="sv-title-row"><h2 id="services-title" class="sv-title">Everything your business needs to grow, <span class="sv-accent">from one team.</span></h2><a class="sv-more" href="/services"><span>All services</span><span class="sv-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div></div>
 <svg class="sv-path" viewBox="0 0 1235 58" aria-hidden="true" focusable="false"><defs><linearGradient id="sv-path-grad" x1="0" x2="1235" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#44b5d9"/><stop offset="1" stop-color="#8cc63e"/></linearGradient><mask id="sv-path-mask" maskUnits="userSpaceOnUse" x="-20" y="-30" width="1290" height="120"><path d="M0 50.3C36.7 46.1 146.7 32.9 220 25.3S370 3 440 4.6 574.2 26.4 640 35 768.3 55.7 835 56.5 977.2 47 1040 39.6 1183.3 16.6 1212 12" fill="none" stroke="#fff" stroke-width="12" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0;0" keyTimes="0;.06;.78;.94;1" dur="7s" repeatCount="indefinite"/></path></mask></defs><g class="sv-path-static"><path d="M0 50.3C36.7 46.1 146.7 32.9 220 25.3S370 3 440 4.6 574.2 26.4 640 35 768.3 55.7 835 56.5 977.2 47 1040 39.6 1183.3 16.6 1212 12" fill="none" stroke="url(#sv-path-grad)" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="butt"/><path d="M1232 9.5 1211.1 4 1213.1 19.8Z" fill="#8cc63e"/></g><g class="sv-path-anim" opacity=".5"><animate attributeName="opacity" values=".5;.5;1;1;0" keyTimes="0;.06;.78;.94;1" dur="7s" repeatCount="indefinite"/><path d="M0 50.3C36.7 46.1 146.7 32.9 220 25.3S370 3 440 4.6 574.2 26.4 640 35 768.3 55.7 835 56.5 977.2 47 1040 39.6 1183.3 16.6 1212 12" fill="none" stroke="url(#sv-path-grad)" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="butt" mask="url(#sv-path-mask)"/><path d="M20.15 .69 .38-8.04-.15 7.88Z" fill="#8cc63e"><animateMotion path="M0 50.3C36.7 46.1 146.7 32.9 220 25.3S370 3 440 4.6 574.2 26.4 640 35 768.3 55.7 835 56.5 977.2 47 1040 39.6 1183.3 16.6 1212 12" rotate="auto" calcMode="linear" keyPoints="0;0;1;1;1" keyTimes="0;.06;.78;.94;1" dur="7s" repeatCount="indefinite"/></path></g></svg>
-<div class="sv-slider" data-ts-slider><ul class="sv-cards ts-viewport">${serviceTiles}</ul><button class="sv-nav sv-prev ts-prev" type="button" aria-label="Previous services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sv-nav sv-next ts-next" type="button" aria-label="More services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="sv-slider" data-ts-slider><ul class="sv-cards ts-viewport">${serviceTiles}</ul><button class="sv-nav sv-prev ts-prev" type="button" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sv-nav sv-next ts-next" type="button" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div></section>`;
 
 const SECTORS = [
@@ -53,7 +53,7 @@ const SECTORS = [
     id: 'healthcare',
     short: 'healthcare',
     name: 'Healthcare',
-    text: 'Hospitals, clinics, dental, skin care, Ayurveda, veterinary, labs and pharmacies.',
+    text: 'Hospitals, Clinics, Dental, Skin Care, Ayurveda, Veterinary, Labs and Pharmacies.',
     image: { src: '/images/ds-industry-healthcare-hero.webp', alt: 'Clinic reception desk with a waiting area and potted plants' },
     help: [
       ['Multi-Location Websites', 'One site that serves every branch, each with its own page, hours and directions.'],
@@ -66,7 +66,7 @@ const SECTORS = [
     id: 'retail',
     short: 'retail and trade',
     name: 'Retail and Trade',
-    text: 'Hardware, optical, print and signage, and shops of every kind.',
+    text: 'Hardware, Optical, Print and Signage, and Shops of Every Kind.',
     image: { src: '/images/ds-industry-other-industries-hero.webp', alt: 'Row of glass-fronted shops lit up in the evening' },
     help: [
       ['Hardware and Building Materials', 'Online catalogues, quote lists and the store management system at the counter.'],
@@ -79,7 +79,7 @@ const SECTORS = [
     id: 'hospitality',
     short: 'hospitality',
     name: 'Hospitality, Food and Travel',
-    text: 'Stays, resorts, cafés, restaurants and tour operators.',
+    text: 'Stays, Resorts, Cafés, Restaurants and Tour Operators.',
     image: { src: '/images/ds-industry-travel-stays-hero.webp', alt: 'Resort villa with loungers beside a pool at dusk' },
     help: [
       ['Stays and Serviced Apartments', 'Room pages, enquiries and Instagram that shows the place.'],
@@ -92,7 +92,7 @@ const SECTORS = [
     id: 'professional-services',
     short: 'professional services',
     name: 'Professional and Property Services',
-    text: 'Construction, architecture, finance and technical service companies.',
+    text: 'Construction, Architecture, Finance and Technical Service Companies.',
     image: { src: '/images/ds-gallery-hero.webp', alt: 'Glass-walled meeting room beside a green plant wall' },
     help: [
       ['Construction and Interiors', 'Project galleries, Google profiles and monthly search plans.'],
@@ -107,7 +107,7 @@ const sectorTabs = SECTORS.map(({ id, name }, index) =>
   `<button class="tab in-tab" type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}"><span class="in-tab-num" aria-hidden="true">0${index + 1}</span><span class="in-tab-name">${name}</span><span class="in-tab-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></button>`).join('');
 
 const sectorPanels = SECTORS.map(({ id, name, short, text, image, help }, index) =>
-  `<div class="tab-panel in-panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${index ? ' hidden' : ''}><figure class="in-photo"><img src="${image.src}" alt="${image.alt}" width="1920" height="640" loading="lazy" decoding="async"></figure><div class="in-copy"><h3 class="in-name">${name}</h3><p class="in-label">Who we work with</p><p class="in-text">${text}</p><p class="in-label in-label-help">How we help</p><ul class="in-solutions">${help.map(([title, detail]) => `<li><h4>${title}</h4><p>${detail}</p></li>`).join('')}</ul><div class="in-cta"><a class="in-btn" href="/industries/${id}" data-industry-panel="panel-${id}">Explore ${short}</a></div></div></div>`).join('');
+  `<div class="tab-panel in-panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${index ? ' hidden' : ''}><figure class="in-photo"><img src="${image.src}" alt="${image.alt}" width="1920" height="640" loading="lazy" decoding="async"></figure><div class="in-copy"><h3 class="in-name">${name}</h3><p class="in-label">Who We Work With</p><p class="in-text">${text}</p><p class="in-label in-label-help">How We Help</p><ul class="in-solutions">${help.map(([title, detail]) => `<li><h4>${title}</h4><p>${detail}</p></li>`).join('')}</ul><div class="in-cta"><a class="in-btn" href="/industries/${id}" data-industry-panel="panel-${id}">Explore ${short}</a></div></div></div>`).join('');
 
 const INDUSTRIES = `<section class="in-block" id="industries" aria-labelledby="industries-title"><div class="in-inner"><div class="in-head"><p class="in-eyebrow">Industries</p><h2 id="industries-title" class="in-title">How we help <span class="in-accent">each sector.</span></h2></div><div class="industry-browser in-browser"><div class="tabs in-tabs" role="tablist" aria-label="Industries" aria-orientation="vertical">${sectorTabs}</div><div class="industry-panels in-panels">${sectorPanels}</div></div></div></section>`;
 

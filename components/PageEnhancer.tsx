@@ -20,8 +20,10 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
   const lightboxOpener = useRef<HTMLElement>(null);
   const [emailText, setEmailText] = useState('');
   const [emailHref, setEmailHref] = useState('mailto:info@dockingstation.co.in');
-  const [lightboxSrc, setLightboxSrc] = useState('');
-  const [lightboxAlt, setLightboxAlt] = useState('');
+  const [photos, setPhotos] = useState<Array<{ src: string; alt: string; title: string }>>([]);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const photo = photos[photoIndex];
+  const showPhoto = (step: number) => setPhotoIndex((photoIndex + step + photos.length) % photos.length);
 
   // Home paints its first screen before the browser lays out the sections below it (see
   // "first paint" in globals.css). Once that is on screen, switch the whole page to normal rendering.
@@ -198,66 +200,97 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       });
     });
 
+    // Endless slider: cards that are out of view move from one end of the row to the other,
+    // so it never runs out in either direction and no card is duplicated.
     main.querySelectorAll<HTMLElement>('[data-ts-slider]').forEach(slider => {
       const viewport = slider.querySelector<HTMLElement>('.ts-viewport');
-      const cards = [...slider.querySelectorAll<HTMLElement>('.ts-card')];
-      const dots = [...slider.querySelectorAll<HTMLButtonElement>('.ts-dot')];
-      const prev = slider.querySelector<HTMLButtonElement>('.ts-prev');
-      const next = slider.querySelector<HTMLButtonElement>('.ts-next');
-      if (!viewport || !cards.length) return;
+      if (!viewport || viewport.children.length < 2) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      let active = 0;
+      const cards = () => [...viewport.children] as HTMLElement[];
+      const step = () => cards()[1].offsetLeft - cards()[0].offsetLeft;
+      const spare = () => cards().length - Math.floor(viewport.clientWidth / step());
+      let target = cards()[0];
+      let touching = false;
       let settleTimer: ReturnType<typeof setTimeout>;
 
-      const offset = (index: number) => cards[index].offsetLeft - cards[0].offsetLeft;
-      const maxScroll = () => viewport!.scrollWidth - viewport!.clientWidth;
-      // The first card that can sit at the left edge with the end of the row in view
-      const last = () => Math.max(0, cards.findIndex((_, i) => offset(i) >= maxScroll() - 2));
-      // An arrow moves by the number of cards in view
-      const perView = () => Math.max(1, Math.floor(viewport!.clientWidth / Math.max(1, cards.length > 1 ? offset(1) : 1)));
+      const jump = (left: number) => viewport.scrollTo({ left, behavior: 'instant' });
 
-      function mark(index: number) {
-        active = Math.max(0, Math.min(last(), index));
-        const focused = document.activeElement;
-        cards.forEach((card, i) => card.classList.toggle('is-active', i === active));
-        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
-        if (prev) prev.disabled = active === 0;
-        if (next) next.disabled = active === last();
-        // Keep keyboard focus when the arrow just used reaches the end
-        if (focused === next && next?.disabled) prev?.focus({ preventScroll: true });
-        if (focused === prev && prev?.disabled) next?.focus({ preventScroll: true });
+      // Positive: first cards go to the end. Negative: last cards go to the start.
+      function rotate(count: number) {
+        const left = viewport!.scrollLeft - count * step();
+        for (let i = 0; i < Math.abs(count); i += 1) {
+          if (count > 0) viewport!.append(viewport!.firstElementChild!);
+          else viewport!.prepend(viewport!.lastElementChild!);
+        }
+        jump(left);
       }
 
-      function show(index: number) {
-        mark(index);
-        const left = Math.min(offset(active), maxScroll());
-        viewport!.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+      function go(direction: 1 | -1) {
+        if (!step() || spare() < 1) return;
+        let index = cards().indexOf(target) + direction;
+        if (index < 0 || index > spare()) {
+          jump((index - direction) * step());
+          rotate(direction);
+          index -= direction;
+        }
+        target = cards()[index];
+        viewport!.scrollTo({ left: index * step(), behavior: reduced.matches ? 'instant' : 'smooth' });
       }
 
-      // A swipe or trackpad scroll picks the card that now sits at the left edge.
-      function syncFromScroll() {
-        const x = viewport!.scrollLeft;
-        if (x >= maxScroll() - 2) return mark(last());
-        const offsets = cards.map((_, i) => Math.abs(offset(i) - x));
-        mark(offsets.indexOf(Math.min(...offsets)));
+      // Once the row rests, keep spare cards on both sides so a swipe can go either way.
+      function settle() {
+        if (touching || !step() || spare() < 1) return;
+        const index = Math.max(0, Math.min(spare(), Math.round(viewport!.scrollLeft / step())));
+        target = cards()[index];
+        if (viewport!.contains(document.activeElement)) return;
+        const shift = index - Math.floor(spare() / 2);
+        if (shift) rotate(shift);
       }
 
-      prev?.addEventListener('click', () => show(active - perView()), { signal });
-      next?.addEventListener('click', () => show(active + perView()), { signal });
-      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i), { signal }));
-      viewport.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        show(active + (event.key === 'ArrowRight' ? 1 : -1));
-      }, { signal });
-      viewport.addEventListener('scroll', () => {
+      function settleSoon() {
         clearTimeout(settleTimer);
-        settleTimer = setTimeout(syncFromScroll, 120);
-      }, { signal, passive: true });
-      const resize = new ResizeObserver(() => syncFromScroll());
+        settleTimer = setTimeout(settle, 150);
+      }
+
+      slider.querySelector('.ts-prev')?.addEventListener('click', () => go(-1), { signal });
+      slider.querySelector('.ts-next')?.addEventListener('click', () => go(1), { signal });
+      viewport.addEventListener('scroll', settleSoon, { signal, passive: true });
+      viewport.addEventListener('touchstart', () => { touching = true; }, { signal, passive: true });
+      ['touchend', 'touchcancel'].forEach(type =>
+        viewport.addEventListener(type, () => { touching = false; settleSoon(); }, { signal, passive: true }));
+      // On touch screens, make room on both sides before the first swipe
+      const resize = new ResizeObserver(() => { if (matchMedia('(pointer: coarse)').matches) settleSoon(); });
       resize.observe(viewport);
-      signal.addEventListener('abort', () => { clearTimeout(settleTimer); resize.disconnect(); }, { once: true });
-      mark(0);
+
+      // Moves on by itself every 4 seconds while in view. It waits while someone points at it,
+      // touches it or reaches it by keyboard, and stays still for people who prefer reduced motion.
+      let inView = false;
+      let autoTimer: ReturnType<typeof setTimeout>;
+      const inUse = () => touching || document.hidden || reduced.matches
+        || (matchMedia('(hover: hover)').matches && slider.matches(':hover'))
+        || !!slider.querySelector(':focus-visible');
+      function autoPlay() {
+        clearTimeout(autoTimer);
+        if (!inView) return;
+        autoTimer = setTimeout(() => {
+          if (!inUse()) go(1);
+          autoPlay();
+        }, 4000);
+      }
+      const watch = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        autoPlay();
+      }, { threshold: 0.5 });
+      watch.observe(slider);
+      ['pointerleave', 'focusout', 'click', 'touchend'].forEach(type =>
+        slider.addEventListener(type, autoPlay, { signal, passive: true }));
+
+      signal.addEventListener('abort', () => {
+        clearTimeout(settleTimer);
+        clearTimeout(autoTimer);
+        resize.disconnect();
+        watch.disconnect();
+      }, { once: true });
     });
 
     main.querySelectorAll<HTMLElement>('.hero-card').forEach(rail => {
@@ -421,14 +454,16 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
 
     const emailDialog = emailDialogRef.current;
     const lightbox = lightboxRef.current;
-    main.querySelectorAll<HTMLElement>('.gallery-open, .gallery-item img, [data-lightbox] img').forEach(trigger => {
-      if (trigger.matches('img') && trigger.closest('.gallery-open')) return;
-      trigger.addEventListener('click', () => {
-        const img = trigger instanceof HTMLImageElement ? trigger : trigger.querySelector('img');
-        if (!img) return;
-        lightboxOpener.current = trigger;
-        setLightboxSrc(img.currentSrc || img.src);
-        setLightboxAlt(img.alt || 'Gallery image');
+    const openers = [...main.querySelectorAll<HTMLElement>('.gallery-open')].filter(opener => opener.querySelector('img'));
+    openers.forEach((opener, index) => {
+      opener.addEventListener('click', () => {
+        lightboxOpener.current = opener;
+        setPhotos(openers.map(item => {
+          const img = item.querySelector('img')!;
+          const caption = item.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+          return { src: img.src, alt: img.alt, title: caption || img.alt || 'Photo' };
+        }));
+        setPhotoIndex(index);
         lightboxRef.current?.showModal();
       }, { signal });
     });
@@ -482,22 +517,43 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         id="gallery-lightbox"
         aria-labelledby="gallery-lightbox-title"
         onClose={() => lightboxOpener.current?.focus({ preventScroll: true })}
+        onKeyDown={(e) => {
+          if (photos.length < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+          e.preventDefault();
+          showPhoto(e.key === 'ArrowRight' ? 1 : -1);
+        }}
         onClick={(e) => {
           closeFromBackdrop(e);
         }}
       >
-        <div className="gallery-lightbox-head">
-          <h2 id="gallery-lightbox-title">{lightboxAlt || 'Gallery'}</h2>
-          <button
-            className="gallery-lightbox-close"
-            type="button"
-            aria-label="Close photo"
-            onClick={() => lightboxRef.current?.close()}
-          >
-            ×
-          </button>
-        </div>
-        {lightboxSrc && <img src={lightboxSrc} alt={lightboxAlt} />}
+        {photo && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img key={photo.src} src={photo.src} alt={photo.alt} width={1600} height={1200} />
+            <div className="gallery-lightbox-bar">
+              <p id="gallery-lightbox-title" className="gallery-lightbox-title" aria-live="polite">{photo.title}</p>
+              {photos.length > 1 && (
+                <div className="gallery-lightbox-nav">
+                  <span className="gallery-lightbox-count">{photoIndex + 1} / {photos.length}</span>
+                  <button type="button" aria-label="Previous photo" onClick={() => showPhoto(-1)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                  </button>
+                  <button type="button" aria-label="Next photo" onClick={() => showPhoto(1)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+        <button
+          className="gallery-lightbox-close"
+          type="button"
+          aria-label="Close photo"
+          onClick={() => lightboxRef.current?.close()}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </dialog>
 
       <button

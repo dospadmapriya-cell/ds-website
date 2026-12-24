@@ -531,10 +531,23 @@ p,small,label,input,textarea,select,button{font-size:var(--type-base)}
 .gallery-open{display:block;position:relative;width:100%;padding:0;border:0;background:var(--ice);cursor:zoom-in;overflow:hidden;aspect-ratio:4/3}
 .gallery-open img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
 .gallery-open:hover img{transform:scale(1.035)}.gallery-open:focus-visible{outline:3px solid var(--action-blue);outline-offset:-3px}
-.gallery-lightbox{width:min(1100px,94vw);max-width:none;max-height:92dvh;padding:20px;border:1px solid #ffffff80;border-radius:20px;background:white;color:var(--ink);box-shadow:0 24px 80px #0005}
-.gallery-lightbox::backdrop{background:#071827cc;backdrop-filter:blur(8px)}
-.gallery-lightbox-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px}.gallery-lightbox-head h2{font-size:25px;margin:0}.gallery-lightbox-close{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font-size:26px;cursor:pointer}.gallery-lightbox img{display:block;width:100%;max-height:72dvh;object-fit:contain;border-radius:12px}
-@media(max-width:560px){.gallery-lightbox{padding:14px}.gallery-lightbox-head h2{font-size:20px}}
+/* Office photo popup: the photo fills the card, with a caption bar below */
+.gallery-lightbox{width:min(960px,94vw,calc((92dvh - 80px)*4/3));max-width:none;max-height:none;padding:0;overflow:hidden;border:0;border-radius:24px;background:#fff;color:#0e2536;box-shadow:0 30px 90px rgba(4,20,34,.45)}
+.gallery-lightbox::backdrop{background:rgba(7,24,39,.8);backdrop-filter:blur(8px)}
+.gallery-lightbox>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#dfe7ec}
+.gallery-lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px;padding:14px 20px 14px 28px}
+.gallery-lightbox .gallery-lightbox-title{margin:0;font-family:var(--body);font-size:clamp(18px,1.25vw,24px);font-weight:600;line-height:1.35;color:#0e2536}
+.gallery-lightbox-nav{display:flex;flex:none;align-items:center;gap:10px}
+.gallery-lightbox-count{margin-right:8px;font-size:16px;font-weight:500;white-space:nowrap;color:#5b6b77}
+.gallery-lightbox button{display:grid;place-items:center;width:44px;height:44px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.gallery-lightbox button svg{width:22px;height:22px}
+.gallery-lightbox-nav button{background:#94ca4c;color:#fff}
+.gallery-lightbox .gallery-lightbox-close{position:absolute;top:16px;right:16px;background:#fff;color:#0e2536;box-shadow:0 6px 18px rgba(4,20,34,.28)}
+.gallery-lightbox button:focus-visible{outline:3px solid #0079a2;outline-offset:3px}
+@media(hover:hover){.gallery-lightbox button:hover{transform:scale(1.08)}}
+@media(prefers-reduced-motion:no-preference){.gallery-lightbox[open]{animation:lightbox-in .25s ease}@keyframes lightbox-in{from{opacity:0;transform:scale(.97)}}}
+@media(prefers-reduced-motion:reduce){.gallery-lightbox button{transition:none}}
+@media(max-width:560px){.gallery-lightbox{border-radius:18px}.gallery-lightbox-bar{gap:12px;padding:12px 14px 12px 18px}.gallery-lightbox-count{margin-right:2px}.gallery-lightbox .gallery-lightbox-close{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){.gallery-open img{transition:none}.gallery-open:hover img{transform:none}}
 
 /* Rectangular company blocks with restrained depth and crisp edges. */
@@ -582,7 +595,6 @@ p,small,label,input,textarea,select,button{font-size:var(--type-base)}
 /* One image treatment throughout the site, with uncropped illustrations. */
 :root{--media-radius:20px;--media-line:rgba(134,163,180,.2)}
 #panel-healthcare .d-photo{object-position:50% 42%}
-.gallery-lightbox>img{display:block;max-width:100%;max-height:78dvh;width:auto;height:auto;object-fit:contain;margin-inline:auto;border-radius:12px}
 
 
 /* --- style block --- */
@@ -3397,7 +3409,9 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 #products.pr-block .pr-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #products.pr-block .pr-orb{position:absolute;top:25px;left:26.4px;display:grid;place-items:center;width:51px;height:51px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 10px rgba(0,0,0,.12)}
 #products.pr-block .pr-orb .png-icon{display:block;width:30px;height:30px}
-#products.pr-block .pr-caption{position:absolute;left:30.8px;bottom:31.7px;display:inline-flex;align-items:center;min-height:39.3px;padding:0 15px;border-radius:8px;background:rgba(255,255,255,.94);font-size:clamp(15px,.892vw,17px);font-weight:500;line-height:1.2;color:#0e2536}
+#products.pr-block .pr-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,28,44,0) 20%,rgba(16,28,44,.9));pointer-events:none}
+#products.pr-block :is(.pr-orb,.pr-caption){z-index:1}
+#products.pr-block .pr-caption{position:absolute;left:30.8px;bottom:31.7px;display:inline-flex;align-items:center;min-height:41px;padding:0 15px;border-radius:13px;background:rgba(255,255,255,.94);font-size:clamp(15px,.892vw,17px);font-weight:600;line-height:1.2;color:#0e2536}
 #products.pr-block .pr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:24px}
 #products.pr-block .pr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:53px!important;padding:0 19px;border-radius:5px;background:var(--pr-blue);box-shadow:0 6px 18px rgba(13,175,223,.35);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#fff;transition:background-color .2s ease,box-shadow .2s ease}
 #products.pr-block .pr-btn:hover{background:#0a9ccb;box-shadow:0 8px 22px rgba(13,175,223,.45)}
@@ -4016,8 +4030,11 @@ html body main:not([data-page="index"]) #faq.fq-block .fq-head{padding-left:0}
 html body main .ss-person{color:#0b6f94}
 html body main .ss-person svg{width:54%;height:54%}
 html body main .ss-gallery-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
-html body main .ss-gallery-tile figcaption{padding:12px 4px 2px;font-size:clamp(15px,.97vw,17px);line-height:1.4;color:#4e6574}
-@media(max-width:1000px){html body main .ss-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body main .ss-gallery-tile figcaption{margin:16px 4px 4px;font-size:clamp(16px,.94vw,18px);font-weight:600;line-height:1.35;color:#0e2536}
+/* Slim brand accent beside the photo titles, in the grid and in the popup */
+html body main .ss-gallery-tile figcaption,.gallery-lightbox .gallery-lightbox-title{position:relative;padding:0 0 0 16px}
+html body main .ss-gallery-tile figcaption::before,.gallery-lightbox .gallery-lightbox-title::before{content:"";position:absolute;top:.15em;bottom:.15em;left:0;width:4px;border-radius:4px;background:linear-gradient(#0dafdf,#94ca4c)}
+@media(max-width:1000px){html body main .ss-gallery-strip{grid-template-columns:repeat(2,minmax(0,1fr))}html body main .ss-gallery-tile figcaption{font-size:18px}}
 @media(max-width:480px){html body main .ss-gallery-strip{grid-template-columns:minmax(0,1fr)}}
 html body main .ss-lead.ss-intro{max-width:920px}
 html body section#audit:not(.au-block) .audit-scope{margin-top:24px}
@@ -4055,7 +4072,7 @@ html body main .ss-product .ss-product-text{margin-bottom:auto!important}
 
 /* Phase 6: home and our work */
 html body #services.sv-block .sv-title{max-width:17em}
-/* Services slider: 5 cards in view on desktop, 3 on tablet, 2 on phones; the arrows and swiping show the rest.
+/* Services slider: 5 cards in view on desktop, 3 on tablet, 2 on phones; the arrows and swiping loop through the rest.
    The row's own padding leaves room for the card shadows and the focus outline. */
 #services.sv-block .sv-slider{--sv-n:5;--sv-space:16px;position:relative;margin-top:4px}
 html body #services.sv-block .sv-cards{--sv-w:calc((100cqi - (var(--sv-n) - 1) * var(--sv-space)) / var(--sv-n));display:flex;gap:var(--sv-space);width:auto;margin:-14px calc(var(--sv-space) * -1) -34px;padding:14px var(--sv-space) 34px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sv-space);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent)}
@@ -4065,7 +4082,6 @@ html body #services.sv-block .sv-card.sv-card{flex:0 0 calc((100% - (var(--sv-n)
 #services.sv-block .sv-prev{left:-24px}
 #services.sv-block .sv-next{right:-24px}
 #services.sv-block .sv-nav svg{width:22px;height:22px}
-#services.sv-block .sv-nav:disabled{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
 #services.sv-block .sv-nav:focus-visible{outline:3px solid #0b6f8f;outline-offset:3px}
 @media(hover:hover){#services.sv-block .sv-nav:hover{transform:translateY(-50%) scale(1.08)}}
 @media(max-width:1540px){#services.sv-block .sv-prev{left:-14px}#services.sv-block .sv-next{right:-14px}}
@@ -4116,8 +4132,8 @@ html body main .enquiry-form .form-status[data-state=success]{margin:16px 0!impo
 #faq.fq-block .fq-call-title{max-width:none;margin:0;font-size:clamp(16px,.97vw,18.5px);font-weight:500;line-height:1.35;color:#0e2536}
 #faq.fq-block .fq-call-hours{display:none;max-width:none;margin:3px 0 0;font-size:15px;line-height:1.4;color:#5b6b77}
 #faq.fq-block .fq-call-link{display:inline-flex;align-items:center;gap:18px;border-radius:24px;color:#0b6f8f;text-decoration:none}
-#faq.fq-block .fq-call-num{font-size:clamp(16px,.97vw,18.5px);font-weight:600;line-height:1.2;white-space:nowrap}
-#faq.fq-block .fq-call-link:hover .fq-call-num{text-decoration:underline;text-underline-offset:3px}
+#faq.fq-block .fq-call-num{font-size:clamp(16px,.97vw,18.5px);font-weight:600;line-height:1.2;white-space:nowrap;transition:color .2s ease}
+#faq.fq-block .fq-call-link:hover .fq-call-num{color:#4d7a17}
 #faq.fq-block .fq-call-link:focus-visible{outline:3px solid #0dafdf;outline-offset:3px}
 #faq.fq-block .fq-call-icon{display:grid;flex:none;place-items:center;width:40.4px;height:40.4px;border-radius:50%;background:#8cc63e;box-shadow:0 6px 16px rgba(140,198,62,.35);color:#fff}
 #faq.fq-block .fq-call-icon svg{width:19px;height:19px}
