@@ -31,8 +31,8 @@ export default function Footer() {
               <p>Call, write, or start with the free Digital Audit.</p>
             </div>
             <div className="actions">
-              <Link className="btn btn-green ds-gloss unified-button ds-lux" href="/audit#audit-form" scroll={false}>
-                <span className="inner ds-lux-in">Get your free audit</span>
+              <Link className="btn flat-btn" href="/audit#audit-form" scroll={false}>
+                Get your free audit
               </Link>
               <a className="btn btn-light ds-gloss unified-button" href="tel:+919496468961">
                 <span className="inner">Call +91 94964 68961</span>

@@ -96,7 +96,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       heroBlock({
         image: { src: '/images/ds-about-hero.webp', alt: 'Office reception with a stone desk, wood-slat wall and plants' },
         title: 'A software company in Technopark, Thiruvananthapuram.',
-        lead: 'Docking Station Technologies builds websites, business software and its own products from the Gayatri Building, Technopark. Founded in 2013, we have spent around 14 years working with clients in India, the UAE, the USA, Ireland and across Europe.',
+        lead: 'Docking Station Technologies builds websites, business software and its own products from the Gayatri Building, Technopark. Since 2013, we have been working with clients in India, the UAE, the USA, Ireland and across Europe.',
         actions: ctaButtons({ label: 'Talk to us', href: '/contact' }),
       }),
       featureGrid({

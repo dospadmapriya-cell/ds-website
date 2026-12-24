@@ -225,8 +225,8 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
             Contact
           </Link>
           <div className="nav-mobile-cta">
-            <Link className="btn btn-primary ds-gloss unified-button ds-lux" href="/audit#audit-form" scroll={false}>
-              <span className="inner ds-lux-in">Free Digital Audit</span>
+            <Link className="btn flat-btn" href="/audit#audit-form" scroll={false}>
+              Free Digital Audit
             </Link>
           </div>
         </nav>

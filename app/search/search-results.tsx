@@ -28,6 +28,17 @@ export default function SearchResults() {
           </li>
         ))}
       </ul>
+      {query && !loading && !failed && !results.length && (
+        <nav className="search-help" aria-label="Popular pages">
+          <p>These pages may help:</p>
+          <ul>
+            <li><Link href="/services">Services</Link></li>
+            <li><Link href="/products">Products</Link></li>
+            <li><Link href="/work">Our Work</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+          </ul>
+        </nav>
+      )}
     </>
   );
 }

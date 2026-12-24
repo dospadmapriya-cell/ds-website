@@ -389,10 +389,11 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       // Moves on by itself every 4 seconds while in view. It waits while someone points at it,
       // touches it or reaches it by keyboard, and stays still for people who prefer reduced motion.
       let inView = false;
+      let paused = false;
       let autoTimer: ReturnType<typeof setTimeout>;
       const inUse = () => touching || document.hidden || reduced.matches
         || (matchMedia('(hover: hover)').matches && slider.matches(':hover'))
-        || !!slider.querySelector(':focus-visible, .is-open');
+        || paused || !!slider.querySelector(':focus-visible, .is-open');
       function autoPlay() {
         clearTimeout(autoTimer);
         if (!inView) return;
@@ -401,6 +402,12 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           autoPlay();
         }, 4000);
       }
+      const pauseButton = slider.querySelector('.ts-pause');
+      pauseButton?.addEventListener('click', () => {
+        paused = !paused;
+        pauseButton.classList.toggle('is-paused', paused);
+        pauseButton.setAttribute('aria-label', paused ? 'Play the services slider' : 'Pause the services slider');
+      }, { signal });
       const watch = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
         if (!inView) openCard();
@@ -714,7 +721,9 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           </svg>
           Call
         </a>
-        <Link className="action-bar-audit" href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>
+        {page.startsWith('products/')
+          ? <Link className="action-bar-audit" href={`/contact?interest=${page.slice('products/'.length)}#contact-form`} scroll={false}>Book a Demo</Link>
+          : <Link className="action-bar-audit" href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>}
       </nav>
 
       <button

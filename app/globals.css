@@ -2296,7 +2296,7 @@ html body .site-search-results {
     opacity: 0;
     pointer-events: none;
     transform: translateX(-100%);
-    transition: transform 1.2s ease, opacity 1.2s ease, visibility 0s linear 1.2s;
+    transition: transform .4s ease, opacity .4s ease, visibility 0s linear .4s;
   }
 
   html body .site-header.menu-open .nav {
@@ -2317,7 +2317,7 @@ html body .site-search-results {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+    transition: opacity .4s ease, visibility 0s linear .4s;
   }
 
   .site-header.menu-open .nav-drawer-backdrop {
@@ -4265,9 +4265,9 @@ footer.ft-block{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
    The panel is uncovered in place while its contents slide with the edge: parked past the right edge, it would widen the page */
 @media(min-width:1200px){html body header.site-header .nav .nav-link-drawer{display:none}}
 @media(max-width:1199px){
-html body .site-header .nav{inset:0 0 auto auto;overflow-x:hidden;box-shadow:none;opacity:1;transform:none;clip-path:inset(0 0 0 100%);transition:clip-path 1.2s ease,visibility 0s linear 1.2s}
+html body .site-header .nav{inset:0 0 auto auto;overflow-x:hidden;box-shadow:none;opacity:1;transform:none;clip-path:inset(0 0 0 100%);transition:clip-path .4s ease,visibility 0s linear .4s}
 html body .site-header.menu-open .nav{clip-path:inset(0)}
-html body .site-header .nav>*{transform:translateX(100%);transition:transform 1.2s ease,color .2s ease!important}
+html body .site-header .nav>*{transform:translateX(100%);transition:transform .4s ease,color .2s ease!important}
 html body .site-header.menu-open .nav>*{transform:none}
 html body .site-header .nav>.nav-mobile-cta{display:flex;justify-content:center;margin:16px 20px 0;transform:translateX(calc(100% + 40px))}
 html body .site-header.menu-open .nav>.nav-mobile-cta{transform:none}
@@ -4276,3 +4276,40 @@ html body .site-header.menu-open .nav>.nav-mobile-cta{transform:none}
 /* "Prefer to talk?" under the forms starts on its own line, and the number never splits */
 html body main .form-card .note-call{display:block}
 html body main .form-card .note-call a{white-space:nowrap}
+/* Optional fields */
+.label-optional{font-size:.9em;font-weight:400;color:#5b6f7c}
+/* One flat button style: the audit buttons on Home, in the Let's talk band and in the menu match the header */
+html body a.btn.flat-btn:not(#x),html body main #audit.au-block button.btn.au-btn.sp-flat:not(#x){display:inline-flex!important;align-items:center;justify-content:center;border:0!important;border-radius:5px!important;background:#0dafdf!important;box-shadow:none!important;font-weight:700!important;letter-spacing:.6px!important;line-height:1.2;text-align:center;text-decoration:none;text-transform:uppercase!important;color:#fff!important}
+html body a.btn.flat-btn:not(#x){width:auto;min-height:50px;padding:0 24px!important;font-size:15px!important}
+html body main #audit.au-block button.btn.au-btn.sp-flat:not(#x){padding:0 12px!important;font-size:15px!important}
+html body a.btn.flat-btn:not(#x):hover,html body main #audit.au-block button.btn.au-btn.sp-flat:not(#x):hover{background:#0b98c3!important;filter:none;transform:none!important}
+html body a.btn.flat-btn:not(#x):is(::before,::after){content:none!important}
+html body a.btn.flat-btn:not(#x):focus-visible{outline:3px solid #0b6f8f;outline-offset:3px}
+html body section.closing a.btn.flat-btn:not(#x):focus-visible{outline-color:#fff}
+/* Services slider: pause button under the cards, between the arrows on phones */
+#services.sv-block .sv-pause{top:auto;bottom:-52px;left:calc(50% - 19px);width:38px;height:38px;min-height:38px!important;border:1px solid #cfdde5;background:#fff;box-shadow:none;color:#1c667c;transform:none}
+#services.sv-block .sv-pause svg{width:18px;height:18px}
+#services.sv-block .sv-pause:not(.is-paused) .ts-icon-play,#services.sv-block .sv-pause.is-paused .ts-icon-pause{display:none}
+@media(hover:hover){#services.sv-block .sv-pause:hover{border-color:#0dafdf;transform:none}}
+@media(prefers-reduced-motion:reduce){#services.sv-block .sv-pause{display:none}}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){
+#services.sv-block .sv-pause{bottom:0;left:calc(50% - 23px);width:46px;height:46px}
+#services.sv-block .sv-prev{left:calc(50% - 83px)}
+#services.sv-block .sv-next{right:calc(50% - 83px)}
+}
+/* Home on phones: compact Why cards, and 16px fields so iPhones do not zoom in */
+@media(max-width:640px){
+#why.why-block .wd-reasons{gap:12px}
+#why.why-block .wd-reason{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px 18px}
+#why.why-block .wd-icon{grid-row:1/3;width:44px;height:44px;margin:0}
+#why.why-block .wd-icon svg{width:24px;height:24px}
+#why.why-block .wd-reason h3{margin:0!important}
+#why.why-block .wd-reason p{margin:4px 0 0;line-height:1.5}
+body:not(#x#x#x) #audit.au-block .au-input input{font-size:16px!important}
+}
+/* Search with no results */
+.search-help{margin-top:20px}
+.search-help p{margin:0 0 10px}
+.search-help ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.search-help a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #cfdde5;border-radius:5px;background:#fff;font-weight:600;color:#00678a;text-decoration:none}
+.search-help a:hover{border-color:#0dafdf}

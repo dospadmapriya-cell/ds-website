@@ -104,11 +104,48 @@ function wordScore(field: string, term: string) {
   return term.length > 2 && field.includes(term) ? 1 : 0;
 }
 
+/** Letters to add, remove, change or swap to turn one word into another. */
+function typingMistakes(a: string, b: string) {
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j += 1) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+/** The closest word used on the site for a word that is on no page, such as clinic for clinc. */
+function correctWord(word: string, entries: SearchEntry[]) {
+  if (word.length < 4 || entries.some(entry => [entry.names, entry.terms, entry.content].some(field => wordScore(field, word)))) return word;
+  const allowed = word.length > 6 ? 2 : 1;
+  let best = { word, cost: allowed + 1 };
+  // Page names and keywords come first, so they win over a rare word in the text
+  for (const field of ['names', 'terms', 'content'] as const) {
+    for (const known of new Set(entries.flatMap(entry => entry[field].split(' ')))) {
+      if (known.length < 4 || Math.abs(known.length - word.length) > allowed) continue;
+      const cost = typingMistakes(word, known);
+      if (cost < best.cost) best = { word: known, cost };
+    }
+  }
+  return best.word;
+}
+
 export async function searchSite(query: string): Promise<SearchResult[]> {
-  const phrase = normalize(query);
-  if (!phrase) return [];
+  const typed = normalize(query);
+  if (!typed) return [];
+  const entries = await getIndex();
+  const results = findPages(typed, entries);
+  if (results.length) return results;
+  const corrected = typed.split(' ').map(word => correctWord(word, entries)).join(' ');
+  return corrected === typed ? [] : findPages(corrected, entries);
+}
+
+function findPages(phrase: string, entries: SearchEntry[]): SearchResult[] {
   const words = [...new Set(phrase.split(' '))];
-  return (await getIndex()).flatMap(entry => {
+  return entries.flatMap(entry => {
     const scores = words.map(word => Math.max(
       wordScore(entry.names, word) * 10,
       wordScore(entry.terms, word) * 5,
