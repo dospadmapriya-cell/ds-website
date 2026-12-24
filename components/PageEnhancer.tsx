@@ -209,32 +209,41 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       let active = 0;
       let settleTimer: ReturnType<typeof setTimeout>;
 
+      const offset = (index: number) => cards[index].offsetLeft - cards[0].offsetLeft;
+      const maxScroll = () => viewport!.scrollWidth - viewport!.clientWidth;
+      // The first card that can sit at the left edge with the end of the row in view
+      const last = () => Math.max(0, cards.findIndex((_, i) => offset(i) >= maxScroll() - 2));
+      // An arrow moves by the number of cards in view
+      const perView = () => Math.max(1, Math.floor(viewport!.clientWidth / Math.max(1, cards.length > 1 ? offset(1) : 1)));
+
       function mark(index: number) {
-        active = Math.max(0, Math.min(cards.length - 1, index));
+        active = Math.max(0, Math.min(last(), index));
+        const focused = document.activeElement;
         cards.forEach((card, i) => card.classList.toggle('is-active', i === active));
         dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === active)));
         if (prev) prev.disabled = active === 0;
-        if (next) next.disabled = active === cards.length - 1;
+        if (next) next.disabled = active === last();
+        // Keep keyboard focus when the arrow just used reaches the end
+        if (focused === next && next?.disabled) prev?.focus({ preventScroll: true });
+        if (focused === prev && prev?.disabled) next?.focus({ preventScroll: true });
       }
 
       function show(index: number) {
         mark(index);
-        const max = viewport!.scrollWidth - viewport!.clientWidth;
-        const left = Math.min(cards[active].offsetLeft - cards[0].offsetLeft, max);
+        const left = Math.min(offset(active), maxScroll());
         viewport!.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
       }
 
       // A swipe or trackpad scroll picks the card that now sits at the left edge.
       function syncFromScroll() {
-        const max = viewport!.scrollWidth - viewport!.clientWidth;
         const x = viewport!.scrollLeft;
-        if (max > 0 && x >= max - 2 && cards[active].offsetLeft - cards[0].offsetLeft >= max - 2) return;
-        const offsets = cards.map(card => Math.abs(card.offsetLeft - cards[0].offsetLeft - x));
+        if (x >= maxScroll() - 2) return mark(last());
+        const offsets = cards.map((_, i) => Math.abs(offset(i) - x));
         mark(offsets.indexOf(Math.min(...offsets)));
       }
 
-      prev?.addEventListener('click', () => show(active - 1), { signal });
-      next?.addEventListener('click', () => show(active + 1), { signal });
+      prev?.addEventListener('click', () => show(active - perView()), { signal });
+      next?.addEventListener('click', () => show(active + perView()), { signal });
       dots.forEach((dot, i) => dot.addEventListener('click', () => show(i), { signal }));
       viewport.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -245,7 +254,9 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         clearTimeout(settleTimer);
         settleTimer = setTimeout(syncFromScroll, 120);
       }, { signal, passive: true });
-      signal.addEventListener('abort', () => clearTimeout(settleTimer), { once: true });
+      const resize = new ResizeObserver(() => syncFromScroll());
+      resize.observe(viewport);
+      signal.addEventListener('abort', () => { clearTimeout(settleTimer); resize.disconnect(); }, { once: true });
       mark(0);
     });
 

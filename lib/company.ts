@@ -17,3 +17,6 @@ export const WHATSAPP_NUMBER: string = '';
 export const WHATSAPP_HREF = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Docking Station, I\'d like to know more about…')}`
   : '';
+
+// Short version for the footer, where the tagline beside it already says what we do
+export const FOOTER_LINE = 'Founded in 2013 in Technopark, Thiruvananthapuram, with clients in India, the UAE, the USA, Ireland and across Europe.';

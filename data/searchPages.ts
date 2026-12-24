@@ -5,7 +5,7 @@ import { ctaButtons, faqBlock, featureGrid, heroBlock, howWeStart, proofBand } f
 
 export const SEARCH_PAGES: Record<string, PageData> = {
   'clinic-management-software-thiruvananthapuram': {
-    title: 'Clinic management software in Thiruvananthapuram',
+    title: 'Clinic Management Software in Thiruvananthapuram',
     metaTitle: 'Clinic Management Software in Thiruvananthapuram',
     description: 'Clinic management software built in Technopark: Nexus by Docking Station runs the front desk, doctors, pharmacy, laboratory and home care in one system.',
     group: 'products',
@@ -23,12 +23,12 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         title: 'One system for',
         accent: 'the whole clinic.',
         items: [
-          { title: 'Front desk', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17 },
+          { title: 'Front Desk', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17 },
           { title: 'Doctors', text: 'History, vitals, prescriptions and lab orders on one screen.', icon: 7 },
           { title: 'Pharmacy', text: 'Billing, stock and expiry, linked to every prescription.', icon: 8, link: { href: '/products/pharmasense', label: 'See PharmaSense', name: 'See PharmaSense, for standalone pharmacies' } },
           { title: 'Laboratory', text: 'Orders, results and branded reports that go back to the doctor.', icon: 9 },
-          { title: 'Home care', text: 'Visits, on-the-spot billing and balances per patient.', icon: 15 },
-          { title: 'Owner’s view', text: 'Daily revenue and department performance as the day happens.', icon: 1, link: { href: '/products/nexus', label: 'Explore Nexus', name: 'Explore every Nexus feature' } },
+          { title: 'Home Care', text: 'Visits, on-the-spot billing and balances per patient.', icon: 15 },
+          { title: 'Owner’s View', text: 'Daily revenue and department performance as the day happens.', icon: 1, link: { href: '/products/nexus', label: 'Explore Nexus', name: 'Explore every Nexus feature' } },
         ],
       }),
       howWeStart([
@@ -51,7 +51,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'pharmacy-billing-software-kerala': {
-    title: 'Pharmacy billing software in Kerala',
+    title: 'Pharmacy Billing Software in Kerala',
     metaTitle: 'Pharmacy Billing Software in Kerala | Docking Station',
     description: 'Pharmacy billing software for Kerala: PharmaSense by Docking Station handles GST bills, HSN codes, batches, expiry and stock for one outlet or several.',
     group: 'products',
@@ -69,12 +69,12 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         title: 'From the counter',
         accent: 'to the owner’s phone.',
         items: [
-          { title: 'GST billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14 },
-          { title: 'Batches and expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5 },
-          { title: 'Purchase checks', text: 'Entries checked against the bill total and item count before stock goes live.', icon: 4 },
-          { title: 'Slow and fast movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1 },
-          { title: 'Licence reminders', text: 'Renewal dates flagged before they lapse.', icon: 16 },
-          { title: 'Many outlets, one view', text: 'Every branch’s sales and stock together.', icon: 22, link: { href: '/products/pharmasense', label: 'Explore PharmaSense', name: 'Explore every PharmaSense feature' } },
+          { title: 'GST Billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14 },
+          { title: 'Batches and Expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5 },
+          { title: 'Purchase Checks', text: 'Entries checked against the bill total and item count before stock goes live.', icon: 4 },
+          { title: 'Slow and Fast Movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1 },
+          { title: 'Licence Reminders', text: 'Renewal dates flagged before they lapse.', icon: 16 },
+          { title: 'Many Outlets, One View', text: 'Every branch’s sales and stock together.', icon: 22, link: { href: '/products/pharmasense', label: 'Explore PharmaSense', name: 'Explore every PharmaSense feature' } },
         ],
       }),
       howWeStart([
@@ -90,7 +90,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'software-company-technopark': {
-    title: 'Software company in Technopark',
+    title: 'Software Company in Technopark',
     metaTitle: 'Software Company in Technopark, Trivandrum | Docking Station',
     description: 'Docking Station Technologies is a software company in Technopark, Thiruvananthapuram, building websites, business software and its own products since 2013.',
     group: 'about',
@@ -108,10 +108,10 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         title: 'One team for software,',
         accent: 'websites and growth.',
         items: [
-          { title: 'Business software', text: 'Dashboards, service management, document systems and workflow automation.', icon: 3, link: { href: '/services/business-software', label: 'Explore', name: 'Explore business software' } },
-          { title: 'Websites and portals', text: 'Company sites, multi-branch sites and customer portals.', icon: 18, link: { href: '/services/websites-portals', label: 'Explore', name: 'Explore websites and portals' } },
-          { title: 'Search and AI visibility', text: 'Be found on Google, on maps and in AI answers.', icon: 1, link: { href: '/services/search-ai-visibility', label: 'Explore', name: 'Explore search and AI visibility' } },
-          { title: 'Our own products', text: 'Nexus by Docking Station for clinics, PharmaSense for pharmacies and a store management system.', icon: 7, link: { href: '/products', label: 'Explore', name: 'Explore our products' } },
+          { title: 'Business Software', text: 'Dashboards, service management, document systems and workflow automation.', icon: 3, link: { href: '/services/business-software', label: 'Explore', name: 'Explore business software' } },
+          { title: 'Websites and Portals', text: 'Company sites, multi-branch sites and customer portals.', icon: 18, link: { href: '/services/websites-portals', label: 'Explore', name: 'Explore websites and portals' } },
+          { title: 'Search and AI Visibility', text: 'Be found on Google, on maps and in AI answers.', icon: 1, link: { href: '/services/search-ai-visibility', label: 'Explore', name: 'Explore search and AI visibility' } },
+          { title: 'Our Own Products', text: 'Nexus by Docking Station for clinics, PharmaSense for pharmacies and a store management system.', icon: 7, link: { href: '/products', label: 'Explore', name: 'Explore our products' } },
         ],
       }),
       howWeStart([

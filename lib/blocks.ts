@@ -191,7 +191,7 @@ const chips = (items: string[]) => `<ul class="ss-chips">${items.map((item) => `
 
 /** Case study: photo with the facts, then the need, the scope and the result. */
 export function caseStudy({ name, tag, delivered, photo }: Client, { lead, steps }: { lead?: string; steps: Array<{ title: string; text: string }> }) {
-  const facts = [['Sector', escape(tag)], ['Client', escape(name)], ['What we delivered', chips(delivered)]]
+  const facts = [['Sector', escape(tag)], ['Client', escape(name)], ['What We Delivered', chips(delivered)]]
     .map(([label, value], index) => `<div><dt>${factIcons[index]}${label}</dt><dd>${value}</dd></div>`).join('');
   const items = steps.map(({ title, text }, index) =>
     `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}">${stepIcons[index]}<h3>${escape(title)}</h3><p>${escape(text)}</p></li>`).join('');
@@ -204,7 +204,7 @@ export function workCards(clients: Array<Client & { path: string; filter: { valu
   const filters = [['all', 'All work'], ...sectors].map(([value, label], index) =>
     `<button type="button" class="filter-btn" data-filter="${value}" aria-pressed="${index === 0}">${escape(label)}</button>`).join('');
   const cards = clients.map(({ path, name, tag, text, delivered, photo, filter }) =>
-    `<article class="ss-work-card" data-sector="${filter.value}"><figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure><div class="ss-work-body"><p class="ss-work-tag">${escape(tag)}</p><h3>${escape(name)}</h3><p class="ss-work-text">${escape(text)}</p><div class="ss-delivered"><p class="ss-delivered-label">What we delivered</p>${chips(delivered)}</div><a class="sp-explore ss-work-link" href="/${path}" aria-label="Read the case study: ${escape(name)}">Read the case study${arrow}</a></div></article>`).join('');
+    `<article class="ss-work-card" data-sector="${filter.value}"><figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure><div class="ss-work-body"><p class="ss-work-tag">${escape(tag)}</p><h3>${escape(name)}</h3><p class="ss-work-text">${escape(text)}</p><div class="ss-delivered"><p class="ss-delivered-label">What We Delivered</p>${chips(delivered)}</div><a class="sp-explore ss-work-link" href="/${path}" aria-label="Read the case study: ${escape(name)}">Read the case study${arrow}</a></div></article>`).join('');
   return `<section class="sp-approach ss-work" aria-labelledby="clients"><div class="sp-wrap sp-stack"><div class="ss-head-row">${head({ id: 'clients', eyebrow: 'Our clients', title: 'Explore', accent: 'our work.' })}</div><div class="filter-row ss-filters" role="group" aria-label="Filter projects">${filters}</div><div class="ss-work-grid work-cards">${cards}</div></div></section>`;
 }
 

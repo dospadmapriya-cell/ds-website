@@ -6,9 +6,9 @@ import { ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, productCar
 const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}` });
 
 const DEMO_STEPS = [
-  { title: 'Your current setup', text: 'Existing tools, team size and the workflows you want to improve.' },
-  { title: 'Your must-have requirements', text: 'The tasks and connections that matter to your operation.' },
-  { title: 'Your questions', text: 'Pricing, access, support, onboarding and the handling of your existing data.' },
+  { title: 'Your Current Setup', text: 'Existing tools, team size and the workflows you want to improve.' },
+  { title: 'Your Must-Have Requirements', text: 'The tasks and connections that matter to your operation.' },
+  { title: 'Your Questions', text: 'Pricing, access, support, onboarding and the handling of your existing data.' },
 ];
 
 export const PRODUCT_PAGES: Record<string, PageData> = {
@@ -39,14 +39,14 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'does for you.',
         grey: true,
         items: [
-          { title: 'Front desk and queue', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17 },
-          { title: 'Doctor’s desk', text: 'History, vitals, prescriptions and lab orders on one screen.', icon: 7 },
+          { title: 'Front Desk and Queue', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17 },
+          { title: 'Doctor’s Desk', text: 'History, vitals, prescriptions and lab orders on one screen.', icon: 7 },
           { title: 'Pharmacy', text: 'Billing, stock, purchases and expiry, linked to every prescription.', icon: 8 },
           { title: 'Laboratory', text: 'Orders, results and branded reports that go back to the doctor.', icon: 9 },
-          { title: 'Home care', text: 'Visits, on-the-spot billing by the visiting doctor and balances per patient.', icon: 15 },
-          { title: 'Owner’s view', text: 'Daily revenue, department performance and alerts that need attention.', icon: 1 },
+          { title: 'Home Care', text: 'Visits, on-the-spot billing by the visiting doctor and balances per patient.', icon: 15 },
+          { title: 'Owner’s View', text: 'Daily revenue, department performance and alerts that need attention.', icon: 1 },
           { title: 'Messages', text: 'WhatsApp and email updates from the clinic’s own numbers.', icon: 13 },
-          { title: 'Roles and shared desks', text: 'Each role sees its own menu; staff switch users on a shared desk with a PIN.', icon: 21 },
+          { title: 'Roles and Shared Desks', text: 'Each role sees its own menu; staff switch users on a shared desk with a PIN.', icon: 21 },
           { title: 'Exports', text: 'Any list to Excel, CSV, Word or PDF, or straight to print.', icon: 14 },
         ],
       }),
@@ -94,12 +94,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'does for you.',
         grey: true,
         items: [
-          { title: 'GST billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14 },
-          { title: 'Batches and expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5 },
-          { title: 'Purchase checks', text: 'Purchase entries checked against the bill total and item count before stock goes live.', icon: 4 },
-          { title: 'Slow and fast movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1 },
-          { title: 'Licence reminders', text: 'Renewal dates flagged before they lapse.', icon: 16 },
-          { title: 'Many outlets, one view', text: 'Every branch’s sales and stock, with owner reports on the phone.', icon: 22 },
+          { title: 'GST Billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14 },
+          { title: 'Batches and Expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5 },
+          { title: 'Purchase Checks', text: 'Purchase entries checked against the bill total and item count before stock goes live.', icon: 4 },
+          { title: 'Slow and Fast Movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1 },
+          { title: 'Licence Reminders', text: 'Renewal dates flagged before they lapse.', icon: 16 },
+          { title: 'Many Outlets, One View', text: 'Every branch’s sales and stock, with owner reports on the phone.', icon: 22 },
         ],
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
@@ -112,7 +112,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/laboratory-management': {
-    title: 'Laboratory management system',
+    title: 'Laboratory Management System',
     metaTitle: 'Laboratory Management System for Diagnostic Labs | Docking Station',
     description: 'Lab software built for walk-ins: token queue, booked slots, home collection, results, branded reports and reagent stock, from Docking Station in Kerala.',
     group: 'products',
@@ -130,12 +130,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Token queue and slots', text: 'Walk-ins take a token; regulars book a time in advance.', icon: 5 },
-          { title: 'Quick registration', text: 'Register a patient in seconds; a mobile number is optional.', icon: 17 },
-          { title: 'Home collection', text: 'Schedule and track samples collected at home.', icon: 6 },
-          { title: 'Results and reports', text: 'Results against reference ranges, printed with your lab’s own branding.', icon: 14 },
-          { title: 'Outside-lab tests', text: 'Track tests sent out, their cost and the results that come back.', icon: 20 },
-          { title: 'Reagent stock', text: 'Stock drawn down per test, with alerts before you run short.', icon: 2 },
+          { title: 'Token Queue and Slots', text: 'Walk-ins take a token; regulars book a time in advance.', icon: 5 },
+          { title: 'Quick Registration', text: 'Register a patient in seconds; a mobile number is optional.', icon: 17 },
+          { title: 'Home Collection', text: 'Schedule and track samples collected at home.', icon: 6 },
+          { title: 'Results and Reports', text: 'Results against reference ranges, printed with your lab’s own branding.', icon: 14 },
+          { title: 'Outside-Lab Tests', text: 'Track tests sent out, their cost and the results that come back.', icon: 20 },
+          { title: 'Reagent Stock', text: 'Stock drawn down per test, with alerts before you run short.', icon: 2 },
         ],
       }),
       faqBlock([
@@ -147,7 +147,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/store-management': {
-    title: 'Store management system',
+    title: 'Store Management System',
     metaTitle: 'Store Management System for Shops and Stores | Docking Station',
     description: 'Know what is on your shelves, what is selling and what to reorder. A store management system for stock, purchases and suppliers, by Docking Station.',
     group: 'products',
@@ -164,12 +164,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Live stock', text: 'Every item’s stock updated with each sale and purchase.', icon: 2 },
-          { title: 'Purchases and suppliers', text: 'Purchase entries, supplier records and what each supplier delivered.', icon: 14 },
-          { title: 'Reorder suggestions', text: 'Items running low flagged before you run out.', icon: 3 },
-          { title: 'Customer view', text: 'Who buys what, who hasn’t come back, and whom to call.', icon: 17 },
-          { title: 'Staff sign-in', text: 'A simple sign-in for every person at the counter.', icon: 21 },
-          { title: 'Works with counter billing', text: 'Bills reduce stock automatically.', icon: 20 },
+          { title: 'Live Stock', text: 'Every item’s stock updated with each sale and purchase.', icon: 2 },
+          { title: 'Purchases and Suppliers', text: 'Purchase entries, supplier records and what each supplier delivered.', icon: 14 },
+          { title: 'Reorder Suggestions', text: 'Items running low flagged before you run out.', icon: 3 },
+          { title: 'Customer View', text: 'Who buys what, who hasn’t come back, and whom to call.', icon: 17 },
+          { title: 'Staff Sign-In', text: 'A simple sign-in for every person at the counter.', icon: 21 },
+          { title: 'Works With Counter Billing', text: 'Bills reduce stock automatically.', icon: 20 },
         ],
       }),
       featureGrid({
@@ -179,15 +179,15 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'how a store works.',
         grey: true,
         items: [
-          { title: 'Start with the trade', text: 'We focused on hardware and building materials, so the product can speak the language of the people using it.', icon: 15 },
-          { title: 'Keep the purpose clear', text: 'Billing comes first because the counter can’t wait. Insight follows from work the store is already doing.', icon: 19 },
-          { title: 'Look beyond the record', text: 'Knowing what happened is useful. Knowing what to do next is what helps a store grow.', icon: 23 },
+          { title: 'Start With the Trade', text: 'We focused on hardware and building materials, so the product can speak the language of the people using it.', icon: 15 },
+          { title: 'Keep the Purpose Clear', text: 'Billing comes first because the counter can’t wait. Insight follows from work the store is already doing.', icon: 19 },
+          { title: 'Look Beyond the Record', text: 'Knowing what happened is useful. Knowing what to do next is what helps a store grow.', icon: 23 },
         ],
       }),
       demoChecklist({ id: 'made-for', title: 'Made for shops and stores', accent: 'of every kind.' }, [
-        { title: 'Store owners', text: 'Who want a clearer view of how the business is doing, what to reorder, and which customers to call.' },
-        { title: 'Store staff', text: 'Who handle billing through the day with a simple staff sign-in.' },
-        { title: 'A day’s bills hold more than a day’s total', text: 'Every bill says something about the business—the software that records your sales should also help you grow them.' },
+        { title: 'Store Owners', text: 'Who want a clearer view of how the business is doing, what to reorder, and which customers to call.' },
+        { title: 'Store Staff', text: 'Who handle billing through the day with a simple staff sign-in.' },
+        { title: 'A Day’s Bills Hold More Than a Day’s Total', text: 'Every bill says something about the business—the software that records your sales should also help you grow them.' },
       ]),
       faqBlock([
         { question: 'What is the Docking Station store management system?', answer: 'The store management system from Docking Station Technologies keeps track of stock, purchases, suppliers and customers for shops and stores. It updates stock with every sale and purchase, flags items running low, and shows owners what sells and what sits on the shelf.' },
@@ -198,7 +198,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/billing-software': {
-    title: 'Billing software',
+    title: 'Billing Software',
     metaTitle: 'Billing Software with AI-Powered Analytics | Docking Station',
     description: 'GST billing software for shops, clinics, service businesses and more, with sales analytics and AI insights on your phone, from Docking Station in Kerala.',
     group: 'products',
@@ -216,11 +216,11 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Fast GST billing', text: 'Invoices in seconds, with the right tax on every line.', icon: 23 },
-          { title: 'Every kind of bill', text: 'Counter sales, service bills, estimates, quotations and credit notes.', icon: 14 },
-          { title: 'Sales analytics', text: 'Sales, margins and trends by day, product, staff and branch.', icon: 1 },
-          { title: 'AI-powered insights', text: 'Plain-language answers to “what changed, and what should I do?”', icon: 9 },
-          { title: 'Owner’s phone view', text: 'Today’s numbers wherever you are.', icon: 0 },
+          { title: 'Fast GST Billing', text: 'Invoices in seconds, with the right tax on every line.', icon: 23 },
+          { title: 'Every Kind of Bill', text: 'Counter sales, service bills, estimates, quotations and credit notes.', icon: 14 },
+          { title: 'Sales Analytics', text: 'Sales, margins and trends by day, product, staff and branch.', icon: 1 },
+          { title: 'AI-Powered Insights', text: 'Plain-language answers to “what changed, and what should I do?”', icon: 9 },
+          { title: 'Owner’s Phone View', text: 'Today’s numbers wherever you are.', icon: 0 },
           { title: 'Bills on WhatsApp', text: 'Send bills and receipts to customers in a tap.', icon: 13 },
         ],
       }),
@@ -233,7 +233,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/print-shop-management': {
-    title: 'Print shop management system',
+    title: 'Print Shop Management System',
     metaTitle: 'Print Shop Management System | Docking Station',
     description: 'Print shop software for online orders, quotes for custom work, billing and stock, built for print and signage shops by Docking Station in Kerala.',
     group: 'products',
@@ -251,12 +251,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Online catalogue', text: 'Hundreds of products, each with its sizes, papers and finishes.', icon: 2 },
-          { title: 'Order online, pay online', text: 'Fixed-price items ordered and paid for without a call.', icon: 16 },
-          { title: 'Quotes for custom work', text: 'Customers pick options and send a ready-to-price request.', icon: 10 },
-          { title: 'WhatsApp for details', text: 'Names, dates and photos collected on WhatsApp after the order.', icon: 13 },
-          { title: 'Billing and stock', text: 'Every bill reduces stock against your product master.', icon: 14 },
-          { title: 'Price tiers', text: 'Budget and premium ranges shown clearly on every product.', icon: 22 },
+          { title: 'Online Catalogue', text: 'Hundreds of products, each with its sizes, papers and finishes.', icon: 2 },
+          { title: 'Order Online, Pay Online', text: 'Fixed-price items ordered and paid for without a call.', icon: 16 },
+          { title: 'Quotes for Custom Work', text: 'Customers pick options and send a ready-to-price request.', icon: 10 },
+          { title: 'WhatsApp for Details', text: 'Names, dates and photos collected on WhatsApp after the order.', icon: 13 },
+          { title: 'Billing and Stock', text: 'Every bill reduces stock against your product master.', icon: 14 },
+          { title: 'Price Tiers', text: 'Budget and premium ranges shown clearly on every product.', icon: 22 },
         ],
       }),
       faqBlock([
@@ -268,7 +268,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/whatsapp-shop': {
-    title: 'WhatsApp shop management',
+    title: 'WhatsApp Shop Management',
     metaTitle: 'WhatsApp Shop Management for Small Shops | Docking Station',
     description: 'Turn WhatsApp chats into an organised shop: a catalogue customers can browse, orders in one list and automatic updates, set up by Docking Station.',
     group: 'products',
@@ -287,11 +287,11 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'does for you.',
         items: [
           { title: 'Catalogue on WhatsApp', text: 'Share products, prices and photos in the chat.', icon: 2 },
-          { title: 'Orders in one list', text: 'Every WhatsApp order logged, not lost in chats.', icon: 14 },
-          { title: 'Order updates', text: 'Confirmed, packed, out for delivery, sent automatically.', icon: 4 },
-          { title: 'Repeat orders', text: 'Customers reorder their usual items in a tap.', icon: 3 },
+          { title: 'Orders in One List', text: 'Every WhatsApp order logged, not lost in chats.', icon: 14 },
+          { title: 'Order Updates', text: 'Confirmed, packed, out for delivery, sent automatically.', icon: 4 },
+          { title: 'Repeat Orders', text: 'Customers reorder their usual items in a tap.', icon: 3 },
           { title: 'Offers', text: 'Send offers to customers who asked to hear from you.', icon: 13 },
-          { title: 'Works with billing', text: 'Orders flow into your bills and stock.', icon: 20 },
+          { title: 'Works With Billing', text: 'Orders flow into your bills and stock.', icon: 20 },
         ],
       }),
       faqBlock([
@@ -303,7 +303,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'products/whatsapp-automation': {
-    title: 'WhatsApp integration and work automation',
+    title: 'WhatsApp Integration and Work Automation',
     metaTitle: 'WhatsApp Integration and Work Automation | Docking Station',
     description: 'Connect WhatsApp to your website and business software, and automate confirmations, reminders, reports and follow-ups, with Docking Station.',
     group: 'products',
@@ -321,12 +321,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Booking confirmations', text: 'The moment a slot is booked.', icon: 5 },
+          { title: 'Booking Confirmations', text: 'The moment a slot is booked.', icon: 5 },
           { title: 'Reminders', text: 'Appointments, refills, renewals and payments due.', icon: 12 },
-          { title: 'Bills and reports', text: 'Sent straight from the software, no forwarding.', icon: 14 },
-          { title: 'Review requests', text: 'A friendly ask a day or two after the visit.', icon: 13 },
-          { title: 'Enquiries in one place', text: 'Website and WhatsApp enquiries land in one list for your team.', icon: 17 },
-          { title: 'Work automation', text: 'Repeat steps such as assigning tasks, follow-up calls and daily summaries run on their own.', icon: 3 },
+          { title: 'Bills and Reports', text: 'Sent straight from the software, no forwarding.', icon: 14 },
+          { title: 'Review Requests', text: 'A friendly ask a day or two after the visit.', icon: 13 },
+          { title: 'Enquiries in One Place', text: 'Website and WhatsApp enquiries land in one list for your team.', icon: 17 },
+          { title: 'Work Automation', text: 'Repeat steps such as assigning tasks, follow-up calls and daily summaries run on their own.', icon: 3 },
         ],
       }),
       faqBlock([
@@ -343,14 +343,14 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
 const HEALTHCARE = [
   { path: 'products/nexus', title: 'Nexus', kind: 'Clinic and hospital management by Docking Station', text: 'Front desk, doctors, pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
   { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8 },
-  { path: 'products/laboratory-management', title: 'Laboratory management system', text: 'Walk-ins with tokens, home collection, results and branded reports.', icon: 9 },
+  { path: 'products/laboratory-management', title: 'Laboratory Management System', text: 'Walk-ins with tokens, home collection, results and branded reports.', icon: 9 },
 ];
 const EVERY_BUSINESS = [
-  { path: 'products/store-management', title: 'Store management system', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2 },
-  { path: 'products/billing-software', title: 'Billing software', text: 'Modern, smart billing for every kind of business, with AI-powered analytics.', icon: 14 },
-  { path: 'products/print-shop-management', title: 'Print shop management system', text: 'Orders, quotes, billing and stock for print and signage shops.', icon: 10 },
-  { path: 'products/whatsapp-shop', title: 'WhatsApp shop management', text: 'Share your catalogue, take orders and update customers, all on WhatsApp.', icon: 13 },
-  { path: 'products/whatsapp-automation', title: 'WhatsApp integration and work automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3 },
+  { path: 'products/store-management', title: 'Store Management System', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2 },
+  { path: 'products/billing-software', title: 'Billing Software', text: 'Modern, smart billing for every kind of business, with AI-powered analytics.', icon: 14 },
+  { path: 'products/print-shop-management', title: 'Print Shop Management System', text: 'Orders, quotes, billing and stock for print and signage shops.', icon: 10 },
+  { path: 'products/whatsapp-shop', title: 'WhatsApp Shop Management', text: 'Share your catalogue, take orders and update customers, all on WhatsApp.', icon: 13 },
+  { path: 'products/whatsapp-automation', title: 'WhatsApp Integration and Work Automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3 },
 ];
 const live = <Card extends { path: string }>(cards: Card[]) => cards.filter(({ path }) => !PRODUCT_PAGES[path].draft);
 

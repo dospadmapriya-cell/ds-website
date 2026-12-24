@@ -82,9 +82,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/doctorverse'], {
         lead: 'How one partner brought the clinic’s website, marketing and clinic software together.',
         steps: [
-          { title: 'The need', text: 'A multi-specialty clinic with a 24-hour pharmacy, a laboratory and home care wanted one partner to handle how patients find it online and how its team works every day.' },
-          { title: 'What we built', text: 'A new website and Google profiles for the clinic and the pharmacy, monthly search, AI visibility and social media work, and Nexus, our clinic and hospital management system, running OP, pharmacy, laboratory and home care since December 2026. Patients get WhatsApp and email updates from the clinic’s own numbers.' },
-          { title: 'What changed', text: 'The team works from one system instead of several, the directors see daily figures as they happen, and patients can book and hear back without calling.' },
+          { title: 'The Need', text: 'A multi-specialty clinic with a 24-hour pharmacy, a laboratory and home care wanted one partner to handle how patients find it online and how its team works every day.' },
+          { title: 'What We Built', text: 'A new website and Google profiles for the clinic and the pharmacy, monthly search, AI visibility and social media work, and Nexus, our clinic and hospital management system, running OP, pharmacy, laboratory and home care since December 2026. Patients get WhatsApp and email updates from the clinic’s own numbers.' },
+          { title: 'What Changed', text: 'The team works from one system instead of several, the directors see daily figures as they happen, and patients can book and hear back without calling.' },
         ],
       }),
       faqBlock([
@@ -108,9 +108,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/klp-residency'], {
         lead: 'How the website was shaped around the guest journey.',
         steps: [
-          { title: 'The need', text: 'KLP Residency offers corporate apartments near Technopark and a homestay for families and groups. It needed a website that made it easy for guests to find the right property and enquire about their stay.' },
-          { title: 'Our scope', text: 'Docking Station Technologies built a website with separate pages for the corporate apartments and the homestay. It covers rooms, facilities, and nearby places, with enquiry options by form, phone, or WhatsApp.' },
-          { title: 'The customer journey', text: 'Guests can choose the type of stay they need, check the facilities and location, then contact KLP Residency to discuss dates and requirements.' },
+          { title: 'The Need', text: 'KLP Residency offers corporate apartments near Technopark and a homestay for families and groups. It needed a website that made it easy for guests to find the right property and enquire about their stay.' },
+          { title: 'Our Scope', text: 'Docking Station Technologies built a website with separate pages for the corporate apartments and the homestay. It covers rooms, facilities, and nearby places, with enquiry options by form, phone, or WhatsApp.' },
+          { title: 'The Customer Journey', text: 'Guests can choose the type of stay they need, check the facilities and location, then contact KLP Residency to discuss dates and requirements.' },
         ],
       }),
       faqBlock([
@@ -134,9 +134,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/medayil'], {
         lead: 'How the website helps learners choose a driving course and take the first step towards enrolment.',
         steps: [
-          { title: 'The need', text: 'Medayil needed a website where new learners could compare driving courses, see what the fees include, and understand the licence process before contacting the school.' },
-          { title: 'Our scope', text: 'Docking Station Technologies built an English and Malayalam website with course comparisons, online seat reservations, and a step-by-step RTO licence guide. Learners can see what each course includes and share their preferences when they reserve a seat.' },
-          { title: 'A clearer starting point', text: 'Learners can choose a course and reserve a seat online, then visit the Pettah office to pay and complete their enrolment. The Medayil team receives their course and scheduling preferences before they arrive.' },
+          { title: 'The Need', text: 'Medayil needed a website where new learners could compare driving courses, see what the fees include, and understand the licence process before contacting the school.' },
+          { title: 'Our Scope', text: 'Docking Station Technologies built an English and Malayalam website with course comparisons, online seat reservations, and a step-by-step RTO licence guide. Learners can see what each course includes and share their preferences when they reserve a seat.' },
+          { title: 'A Clearer Starting Point', text: 'Learners can choose a course and reserve a seat online, then visit the Pettah office to pay and complete their enrolment. The Medayil team receives their course and scheduling preferences before they arrive.' },
         ],
       }),
       faqBlock([
@@ -160,9 +160,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       }),
       caseStudy(CLIENTS['work/klp-finance'], {
         steps: [
-          { title: 'The need', text: 'KLP Finance wanted customers to understand how gold loans work, get an idea of what they could borrow, and find a nearby branch before visiting.' },
-          { title: 'Our scope', text: 'Docking Station Technologies built a website with a daily gold rate, a gold loan calculator, and a branch directory. The site also explains the valuation process and documents customers need to bring.' },
-          { title: 'A connected approach', text: 'Customers can check the gold rate, estimate a loan amount, and choose a branch online. The branch team confirms the final loan amount after valuing the gold in person.' },
+          { title: 'The Need', text: 'KLP Finance wanted customers to understand how gold loans work, get an idea of what they could borrow, and find a nearby branch before visiting.' },
+          { title: 'Our Scope', text: 'Docking Station Technologies built a website with a daily gold rate, a gold loan calculator, and a branch directory. The site also explains the valuation process and documents customers need to bring.' },
+          { title: 'A Connected Approach', text: 'Customers can check the gold rate, estimate a loan amount, and choose a branch online. The branch team confirms the final loan amount after valuing the gold in person.' },
         ],
       }),
       faqBlock([
@@ -186,9 +186,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/city-hardwares'], {
         lead: 'How the website helps customers choose before they visit the showroom.',
         steps: [
-          { title: 'The need', text: 'City Hardwares needed a website where customers could browse its range before visiting the Varkala showroom and request a quote for individual products or a full materials list.' },
-          { title: 'Our scope', text: 'Docking Station Technologies built a website in English and Malayalam with a searchable product catalogue. Customers can browse by category or brand, add products to a quote list, or send their own materials list by email or WhatsApp.' },
-          { title: 'A connected approach', text: 'Customers can browse online and share what they need before visiting the showroom. The store team uses those details to follow up with a quote and confirm delivery options for bulk orders.' },
+          { title: 'The Need', text: 'City Hardwares needed a website where customers could browse its range before visiting the Varkala showroom and request a quote for individual products or a full materials list.' },
+          { title: 'Our Scope', text: 'Docking Station Technologies built a website in English and Malayalam with a searchable product catalogue. Customers can browse by category or brand, add products to a quote list, or send their own materials list by email or WhatsApp.' },
+          { title: 'A Connected Approach', text: 'Customers can browse online and share what they need before visiting the showroom. The store team uses those details to follow up with a quote and confirm delivery options for bulk orders.' },
         ],
       }),
       faqBlock([
@@ -212,9 +212,9 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/drona'], {
         lead: 'How the catalogue and quote flow were shaped around custom print orders.',
         steps: [
-          { title: 'The need', text: 'DRONA Print & Sign Technologies in Attingal wanted customers to browse over 100 printing, signage, and wedding card products online and request custom quotes easily.' },
-          { title: 'Our scope', text: 'An online storefront for hundreds of printing, signage and wedding card products in clear categories, with product options, online payment for fixed-price items, quote requests for custom work and WhatsApp follow-up, plus billing with stock that reduces against the product master.' },
-          { title: 'A connected approach', text: 'Customers can pick their options and send a ready-to-quote message on WhatsApp, so the DRONA team can focus straight on design, materials, and pricing.' },
+          { title: 'The Need', text: 'DRONA Print & Sign Technologies in Attingal wanted customers to browse over 100 printing, signage, and wedding card products online and request custom quotes easily.' },
+          { title: 'Our Scope', text: 'An online storefront for hundreds of printing, signage and wedding card products in clear categories, with product options, online payment for fixed-price items, quote requests for custom work and WhatsApp follow-up, plus billing with stock that reduces against the product master.' },
+          { title: 'A Connected Approach', text: 'Customers can pick their options and send a ready-to-quote message on WhatsApp, so the DRONA team can focus straight on design, materials, and pricing.' },
         ],
       }),
       faqBlock([

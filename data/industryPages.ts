@@ -30,14 +30,14 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         accent: 'kind of practice.',
         items: [
           { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and Nexus.', icon: 15, link: linkTo('products/nexus') },
-          { title: 'Clinics and polyclinics', text: 'Nexus for the whole clinic, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
-          { title: 'Dental clinics', text: 'Treatment pages, before-and-after content and online appointments.', icon: 5, link: linkTo('services/search-ai-visibility') },
-          { title: 'Skin and dermatology', text: 'Rank for the treatments people search for, with video that builds trust.', icon: 13, link: linkTo('services/brand-video-content') },
-          { title: 'Ayurveda and wellness', text: 'Year-round marketing, including the off-season, for centres and resorts.', icon: 21, link: linkTo('services/search-ai-visibility') },
-          { title: 'Veterinary care', text: 'The right Google category, 24-hour visibility and reminders for pet owners.', icon: 20, link: linkTo('services/customer-engagement') },
+          { title: 'Clinics and Polyclinics', text: 'Nexus for the whole clinic, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
+          { title: 'Dental Clinics', text: 'Treatment pages, before-and-after content and online appointments.', icon: 5, link: linkTo('services/search-ai-visibility') },
+          { title: 'Skin and Dermatology', text: 'Rank for the treatments people search for, with video that builds trust.', icon: 13, link: linkTo('services/brand-video-content') },
+          { title: 'Ayurveda and Wellness', text: 'Year-round marketing, including the off-season, for centres and resorts.', icon: 21, link: linkTo('services/search-ai-visibility') },
+          { title: 'Veterinary Care', text: 'The right Google category, 24-hour visibility and reminders for pet owners.', icon: 20, link: linkTo('services/customer-engagement') },
           { title: 'Laboratories', text: 'Our laboratory management system, and reports on WhatsApp.', icon: 9, link: linkTo('products/laboratory-management') },
           { title: 'Pharmacies', text: 'PharmaSense for billing and stock, and local search for “pharmacy near me”.', icon: 8, link: linkTo('products/pharmasense') },
-          { title: 'Home care', text: 'Visit scheduling, on-the-spot billing and patient updates.', icon: 17, link: linkTo('products/nexus') },
+          { title: 'Home Care', text: 'Visit scheduling, on-the-spot billing and patient updates.', icon: 17, link: linkTo('products/nexus') },
         ],
       }),
       relevantExperience({
@@ -57,7 +57,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'industries/retail': {
-    title: 'Retail and trade',
+    title: 'Retail and Trade',
     metaTitle: 'Websites and Store Software for Shops | Docking Station',
     description: 'Online catalogues, Google visibility and store management software for hardware, optical, print and signage shops, built by Docking Station in Kerala.',
     group: 'industries',
@@ -73,10 +73,10 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'Built for shops',
         accent: 'of every kind.',
         items: [
-          { title: 'Hardware and building materials', text: 'Online catalogues, quote lists and the store management system at the counter.', icon: 15, link: linkTo('products/store-management') },
-          { title: 'Optical shops', text: 'Brand, website and Google visibility from opening day.', icon: 9, link: linkTo('services/search-ai-visibility') },
-          { title: 'Print and signage', text: 'Online storefronts, with stock and supplier records in one system.', icon: 10, link: linkTo('products/store-management') },
-          { title: 'Other shops', text: 'Stock, purchases, suppliers and reorders for any counter.', icon: 2, link: linkTo('products/store-management') },
+          { title: 'Hardware and Building Materials', text: 'Online catalogues, quote lists and the store management system at the counter.', icon: 15, link: linkTo('products/store-management') },
+          { title: 'Optical Shops', text: 'Brand, website and Google visibility from opening day.', icon: 9, link: linkTo('services/search-ai-visibility') },
+          { title: 'Print and Signage', text: 'Online storefronts, with stock and supplier records in one system.', icon: 10, link: linkTo('products/store-management') },
+          { title: 'Other Shops', text: 'Stock, purchases, suppliers and reorders for any counter.', icon: 2, link: linkTo('products/store-management') },
         ],
       }),
       faqBlock([
@@ -87,7 +87,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'industries/hospitality': {
-    title: 'Hospitality, food and travel',
+    title: 'Hospitality, Food and Travel',
     metaTitle: 'Hotel and Travel Websites with Booking | Docking Station',
     description: 'Hospitality websites, reservation journeys and guest enquiries that take visitors from browsing rooms and locations to booking direct with your property.',
     group: 'industries',
@@ -103,10 +103,10 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'Built for stays, tables',
         accent: 'and tours.',
         items: [
-          { title: 'Stays and serviced apartments', text: 'Room pages, enquiries and Instagram that shows the place.', icon: 21, link: linkTo('services/booking-ecommerce') },
+          { title: 'Stays and Serviced Apartments', text: 'Room pages, enquiries and Instagram that shows the place.', icon: 21, link: linkTo('services/booking-ecommerce') },
           { title: 'Resorts', text: 'Video, social content and AI search visibility for every season.', icon: 13, link: linkTo('services/brand-video-content') },
-          { title: 'Cafés and restaurants', text: 'Websites, Google profiles and monthly growth plans.', icon: 9, link: linkTo('services/search-ai-visibility') },
-          { title: 'Tours and travel', text: 'Tour websites with itineraries, enquiries and booking tools.', icon: 17, link: linkTo('services/websites-portals') },
+          { title: 'Cafés and Restaurants', text: 'Websites, Google profiles and monthly growth plans.', icon: 9, link: linkTo('services/search-ai-visibility') },
+          { title: 'Tours and Travel', text: 'Tour websites with itineraries, enquiries and booking tools.', icon: 17, link: linkTo('services/websites-portals') },
         ],
       }),
       featureGrid({
@@ -116,11 +116,11 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         accent: 'your sector.',
         grey: true,
         items: [
-          { title: 'Booking-ready websites', text: 'Present rooms, locations and the information guests need before booking.', icon: 23 },
-          { title: 'Reservation journeys', text: 'Connect stay and service information to a clear reservation path.', icon: 21 },
-          { title: 'Guest enquiries', text: 'Make it easy to ask about availability and specific requirements.', icon: 22 },
-          { title: 'Direct booking visibility', text: 'Improve search and map visibility so guests find your property directly instead of relying only on aggregators.', icon: 6 },
-          { title: 'Guest follow-ups & updates', text: 'Send clear booking confirmations, check-in details and post-stay follow-ups automatically.', icon: 13 },
+          { title: 'Booking-Ready Websites', text: 'Present rooms, locations and the information guests need before booking.', icon: 23 },
+          { title: 'Reservation Journeys', text: 'Connect stay and service information to a clear reservation path.', icon: 21 },
+          { title: 'Guest Enquiries', text: 'Make it easy to ask about availability and specific requirements.', icon: 22 },
+          { title: 'Direct Booking Visibility', text: 'Improve search and map visibility so guests find your property directly instead of relying only on aggregators.', icon: 6 },
+          { title: 'Guest Follow-Ups & Updates', text: 'Send clear booking confirmations, check-in details and post-stay follow-ups automatically.', icon: 13 },
         ],
       }),
       relevantExperience({
@@ -138,7 +138,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'industries/professional-services': {
-    title: 'Professional and property services',
+    title: 'Professional and Property Services',
     metaTitle: 'Websites for Builders and Architects | Docking Station',
     description: 'Portfolio websites, search visibility and service software for builders, architects, finance and fire safety companies in India and the UAE.',
     group: 'industries',
@@ -154,10 +154,10 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'Built around',
         accent: 'your profession.',
         items: [
-          { title: 'Construction and interiors', text: 'Project galleries, Google profiles and monthly search plans.', icon: 15, link: linkTo('services/websites-portals') },
-          { title: 'Architecture and design studios', text: 'Story-led video and sites AI assistants describe correctly.', icon: 10, link: linkTo('services/brand-video-content') },
-          { title: 'Finance and gold loans', text: 'Rate boards, loan calculators and branch finders.', icon: 1, link: linkTo('services/websites-portals') },
-          { title: 'Fire, safety and technical services', text: 'AMC, quotation and invoice software, in India and the UAE.', icon: 16, link: linkTo('services/business-software') },
+          { title: 'Construction and Interiors', text: 'Project galleries, Google profiles and monthly search plans.', icon: 15, link: linkTo('services/websites-portals') },
+          { title: 'Architecture and Design Studios', text: 'Story-led video and sites AI assistants describe correctly.', icon: 10, link: linkTo('services/brand-video-content') },
+          { title: 'Finance and Gold Loans', text: 'Rate boards, loan calculators and branch finders.', icon: 1, link: linkTo('services/websites-portals') },
+          { title: 'Fire, Safety and Technical Services', text: 'AMC, quotation and invoice software, in India and the UAE.', icon: 16, link: linkTo('services/business-software') },
         ],
       }),
       faqBlock([
@@ -187,9 +187,9 @@ export const INDUSTRIES_HUB: PageData = {
       accent: 'each sector.',
       items: [
         { title: 'Healthcare', text: 'Hospitals, clinics, dental, skin care, Ayurveda, veterinary, labs and pharmacies.', icon: 7, link: { href: '/industries/healthcare', label: 'Explore', name: 'Explore Healthcare' } },
-        { title: 'Retail and trade', text: 'Hardware, optical, print and signage, and shops of every kind.', icon: 2, link: { href: '/industries/retail', label: 'Explore', name: 'Explore Retail and trade' } },
-        { title: 'Hospitality, food and travel', text: 'Stays, resorts, cafés, restaurants and tour operators.', icon: 21, link: { href: '/industries/hospitality', label: 'Explore', name: 'Explore Hospitality, food and travel' } },
-        { title: 'Professional and property services', text: 'Construction, architecture, finance and technical service companies.', icon: 15, link: { href: '/industries/professional-services', label: 'Explore', name: 'Explore Professional and property services' } },
+        { title: 'Retail and Trade', text: 'Hardware, optical, print and signage, and shops of every kind.', icon: 2, link: { href: '/industries/retail', label: 'Explore', name: 'Explore Retail and trade' } },
+        { title: 'Hospitality, Food and Travel', text: 'Stays, resorts, cafés, restaurants and tour operators.', icon: 21, link: { href: '/industries/hospitality', label: 'Explore', name: 'Explore Hospitality, food and travel' } },
+        { title: 'Professional and Property Services', text: 'Construction, architecture, finance and technical service companies.', icon: 15, link: { href: '/industries/professional-services', label: 'Explore', name: 'Explore Professional and property services' } },
       ],
     }),
     faqBlock([

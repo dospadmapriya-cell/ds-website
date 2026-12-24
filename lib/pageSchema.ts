@@ -107,7 +107,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
   if (slug.startsWith('work/')) {
     const facts = Object.fromEntries([...body.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)]
       .map(([, term, value]) => [plainText(term), value]));
-    const delivered = [...(facts['What we delivered'] ?? '').matchAll(/<li>([^<]*)<\/li>/g)].map(([, item]) => plainText(item));
+    const delivered = [...(facts['What We Delivered'] ?? '').matchAll(/<li>([^<]*)<\/li>/g)].map(([, item]) => plainText(item));
     return {
       '@type': 'CreativeWork',
       '@id': `${url}#project`,

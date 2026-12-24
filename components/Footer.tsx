@@ -4,7 +4,7 @@ import CopyrightYear from './CopyrightYear';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
-import { COMPANY_LINE } from '@/lib/company';
+import { FOOTER_LINE } from '@/lib/company';
 import { NAV_SECTIONS } from '@/lib/navigation';
 
 function SectionLinks({ id }: { id: string }) {
@@ -120,7 +120,7 @@ export default function Footer() {
                 Software, websites and <br />
                 digital growth for businesses.
               </p>
-              <p className="ft-company">{COMPANY_LINE}</p>
+              <p className="ft-company">{FOOTER_LINE}</p>
             </div>
           </div>
           <div className="ft-grid">
@@ -140,10 +140,10 @@ export default function Footer() {
               <h3 className="ft-heading">Company</h3>
               <ul className="ft-links">
                 <li>
-                  <Link href="/work">Our work</Link>
+                  <Link href="/work">Our Work</Link>
                 </li>
                 <li>
-                  <Link href="/about">About us</Link>
+                  <Link href="/about">About Us</Link>
                 </li>
                 <li>
                   <Link href="/careers">Careers</Link>
@@ -161,7 +161,7 @@ export default function Footer() {
               <ul className="ft-links">
                 <SectionLinks id="products" />
                 <li>
-                  <Link href="/contact?interest=nexus">Book a demo</Link>
+                  <Link href="/contact?interest=nexus">Book a Demo</Link>
                 </li>
               </ul>
               <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
@@ -170,8 +170,8 @@ export default function Footer() {
           <div className="ft-legal">
             <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited. All rights reserved.</span>
             <div className="ft-legal-links">
-              <Link href="/privacy">Privacy information</Link>
-              <Link href="/terms">Website terms</Link>
+              <Link href="/privacy">Privacy Information</Link>
+              <Link href="/terms">Website Terms</Link>
             </div>
           </div>
         </div>
