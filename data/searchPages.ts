@@ -9,7 +9,6 @@ export const SEARCH_PAGES: Record<string, PageData> = {
     metaTitle: 'Clinic Management Software in Thiruvananthapuram',
     description: 'Clinic management software built in Technopark: Nexus by Docking Station runs the front desk, doctors, pharmacy, laboratory and home care in one system.',
     group: 'products',
-    draft: 'your OK on the wording, and links to it from the Nexus and Healthcare pages',
     body: [
       heroBlock({
         image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
@@ -55,7 +54,6 @@ export const SEARCH_PAGES: Record<string, PageData> = {
     metaTitle: 'Pharmacy Billing Software in Kerala | Docking Station',
     description: 'Pharmacy billing software for Kerala: PharmaSense by Docking Station handles GST bills, HSN codes, batches, expiry and stock for one outlet or several.',
     group: 'products',
-    draft: 'your OK on the wording, and links to it from the PharmaSense and Healthcare pages',
     body: [
       heroBlock({
         image: { src: '/images/ds-pharmasense-hero.webp', alt: 'Pharmacy counter with a computer, barcode scanner and receipt printer' },
@@ -94,7 +92,6 @@ export const SEARCH_PAGES: Record<string, PageData> = {
     metaTitle: 'Software Company in Technopark, Trivandrum | Docking Station',
     description: 'Docking Station Technologies is a software company in Technopark, Thiruvananthapuram, building websites, business software and its own products since 2013.',
     group: 'about',
-    draft: 'your OK on the wording, and links to it from the About and Services pages',
     body: [
       heroBlock({
         image: { src: '/images/ds-about-hero.webp', alt: 'Office reception with a stone desk, wood-slat wall and plants' },
