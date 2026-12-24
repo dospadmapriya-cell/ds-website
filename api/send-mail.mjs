@@ -3,13 +3,13 @@
 // Carries over what the previous dockingstation.co.in did with every enquiry:
 //  - honeypot ticked -> answer as if it worked, keep nothing
 //  - save the enquiry to the Postgres table contact_submissions (best effort)
-//  - email it to the team over SMTP
+//  - email it to the team through SMTP2GO, or over SMTP when no SMTP2GO key is set
 //  - answer { ok: true } if either the save or the email worked
 //
 // Settings come only from Vercel environment variables, never from the repo:
-//   SMTP_USER, SMTP_PASS, DATABASE_URL
+//   DATABASE_URL, and SMTP2GO_API_KEY (or SMTP_USER and SMTP_PASS)
 //   optional: SMTP_HOST (smtp.mandrillapp.com), SMTP_PORT (587),
-//             MAIL_TO (info@dockingstation.co.in), MAIL_FROM (no-reply@dockingstation.co.in)
+//             MAIL_TO (info@dockingstation.co.in), MAIL_FROM (contact@dockingstation.co.in)
 
 import nodemailer from 'nodemailer';
 import pg from 'pg';
@@ -20,6 +20,46 @@ const line = (v, max = 500) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().s
 const text = (v, max = 5000) => String(v ?? '').trim().slice(0, max);
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const isPhone = (v) => /^[+()\d\s.-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15;
+
+const TEAM_INBOX = 'info@dockingstation.co.in';
+const SENDER = 'contact@dockingstation.co.in';
+
+/** Sends one plain-text email. Throws when the mail service does not accept it. */
+async function sendEmail({ subject, body, replyTo }) {
+  const from = `Docking Station Website <${process.env.MAIL_FROM || SENDER}>`;
+  const to = process.env.MAIL_TO || TEAM_INBOX;
+
+  if (process.env.SMTP2GO_API_KEY) {
+    const response = await fetch('https://api.smtp2go.com/v3/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Smtp2go-Api-Key': process.env.SMTP2GO_API_KEY.trim() },
+      body: JSON.stringify({
+        sender: from,
+        to: [to],
+        subject,
+        text_body: body,
+        ...(replyTo && { custom_headers: [{ header: 'Reply-To', value: replyTo }] }),
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.data?.succeeded) {
+      throw new Error(`SMTP2GO refused the email: ${result?.data?.error_code || result?.data?.error || `HTTP ${response.status}`}`);
+    }
+    return;
+  }
+
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) throw new Error('Email not configured');
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.mandrillapp.com',
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: false,
+    requireTLS: true,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    name: 'dockingstation.co.in',
+  });
+  await transporter.sendMail({ from, to, ...(replyTo && { replyTo }), subject, text: body });
+}
 
 let pool;
 function getPool() {
@@ -108,31 +148,13 @@ export default async function handler(req, res) {
 
   // Email the team.
   let emailOk = false;
-  let emailInfo = 'SMTP not configured';
-  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || 'smtp.mandrillapp.com',
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: false,
-        requireTLS: true,
-        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-        name: 'dockingstation.co.in',
-      });
-      const from = process.env.MAIL_FROM || 'no-reply@dockingstation.co.in';
-      await transporter.sendMail({
-        from: `Docking Station Website <${from}>`,
-        to: process.env.MAIL_TO || 'info@dockingstation.co.in',
-        ...(email && { replyTo: email }),
-        subject,
-        text: body,
-      });
-      emailOk = true;
-      emailInfo = 'OK';
-    } catch (e) {
-      emailInfo = e.message;
-      console.error('[send-mail] SMTP failed:', e.message);
-    }
+  let emailInfo = null;
+  try {
+    await sendEmail({ subject, body, replyTo: email });
+    emailOk = true;
+  } catch (e) {
+    emailInfo = e.message;
+    console.error('[send-mail] Email failed:', e.message);
   }
 
   if (db && submissionId !== null) {
