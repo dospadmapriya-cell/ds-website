@@ -212,8 +212,49 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       let target = cards()[0];
       let touching = false;
       let settleTimer: ReturnType<typeof setTimeout>;
+      let frame = 0;
+      let queued = 0;
 
       const jump = (left: number) => viewport.scrollTo({ left, behavior: 'instant' });
+
+      function stopGlide() {
+        if (!frame) return;
+        cancelAnimationFrame(frame);
+        frame = 0;
+        viewport!.style.scrollSnapType = '';
+      }
+
+      // Eases to a position. Snapping is off while it moves, so the two don't pull against each other.
+      function glide(left: number, duration: number) {
+        const moving = frame !== 0;
+        const from = viewport!.scrollLeft;
+        if (reduced.matches || Math.abs(left - from) < 1) {
+          stopGlide();
+          jump(left);
+          return;
+        }
+        cancelAnimationFrame(frame);
+        viewport!.style.scrollSnapType = 'none';
+        let start = 0;
+        const move = (now: number) => {
+          start ||= now;
+          const t = Math.min(1, (now - start) / duration);
+          // A click during a move carries on at speed; otherwise it starts and ends gently
+          const eased = moving ? 1 - (1 - t) ** 3 : (1 - Math.cos(Math.PI * t)) / 2;
+          jump(from + (left - from) * eased);
+          if (t < 1) {
+            frame = requestAnimationFrame(move);
+            return;
+          }
+          stopGlide();
+          if (queued) {
+            const next = queued > 0 ? 1 : -1;
+            queued -= next;
+            go(next, 450);
+          } else settleSoon();
+        };
+        frame = requestAnimationFrame(move);
+      }
 
       // Positive: first cards go to the end. Negative: last cards go to the start.
       function rotate(count: number) {
@@ -225,21 +266,29 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         jump(left);
       }
 
-      function go(direction: 1 | -1) {
+      function go(direction: 1 | -1, duration = 700) {
         if (!step() || spare() < 1) return;
         let index = cards().indexOf(target) + direction;
         if (index < 0 || index > spare()) {
-          jump((index - direction) * step());
+          const left = viewport!.scrollLeft - direction * step();
+          if (left < -1 || left > spare() * step() + 1) {
+            // The card to move is still in view: wait for the current move to finish
+            if (frame) {
+              queued += direction;
+              return;
+            }
+            jump((index - direction) * step());
+          }
           rotate(direction);
           index -= direction;
         }
         target = cards()[index];
-        viewport!.scrollTo({ left: index * step(), behavior: reduced.matches ? 'instant' : 'smooth' });
+        glide(index * step(), duration);
       }
 
       // Once the row rests, keep spare cards on both sides so a swipe can go either way.
       function settle() {
-        if (touching || !step() || spare() < 1) return;
+        if (touching || frame || !step() || spare() < 1) return;
         const index = Math.max(0, Math.min(spare(), Math.round(viewport!.scrollLeft / step())));
         target = cards()[index];
         if (viewport!.contains(document.activeElement)) return;
@@ -255,7 +304,8 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       slider.querySelector('.ts-prev')?.addEventListener('click', () => go(-1), { signal });
       slider.querySelector('.ts-next')?.addEventListener('click', () => go(1), { signal });
       viewport.addEventListener('scroll', settleSoon, { signal, passive: true });
-      viewport.addEventListener('touchstart', () => { touching = true; }, { signal, passive: true });
+      viewport.addEventListener('touchstart', () => { touching = true; queued = 0; stopGlide(); }, { signal, passive: true });
+      viewport.addEventListener('wheel', event => { if (event.deltaX) { queued = 0; stopGlide(); } }, { signal, passive: true });
       ['touchend', 'touchcancel'].forEach(type =>
         viewport.addEventListener(type, () => { touching = false; settleSoon(); }, { signal, passive: true }));
       // On touch screens, make room on both sides before the first swipe
@@ -273,7 +323,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
         clearTimeout(autoTimer);
         if (!inView) return;
         autoTimer = setTimeout(() => {
-          if (!inUse()) go(1);
+          if (!inUse()) go(1, 1100);
           autoPlay();
         }, 4000);
       }
@@ -288,6 +338,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       signal.addEventListener('abort', () => {
         clearTimeout(settleTimer);
         clearTimeout(autoTimer);
+        stopGlide();
         resize.disconnect();
         watch.disconnect();
       }, { once: true });

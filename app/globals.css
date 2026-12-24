@@ -3238,10 +3238,10 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 }
 @media(max-width:600px){
 #why.why-block .wd-stats,#why.why-block .wd-reasons{grid-template-columns:1fr}
-#why.why-block .wd-stat:not(.wd-stat-founded){aspect-ratio:1}
-#why.why-block .wd-stat-founded{aspect-ratio:545/420}
-#why.why-block .wd-stat-founded .wd-art{left:56.98%;top:8.73%;width:38.56%}
-#why.why-block .wd-stat{border-radius:24px}
+#why.why-block .wd-stats{grid-auto-rows:1fr;gap:14px}
+#why.why-block .wd-stat.wd-stat{--wd-pad:24px;aspect-ratio:auto;min-height:170px;padding-block:24px 20px;border-radius:24px}
+#why.why-block .wd-stat .wd-label{min-height:0}
+html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:120px}
 #why.why-block .wd-reason{padding:20px 22px 24px}
 }
 @media(max-width:480px){#why.why-block .wd-inner{padding-inline:20px}}
@@ -3310,10 +3310,8 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 #industries.in-block .in-accent{background:linear-gradient(90deg,var(--in-blue),var(--in-green));-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent}
 #industries.in-block .in-browser{display:grid;grid-template-columns:minmax(0,598fr) minmax(0,762fr);column-gap:4.895%;align-items:start;margin-top:clamp(32px,2.45vw,46.7px)}
 #industries.in-block .in-tabs{display:flex;flex-direction:column;gap:34.5px;margin:0;padding:0;overflow:visible;border:0;background:none;box-shadow:none}
-#industries.in-block .in-tab{position:relative;display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;min-height:107px!important;margin:0;padding:0 36px 0 28px;border:0;border-radius:18px;background:#eff7fd;box-shadow:none;font-family:inherit;font-size:clamp(20px,1.25vw,24px);font-weight:600;line-height:46px;letter-spacing:0;text-align:left;white-space:normal;color:#000;cursor:pointer;transition:background-color .25s ease,box-shadow .25s ease,color .25s ease}
+#industries.in-block .in-tab{position:relative;display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;min-height:107px!important;margin:0;padding:0 36px;border:0;border-radius:18px;background:#eff7fd;box-shadow:none;font-family:inherit;font-size:clamp(20px,1.25vw,24px);font-weight:600;line-height:46px;letter-spacing:0;text-align:left;white-space:normal;color:#000;cursor:pointer;transition:background-color .25s ease,box-shadow .25s ease,color .25s ease}
 #industries.in-block .in-tab:is([aria-selected=true],[aria-expanded=true]){background:var(--in-blue);box-shadow:inset 0 0 0 2px #fff,0 4px 27px rgba(13,175,223,.62);color:#fff}
-#industries.in-block .in-tab-num{flex:none;width:46px;font-size:clamp(13px,.84vw,16px);font-weight:600;line-height:1;letter-spacing:.04em;color:var(--in-blue);transition:color .25s ease}
-#industries.in-block .in-tab:is([aria-selected=true],[aria-expanded=true]) .in-tab-num{color:#fff}
 #industries.in-block .in-tab-name{flex:1;min-width:0;line-height:1.4375}
 #industries.in-block .in-tab-go{display:grid;flex:none;margin-left:20px;place-items:center;width:55px;height:55px;border-radius:50%;background:#fff;color:var(--in-blue);transition:opacity .25s ease,transform .25s ease}
 #industries.in-block .in-tab-go svg{width:24px;height:24px}
@@ -3342,7 +3340,6 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 #industries.in-block .in-btn:focus-visible{outline:3px solid #0b6f8f;outline-offset:4px}
 @media(max-width:1280px){
 #industries.in-block .in-tab{min-height:92px!important;padding:0 28px 0 22px}
-#industries.in-block .in-tab-num{width:40px}
 #industries.in-block .in-tabs{gap:24px}
 #industries.in-block .in-copy{padding:0 16px 0 24px}
 #industries.in-block .in-solutions{margin-inline:0}
@@ -3353,7 +3350,6 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 #industries.in-block .in-browser{grid-template-columns:minmax(0,1fr);row-gap:28px}
 #industries.in-block .in-tabs{gap:12px}
 #industries.in-block .in-tab{min-height:76px!important;padding:0 20px 0 20px;border-radius:16px}
-#industries.in-block .in-tab-num{width:36px}
 #industries.in-block .in-tab-go{width:46px;height:46px}
 #industries.in-block .in-solutions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -3368,12 +3364,11 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 @media(max-width:640px){
 #industries.in-block .in-solutions{grid-template-columns:minmax(0,1fr)}
 #industries.in-block .in-tab{min-height:68px!important;padding:0 14px 0 16px}
-#industries.in-block .in-tab-num{width:32px}
 #industries.in-block .in-tab-go{width:42px;height:42px}
 #industries.in-block .in-btn{min-height:50px!important;padding:0 22px;font-size:14px;text-align:center}
 }
 @media(max-width:480px){#industries.in-block .in-inner{padding-inline:20px}}
-@media(prefers-reduced-motion:reduce){#industries.in-block :is(.in-tab,.in-tab-go,.in-tab-num,.in-btn,.in-photo img,.in-solutions li){transition:none}#industries.in-block .in-panel:not([hidden]){animation:none}#industries.in-block :is(.in-tab:hover .in-tab-go,.in-panel:hover .in-photo img,.in-solutions li:hover){transform:none}}
+@media(prefers-reduced-motion:reduce){#industries.in-block :is(.in-tab,.in-tab-go,.in-btn,.in-photo img,.in-solutions li){transition:none}#industries.in-block .in-panel:not([hidden]){animation:none}#industries.in-block :is(.in-tab:hover .in-tab-go,.in-panel:hover .in-photo img,.in-solutions li:hover){transform:none}}
 
 /* Our clients: Figma "Docking Station_v1", section y4778.5–6002.4 (flattened card screenshot, 1430px content). */
 #work.cw-block .cw-card:has(.cw-link:focus-visible){outline:3px solid #008bb9;outline-offset:5px}
@@ -3451,6 +3446,12 @@ html body #why.why-block .wd-art{position:absolute;z-index:0;display:block;max-w
 }
 @media(max-width:480px){#products.pr-block .pr-inner{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){#products.pr-block :is(.pr-photo img,.pr-arrow,.pr-btn){transition:none}#products.pr-block :is(.pr-card:hover .pr-photo img,.pr-more:hover .pr-arrow,.pr-explore:hover .pr-arrow){transform:none}}
+/* Store Management System: same card as PharmaSense, with a plain glow instead of the pharmacy background */
+#products.pr-block .pr-store{background:radial-gradient(circle at 100% 0,rgba(13,175,223,.16),transparent 44%),radial-gradient(circle at 92% 100%,rgba(148,202,76,.16),transparent 34%),#fff}
+#products.pr-block .pr-store .pr-name{max-width:10.5em;margin-top:clamp(28px,1.9vw,36px);font-size:clamp(40px,3.15vw,60px)!important;line-height:1.1!important}
+#products.pr-block .pr-store .pr-text{margin-top:clamp(18px,1.55vw,30px)}
+#products.pr-block .pr-store .pr-chips{margin-top:clamp(24px,2.1vw,40px)}
+@media(max-width:640px){#products.pr-block .pr-store .pr-name{margin-top:24px;font-size:clamp(28px,8.5vw,36px)!important}}
 
 /* How we work: Figma "Docking Station_v1", section y8490–9233 ("image 11" flattened pills plus live heading). */
 #process.hw-block{--section-start-gap:clamp(80px,9.85vw,187.6px);--section-end-gap:clamp(64px,8.03vw,153px);position:relative;overflow:hidden;margin:0;padding:var(--section-start-gap) 0 var(--section-end-gap);border-radius:0;background:radial-gradient(circle at 100% 34%,rgba(13,175,223,.15),rgba(13,175,223,0) clamp(240px,21vw,400px)),radial-gradient(circle at 0% 72%,rgba(148,202,76,.14),rgba(148,202,76,0) clamp(220px,19vw,360px)),#fff;color:#000;font-family:var(--body)}
@@ -3709,7 +3710,7 @@ html body header.site-header .nav :is(.nav-link,.nav-trigger):focus-visible{outl
 html body header.site-header .nav .nav-trigger .chevron{position:absolute;top:50%;left:calc(100% + 5px);margin:0!important;transform:translateY(-62%) rotate(45deg) scale(.8)}
 html body header.site-header .nav .nav-trigger[aria-expanded=true] .chevron{transform:translateY(-25%) rotate(-135deg) scale(.8)}
 html body header.site-header .header-actions{display:flex;flex:none;align-items:center;gap:16px;margin:0!important}
-html body header.site-header .header-search-toggle{width:46px!important;height:46px!important;min-height:46px!important}
+html body header.site-header .header-search-toggle{width:53px!important;height:53px!important;min-height:53px!important}
 html body header.site-header a.header-cta{--button-height:53px;display:inline-flex!important;align-items:center;justify-content:center;width:clamp(210px,13.54vw,260px)!important;max-width:none!important;height:53px!important;min-height:53px!important;padding:0!important;border:0!important;border-radius:5px!important;background:#0dafdf!important;box-shadow:0 6px 18px rgba(13,175,223,.32)!important;font:700 16px/1.2 var(--body)!important;letter-spacing:1px!important;text-transform:uppercase!important;color:#fff!important;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease}
 html body header.site-header a.header-cta .inner{display:contents!important;padding:0!important;background:none!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important}
 html body header.site-header a.header-cta:hover{background:#0a9ccb!important;box-shadow:0 8px 22px rgba(13,175,223,.45)!important;transform:translateY(-1px)}
@@ -3973,10 +3974,12 @@ html body main[data-page="index"]>section#products{--section-end-gap:calc(var(--
    The bright brand blue #0dafdf and green #94ca4c stay for decoration (arrows, bars, lines, dark sections).
    --read-blue: buttons and small text (4.5:1 or more). --head-blue / --head-green: large headings (3:1 or more). */
 :root{--read-blue:#0079a2;--read-blue-hover:#00648a;--head-blue:#008fbb;--head-green:#5f9122}
+/* Home and the shared header button use the exact Figma colours ("Docking Station_v1"): cyan #0dafdf and green #94ca4c. */
+main[data-page="index"],header.site-header .header-cta{--read-blue:#0dafdf;--read-blue-hover:#0b98c3;--head-blue:#0dafdf;--head-green:#94ca4c}
 html body header.site-header a.header-cta.header-cta.header-cta,html body main .hero-banner .hb-cta,html body #industries.in-block .in-btn,html body #products.pr-block .pr-btn{background:var(--read-blue)!important;color:#fff!important}
 html body header.site-header a.header-cta.header-cta.header-cta:hover,html body main .hero-banner .hb-cta:hover,html body #industries.in-block .in-btn:hover,html body #products.pr-block .pr-btn:hover{background:var(--read-blue-hover)!important}
 html body #industries.in-block .in-tab:is([aria-selected=true],[aria-expanded=true]){background:var(--read-blue)!important}
-html body #industries.in-block :is(.in-label,.in-tab:not([aria-selected=true]):not([aria-expanded=true]) .in-tab-num),html body header.site-header .mega-intro .eyebrow{color:var(--read-blue)!important}
+html body #industries.in-block .in-label,html body header.site-header .mega-intro .eyebrow{color:var(--read-blue)!important}
 html body main .hero-banner .hb-blue,html body #why.why-block .wd-stat-countries .wd-num{color:var(--head-blue)}
 html body main .hero-banner .hb-green,html body #why.why-block .wd-stat-products .wd-num{color:var(--head-green)}
 html body :is(#why .wd-accent,#services .sv-accent,#industries .in-accent,#work .cw-accent,#testimonials .ts-accent,#products .pr-accent,#process .hw-accent,#faq .fq-accent){background-image:linear-gradient(90deg,var(--head-blue),var(--head-green))!important}
@@ -4027,8 +4030,11 @@ html body main:not([data-page="index"]) #faq.fq-block .fq-inner{width:min(1430px
 html body main:not([data-page="index"]) #faq.fq-block .fq-head{padding-left:0}
 
 /* Phase 2: company pages */
-html body main .ss-person{color:#0b6f94}
-html body main .ss-person svg{width:54%;height:54%}
+/* Leadership photos: transparent cut-outs standing on the card tint, whole photo width, only empty space above the head trimmed */
+html body main .ss-people .ss-feature-media{height:auto;aspect-ratio:695/780;overflow:hidden}
+html body main .ss-people .ss-portrait{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+html body main .ss-people .ss-feature-body{gap:2px;padding:clamp(16px,1.15vw,22px) 8px clamp(4px,.42vw,8px);text-align:center}
+@media(min-width:641px) and (max-width:1100px){html body main .ss-people .ss-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 html body main .ss-gallery-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 html body main .ss-gallery-tile figcaption{margin:16px 4px 4px;font-size:clamp(16px,.94vw,18px);font-weight:600;line-height:1.35;color:#0e2536}
 /* Slim brand accent beside the photo titles, in the grid and in the popup */
@@ -4172,4 +4178,20 @@ html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-whit
 /* the FAQ has its own tinted background, so that 120px is shared equally on both sides of its edge */
 html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)):not(#ds-a):has(+ #faq){--section-end-gap:calc(var(--home-gap) / 2)!important}
 html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)) + section#faq.fq-block{--section-start-gap:calc(var(--home-gap) / 2)!important}
+}
+
+/* Phone text sizes: one slightly smaller scale for the whole site. Form fields are not changed (iPhones zoom in on
+   fields under 16px), the FAQ accordion rows keep their own sizes, and nothing already at 15px or less changes.
+   :not(#x#x#x) only adds weight, so these win over the section rules above. */
+@media(max-width:640px){
+body:not(#x#x#x) :is(.hb-title,.sp-hero-title){font-size:30px!important}
+body:not(#x#x#x) :is(.closing h2,.sp-title,.wd-title,.sv-title,.in-title,.pr-title,.hw-title,.au-title,.fq-title,.wb-title,.ss-form-title,.ss-article h2){font-size:clamp(24px,7.2vw,27px)!important}
+body:not(#x#x#x) .wd-num{font-size:28px!important}
+body:not(#x#x#x) .pr-card .pr-name{font-size:clamp(24px,8vw,28px)!important}
+body:not(#x#x#x) :is(.in-name,.hw-name,.ft-tagline){font-size:21px!important}
+body:not(#x#x#x) :is(.in-tab-name,.fq-card-title,.sp-step h3,.ss-product-name){font-size:18px!important}
+body:not(#x#x#x) :is(.wd-reason h3,.ft-heading,.wd-label,.au-block .form-card h3,.au-rtitle,.sp-card-body h3,.ss-feature-body h3,.ss-work-body h3,.ss-gallery-tile figcaption,.ss-contact-main,.ss-contact-main a){font-size:17px!important}
+body:not(#x#x#x) :is(.hb-lead,.wd-about p,.in-solutions h4,.wb-text,.pr-text,.ss-mail){font-size:16px!important}
+body:not(#x#x#x) :is(.wd-reason p,.in-text,.pr-tag,.hw-num,.au-lead,.au-checks legend,.closing p,.ft-col li a,.ss-lead,.sp-cta-copy>p,.sp-hero-lead,.ss-contact .note,.contact-method p:not(.ss-contact-main),.ss-article :is(p,li)){font-size:15px!important}
+body:not(#x#x#x) :is(.hb-cta,.hb-work,.wd-more,.sv-more,.wb-btn,.pr-more,.pr-explore,.fq-card-link)>span,body:not(#x#x#x) :is(.hb-cta,.wb-btn){font-size:15px!important}
 }

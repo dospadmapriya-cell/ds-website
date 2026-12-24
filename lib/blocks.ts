@@ -208,7 +208,7 @@ export function workCards(clients: Array<Client & { path: string; filter: { valu
   return `<section class="sp-approach ss-work" aria-labelledby="clients"><div class="sp-wrap sp-stack"><div class="ss-head-row">${head({ id: 'clients', eyebrow: 'Our clients', title: 'Explore', accent: 'our work.' })}</div><div class="filter-row ss-filters" role="group" aria-label="Filter projects">${filters}</div><div class="ss-work-grid work-cards">${cards}</div></div></section>`;
 }
 
-/** Smaller product tiles on the home page, under Nexus and PharmaSense. */
+/** Smaller product tiles on the home page, under the large product cards. */
 export function homeProductTiles(products: Array<{ path: string; title: string; text: string; icon: number }>) {
   if (!products.length) return '';
   const tiles = products.map(({ path, title, text, icon: iconIndex }) =>
